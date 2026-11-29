@@ -127,7 +127,7 @@
     </ul>
     <p class="muted" style="color:#9ea8b8">Working days 10:00–21:00 Polish time (CET/CEST).</p>
   </div>
-  <form class="qf" data-endpoint="" data-mail="studio@blparda.com" >
+  <form class="qf" data-endpoint="https://api.web3forms.com/submit" data-mail="studio@blparda.com" action="https://api.web3forms.com/submit" method="post">
   <div><label for="e-name">Name</label><input id="e-name" name="imie" autocomplete="name" required></div>
   <div><label for="e-mail">Email</label><input id="e-mail" name="email" type="email" autocomplete="email" required></div>
   <div><label for="e-tel">Phone <span>(optional)</span></label><input id="e-tel" name="telefon" type="tel" autocomplete="tel"></div>
@@ -135,6 +135,7 @@
   <div class="full"><label for="e-when">Deadline <span>(optional)</span></label><input id="e-when" name="termin" placeholder="e.g. tomorrow, 12:00 CET"></div>
   <div class="full"><label for="e-use">Usage <span>(e.g. online ads in Poland, 12 months)</span></label><input id="e-use" name="pole_eksploatacji"></div>
   <div class="full"><label for="e-msg">Script or project description <span>(a short brief is enough)</span></label><textarea id="e-msg" name="wiadomosc" required></textarea></div>
+  <input type="hidden" name="access_key" value="0a7d0ab2-15c6-4d22-9b28-876d91c5b8b6"><input type="hidden" name="subject" value="New enquiry from blparda.com (EN)"><input type="hidden" name="from_name" value="blparda.com"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="hp" aria-hidden="true"><label for="e-www">Website</label><input id="e-www" name="firma_www" tabindex="-1" autocomplete="off"></div>
   <p class="consent full">Błażej Łukasz Parda (studio@blparda.com) is the data controller. I use the details you enter only to reply to your enquiry and prepare a quote (Art. 6(1)(b) GDPR). See the <a href="/en/privacy/">privacy policy</a>.</p>
   <div class="full"><button class="btn btn-primary" type="submit">Request a quote</button></div>

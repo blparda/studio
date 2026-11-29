@@ -88,6 +88,11 @@ export function crumbs(list) {
   return { html, schema };
 }
 
+export const formHidden = (lang = 'pl') =>
+  site.formKey
+    ? `<input type="hidden" name="access_key" value="${site.formKey}"><input type="hidden" name="subject" value="${lang === 'en' ? 'New enquiry from blparda.com (EN)' : 'Nowe zapytanie ze strony blparda.com'}"><input type="hidden" name="from_name" value="blparda.com"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">`
+    : '';
+
 export function quoteForm(defaultType = '') {
   const opts = ['Reklama radiowa / TV / internet', 'Zapowiedzi na infolinię (IVR)', 'E-learning / szkolenie', 'Film / narracja / prezentacja', 'Dubbing / zwiastun', 'Nagranie po angielsku', 'Inne'];
   return `<form class="qf" data-endpoint="${esc(site.formEndpoint)}" data-mail="${site.email}" ${site.formEndpoint ? `action="${esc(site.formEndpoint)}" method="post"` : ''}>
@@ -98,6 +103,7 @@ export function quoteForm(defaultType = '') {
   <div><label for="f-use">Gdzie nagranie będzie emitowane? <span>(opcjonalnie)</span></label><input id="f-use" name="pole_eksploatacji" placeholder="np. radio lokalne, YouTube, centrala"></div>
   <div><label for="f-when">Na kiedy potrzebujesz nagrania? <span>(opcjonalnie)</span></label><input id="f-when" name="termin" placeholder="np. jutro do 12:00"></div>
   <div class="full"><label for="f-msg">Opis projektu <span>(wystarczy kilka zdań – tekst możesz wkleić, ale nie musisz)</span></label><textarea id="f-msg" name="wiadomosc" required></textarea></div>
+  ${formHidden('pl')}
   <div class="hp" aria-hidden="true"><label for="f-www">Strona firmy</label><input id="f-www" name="firma_www" tabindex="-1" autocomplete="off"></div>
   <p class="consent full">Administratorem danych jest Błażej Łukasz Parda (${site.email}). Dane z formularza przetwarzam, aby odpowiedzieć na zapytanie i przygotować wycenę (art. 6 ust. 1 lit. b RODO). Więcej w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
   <div class="full"><button class="btn btn-primary" type="submit">Wyceń nagranie</button></div>

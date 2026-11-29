@@ -13,7 +13,9 @@ export const site = {
   gtm: 'GTM-KVX23RWC',
   // Adres odbioru formularza (np. Formspree: https://formspree.io/f/xxxx).
   // Pusty = formularz otwiera program pocztowy z gotową wiadomością.
-  formEndpoint: '',
+  formEndpoint: 'https://api.web3forms.com/submit',
+  // Web3Forms (konto studio@blparda.com, formularz „blparda.com – wycena nagrania”). Klucz publiczny – może być w kodzie strony.
+  formKey: '0a7d0ab2-15c6-4d22-9b28-876d91c5b8b6',
   // Zdjęcia lektora (lokalnie w src/assets/img/): portret 4:5 w 3 rozmiarach, kwadrat do ramki autora, kadr 1200×630 do udostępnień
   portrait: '/assets/img/blazej-parda-750.jpg',
   portraitSizes: { 480: '/assets/img/blazej-parda-480.jpg', 750: '/assets/img/blazej-parda-750.jpg', 1100: '/assets/img/blazej-parda-1100.jpg' },

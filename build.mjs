@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/config.mjs';
 import { serviceExtra, services as servicesBase, clients, homeFaq, works, versus, videos, serviceVideos, videoCats, homeVideos, homeBackstage, pickVideos, finishedFirst } from './src/content.mjs';
-import { page, esc, abs, img, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid, nb } from './src/layout.mjs';
+import { formHidden, page, esc, abs, img, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid, nb } from './src/layout.mjs';
 
 // Usługi wzbogacone o unikalne sekcje (content.mjs → serviceExtra)
 const services = servicesBase.map((s) => {
@@ -448,6 +448,7 @@ ${quoteSection()}
   <div class="full"><label for="e-when">Deadline <span>(optional)</span></label><input id="e-when" name="termin" placeholder="e.g. tomorrow, 12:00 CET"></div>
   <div class="full"><label for="e-use">Usage <span>(e.g. online ads in Poland, 12 months)</span></label><input id="e-use" name="pole_eksploatacji"></div>
   <div class="full"><label for="e-msg">Script or project description <span>(a short brief is enough)</span></label><textarea id="e-msg" name="wiadomosc" required></textarea></div>
+  ${formHidden('en')}
   <div class="hp" aria-hidden="true"><label for="e-www">Website</label><input id="e-www" name="firma_www" tabindex="-1" autocomplete="off"></div>
   <p class="consent full">Błażej Łukasz Parda (${site.email}) is the data controller. I use the details you enter only to reply to your enquiry and prepare a quote (Art. 6(1)(b) GDPR). See the <a href="/en/privacy/">privacy policy</a>.</p>
   <div class="full"><button class="btn btn-primary" type="submit">Request a quote</button></div>
