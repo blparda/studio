@@ -41,7 +41,8 @@ export function wave(n = 96) {
 export function videoGrid(list = videos) {
   return `<ul class="videos">${list
     .map((v) => {
-      const thumb = v.yt ? `<img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">` : '';
+      const src = v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : v.thumb;
+      const thumb = src ? `<img src="${src}" alt="" loading="lazy" width="480" height="360">` : '';
       const data = v.yt ? `data-yt="${v.yt}"` : `data-vimeo="${v.vimeo}"`;
       return `<li><button class="video" type="button" ${data} aria-label="Odtwórz: ${esc(v.title)}">${thumb}<span class="play" aria-hidden="true"></span></button><p><strong>${esc(v.brand)}</strong> ${esc(v.title)}</p></li>`;
     })
@@ -106,7 +107,7 @@ export function quoteSection(defaultType = '', heading = 'Wyślij tekst, a odpis
 function header(path) {
   const cur = (p) => (path === p ? ' aria-current="page"' : '');
   return `<header class="site-header"><div class="wrap">
-  <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>Błażej Parda <small>lektor</small></a>
+  <a class="brand" href="/" aria-label="blparda – Błażej Łukasz Parda, lektor, strona główna"><span class="logo" aria-hidden="true">blparda<span>_</span></span><small>Błażej Łukasz Parda · lektor</small></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Główna">
     <div class="nav-drop"><button type="button" aria-expanded="false">Usługi</button><ul>${services

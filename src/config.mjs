@@ -3,7 +3,7 @@ export const site = {
   // Domena docelowa (bez ukośnika na końcu). Wpływa na canonical, sitemap, Open Graph.
   url: 'https://www.blparda.com',
   name: 'Błażej Łukasz Parda – lektor',
-  shortName: 'Błażej Parda',
+  shortName: 'Błażej Łukasz Parda',
   person: 'Błażej Łukasz Parda',
   phone: '+48 788 448 417',
   phoneShort: '788 448 417',

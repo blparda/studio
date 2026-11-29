@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/config.mjs';
-import { services, clients, homeFaq, works, versus, videos, serviceVideos } from './src/content.mjs';
+import { services, clients, homeFaq, works, versus, videos, serviceVideos, videoCats, homeVideos, pickVideos } from './src/content.mjs';
 import { page, esc, abs, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid } from './src/layout.mjs';
 
 const OUT = 'public';
@@ -66,7 +66,7 @@ const studioBlock = `<ul class="ticks">
   <div class="wrap">
     <div>
       <h1>Nagrania lektorskie z prawdziwym, niskim głosem</h1>
-      <p class="lead">Jestem Błażej Parda, lektor radiowy i telewizyjny od ponad 15 lat. Nagrywam reklamy, zapowiedzi na infolinię, e-learning, narracje i zwiastuny — po polsku i angielsku. Pilne nagranie nawet w 4 godziny.</p>
+      <p class="lead">Jestem Błażej Łukasz Parda, lektor radiowy i telewizyjny od ponad 15 lat. Nagrywam reklamy, zapowiedzi na infolinię, e-learning, narracje i zwiastuny — po polsku i angielsku. Pilne nagranie nawet w 4 godziny.</p>
       <div class="actions"><a class="btn btn-primary" href="#wycena">Wyślij tekst do wyceny</a>${telLink('hero')}</div>
       <p class="hero-proof">Mój głos słychać m.in. w <strong>zwiastunie „Spider-Man: Bez drogi do domu”</strong>, reklamach <strong>BIC, Milki i Allegro</strong> oraz na antenie <strong>RMF FM i Polskiego Radia</strong>.</p>
     </div>
@@ -83,8 +83,8 @@ const studioBlock = `<ul class="ticks">
 <section id="reklamy-wideo"><div class="wrap">
   <h2>Posłuchaj mnie w prawdziwych reklamach</h2>
   <p class="lead">Kilka spotów i filmów z moim głosem. Film ładuje się dopiero po kliknięciu.</p>
-  ${videoGrid(videos.slice(0, 6))}
-  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio wideo</a></p>
+  ${videoGrid(pickVideos(homeVideos))}
+  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio: ${videos.length} filmów</a></p>
 </div></section>
 
 <section id="uslugi" class="alt"><div class="wrap">
@@ -127,7 +127,7 @@ const studioBlock = `<ul class="ticks">
 
 ${quoteSection()}
 `;
-  emit('/', page({ path: '/', title: 'Nagrania lektorskie – Błażej Parda, niski męski głos', description: 'Lektor radiowy i TV z niskim, ciepłym męskim głosem. Ponad 15 lat doświadczenia: reklamy, infolinie, e-learning, filmy. Pilne nagrania nawet w 4 h.', body, alt: { pl: '/', en: '/en/' }, schema: [faqSchema(homeFaq), { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: 'pl-PL' }] }), { priority: 1.0 });
+  emit('/', page({ path: '/', title: 'Nagrania lektorskie – Błażej Łukasz Parda, niski męski głos', description: 'Lektor radiowy i TV z niskim, ciepłym męskim głosem. Ponad 15 lat doświadczenia: reklamy, infolinie, e-learning, filmy. Pilne nagrania nawet w 4 h.', body, alt: { pl: '/', en: '/en/' }, schema: [faqSchema(homeFaq), { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: 'pl-PL' }] }), { priority: 1.0 });
 }
 
 // ---------- Podstrony usług ----------
@@ -147,7 +147,7 @@ for (const s of services) {
 </div></section>
 
 ${(() => {
-  const vids = (serviceVideos[s.key] || []).map((id) => videos.find((v) => v.yt === id || v.vimeo === id)).filter(Boolean);
+  const vids = pickVideos(serviceVideos[s.key] || []);
   return vids.length ? `<section class="alt"><div class="wrap">
   <h2>Zobacz i posłuchaj: realizacje z moim głosem</h2>
   ${videoGrid(vids)}
@@ -206,14 +206,18 @@ ${quoteSection(s.formType)}
 <section class="page-hero"><div class="wrap">
   ${c.html}
   <h1>Portfolio lektora: reklamy, filmy i zwiastuny</h1>
-  <p class="lead">Reklamy telewizyjne i internetowe, filmy wizerunkowe i produktowe z moim głosem. Poniżej także próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
+  <p class="lead">${videos.length} filmów z moim głosem: kulisy nagrań w studiu, zwiastuny kinowe, dubbing, reklamy telewizyjne i filmy firmowe. Do tego próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
   <div class="actions"><a class="btn btn-primary" href="#wycena">Zapytaj o wycenę</a>${telLink('portfolio_hero')}</div>
 </div></section>
-<section><div class="wrap">
-  <h2>Reklamy i filmy</h2>
-  ${videoGrid()}
-</div></section>
-<section class="alt"><div class="wrap">
+<nav class="wrap cat-nav" aria-label="Kategorie portfolio"><ul>${videoCats.map((c) => `<li><a href="#${c.key}">${esc(c.title)}</a></li>`).join('')}<li><a href="#audio">Próbki audio</a></li></ul></nav>
+${videoCats
+  .map((c, i) => `<section id="${c.key}"${i % 2 ? ' class="alt"' : ''}><div class="wrap">
+  <h2>${esc(c.title)}</h2>
+  <p class="lead">${esc(c.lead)}</p>
+  ${videoGrid(videos.filter((v) => v.cat === c.key))}
+</div></section>`)
+  .join('\n')}
+<section id="audio" class="alt"><div class="wrap">
   <h2>Próbki audio</h2>
   <div class="audio-grid">
     ${player(site.albums.portfolio, 'Reklamy i zwiastuny', 'demo')}
@@ -223,7 +227,7 @@ ${quoteSection(s.formType)}
 </div></section>
 ${quoteSection()}
 `;
-  emit(p, page({ path: p, title: 'Portfolio lektora – reklamy i filmy | Błażej Parda', description: 'Posłuchaj i zobacz reklamy z głosem Błażeja Pardy: Wise, BNP Paribas, LEGO DREAMZzz, Kingston, Josera. Do tego próbki narracji i zapowiedzi IVR.', body, schema: [c.schema] }), { priority: 0.8 });
+  emit(p, page({ path: p, title: 'Portfolio lektora – reklamy i filmy | Błażej Łukasz Parda', description: 'Ponad 30 filmów z głosem lektora Błażeja Łukasza Pardy: Klarna, BIC, Spider-Man, DC Liga Super-Pets, Wise, BNP Paribas, Cartoon Network i inne.', body, schema: [c.schema] }), { priority: 0.8 });
 }
 
 // ---------- Cennik ----------
@@ -306,7 +310,8 @@ ${quoteSection()}
     <p>Poza samym głosem produkuję też reklamy radiowe — od pomysłu i tekstu, przez muzykę i efekty, po postprodukcję, mastering i kompresję pod emisję. Współpracuję z bankami głosów w Europie, więc jeśli potrzebujesz innego lektora albo innego języka, pomogę go dobrać.</p>
     <h2>Realizacje, z których jestem dumny</h2>
     <ul>${works.map((w) => `<li><strong>${esc(w.t)}</strong> — ${esc(w.d)}</li>`).join('')}</ul>
-    <p>W 2013 roku wygrałem 100 000 zł w konkursie Banku Millennium.</p>
+    <p>W 2013 roku wygrałem 100 000 zł w konkursie Banku Millennium — tym filmem:</p>
+    ${videoGrid([{ yt: '3a95aYH1uWU', brand: 'Bank Millennium', title: 'Film, który wygrał konkurs i 100 000 zł' }])}
     <h2>Studio</h2>
     ${studioBlock}
     <p>Nagrywam zdalnie dla klientów, agencji i studiów z całego świata. Podłączasz się do sesji przez Source-Connect, Cleanfeed albo SessionLinkPRO i słyszysz nagranie na żywo.</p>
@@ -340,7 +345,7 @@ ${quoteSection('', 'Porozmawiajmy o Twoim nagraniu')}
 </div></section>
 ${quoteSection('', 'Formularz wyceny')}
 `;
-  emit(p, page({ path: p, title: 'Kontakt i wycena nagrania lektorskiego – Błażej Parda', description: `Zamów nagranie lektorskie lub zapytaj o wycenę: ${site.email}, tel. ${site.phone}. Pracuję w dni robocze 10–21. Pilne nagrania nawet w 4 h.`, body, schema: [c.schema, { '@type': 'ContactPage', url: abs(p) }] }), { priority: 0.7 });
+  emit(p, page({ path: p, title: 'Kontakt i wycena nagrania lektorskiego – Błażej Łukasz Parda', description: `Zamów nagranie lektorskie lub zapytaj o wycenę: ${site.email}, tel. ${site.phone}. Pracuję w dni robocze 10–21. Pilne nagrania nawet w 4 h.`, body, schema: [c.schema, { '@type': 'ContactPage', url: abs(p) }] }), { priority: 0.7 });
 }
 
 // ---------- Blog ----------
@@ -358,7 +363,7 @@ ${quoteSection('', 'Formularz wyceny')}
 </div></section>
 ${quoteSection()}
 `;
-  emit(p, page({ path: p, title: 'Poradnik lektorski – teksty, ceny, infolinie | Błażej Parda', description: 'Poradniki o nagraniach lektorskich: ile kosztuje lektor, jak napisać spot radiowy, wzory zapowiedzi na infolinię, formaty plików i lektor AI czy człowiek.', body, schema: [c.schema, { '@type': 'Blog', name: 'Poradnik lektorski', url: abs(p), blogPost: posts.map((x) => ({ '@type': 'BlogPosting', headline: x.title, url: abs(`/blog/${x.slug}/`) })) }] }), { priority: 0.6 });
+  emit(p, page({ path: p, title: 'Poradnik lektorski – teksty, ceny, infolinie | B. Ł. Parda', description: 'Poradniki o nagraniach lektorskich: ile kosztuje lektor, jak napisać spot radiowy, wzory zapowiedzi na infolinię, formaty plików i lektor AI czy człowiek.', body, schema: [c.schema, { '@type': 'Blog', name: 'Poradnik lektorski', url: abs(p), blogPost: posts.map((x) => ({ '@type': 'BlogPosting', headline: x.title, url: abs(`/blog/${x.slug}/`) })) }] }), { priority: 0.6 });
 
   for (const x of posts) {
     const pp = `/blog/${x.slug}/`;
@@ -405,7 +410,7 @@ ${quoteSection()}
   <div class="wrap">
     <div>
       <h1>Polish voice over: a deep, warm, native male voice</h1>
-      <p class="lead">I’m Błażej Parda, a Polish radio and TV voice actor with over 15 years of experience. Commercials, trailers, e-learning, IVR and narration — recorded in my own studio and delivered fast.</p>
+      <p class="lead">I’m Błażej Łukasz Parda, a Polish radio and TV voice actor with over 15 years of experience. Commercials, trailers, e-learning, IVR and narration — recorded in my own studio and delivered fast.</p>
       <div class="actions"><a class="btn btn-primary" href="#quote">Get a quote</a>${telLink('hero_en', `Call ${site.phone}`)}</div>
       <p class="hero-proof">Polish trailer voice for <strong>“Spider-Man: No Way Home”</strong> and <strong>“DC League of Super-Pets”</strong>. Clients include <strong>BIC, Marvel, Warner Bros., Garmin, Autodesk, Shell and HILTI</strong>.</p>
     </div>
@@ -452,7 +457,7 @@ ${quoteSection()}
   <div class="prose" style="color:#c3cad6"><p>Please include: type of recording, usage (online, radio, TV, IVR, internal), licence period, approximate script length or duration, deadline, and whether you need a live directed session.</p><p><a class="btn btn-primary" style="color:#fff" href="mailto:${site.email}?subject=Polish%20voice%20over%20quote" data-loc="quote_en_btn">Email your script</a></p></div>
 </div></section>
 `;
-  emit(p, page({ path: p, lang: 'en', title: 'Polish Voice Over – Native Male Voice Actor | B. Parda', description: 'Native Polish male voice over artist with 15+ years in radio and TV. Commercials, trailers, IVR, e-learning. Live sessions via Source-Connect. Get a quote.', body, alt: { pl: '/', en: '/en/' }, schema: [faqSchema(faq)] }), { priority: 0.8 });
+  emit(p, page({ path: p, lang: 'en', title: 'Polish Voice Over – Native Male Voice Actor | B. Ł. Parda', description: 'Native Polish male voice over artist with 15+ years in radio and TV. Commercials, trailers, IVR, e-learning. Live sessions via Source-Connect. Get a quote.', body, alt: { pl: '/', en: '/en/' }, schema: [faqSchema(faq)] }), { priority: 0.8 });
 }
 
 // ---------- Polityka prywatności ----------
@@ -471,11 +476,11 @@ ${quoteSection()}
   <h2>Twoje prawa</h2>
   <p>Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia sprzeciwu. Przysługuje Ci też skarga do Prezesa Urzędu Ochrony Danych Osobowych. W sprawach danych osobowych napisz na <a href="mailto:${site.email}">${site.email}</a>.</p>
 </div></div></section>`;
-  emit(p, page({ path: p, title: 'Polityka prywatności i cookies | Błażej Parda – lektor', description: 'Zasady przetwarzania danych osobowych i plików cookies na stronie lektora Błażeja Łukasza Pardy.', body, noindex: true }), { skipSitemap: true });
+  emit(p, page({ path: p, title: 'Polityka prywatności i cookies | Błażej Łukasz Parda – lektor', description: 'Zasady przetwarzania danych osobowych i plików cookies na stronie lektora Błażeja Łukasza Pardy.', body, noindex: true }), { skipSitemap: true });
 }
 
 // ---------- 404 ----------
-emit('/404.html', page({ path: '/404.html', title: 'Nie znaleziono strony | Błażej Parda – lektor', description: 'Ta strona nie istnieje.', noindex: true, body: `<section class="page-hero"><div class="wrap"><h1>Tej strony tu nie ma</h1><p class="lead">Adres mógł się zmienić. Zacznij od <a style="color:#ffd39a" href="/">strony głównej</a> albo wybierz rodzaj nagrania:</p><ul class="contact-lines">${services.map((s) => `<li><a href="/${s.slug}/">${esc(s.nav)}</a></li>`).join('')}</ul></div></section>` }), { skipSitemap: true });
+emit('/404.html', page({ path: '/404.html', title: 'Nie znaleziono strony | Błażej Łukasz Parda – lektor', description: 'Ta strona nie istnieje.', noindex: true, body: `<section class="page-hero"><div class="wrap"><h1>Tej strony tu nie ma</h1><p class="lead">Adres mógł się zmienić. Zacznij od <a style="color:#ffd39a" href="/">strony głównej</a> albo wybierz rodzaj nagrania:</p><ul class="contact-lines">${services.map((s) => `<li><a href="/${s.slug}/">${esc(s.nav)}</a></li>`).join('')}</ul></div></section>` }), { skipSitemap: true });
 
 // ---------- Zasoby, sitemap, robots ----------
 fs.cpSync('src/assets', path.join(OUT, 'assets'), { recursive: true });

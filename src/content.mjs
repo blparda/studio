@@ -106,7 +106,7 @@ export const services = [
     listText: 'Zwiastuny kinowe, dubbing reklam i postaci animowanych. Mój głos słychać m.in. w zwiastunie „Spider-Man: Bez drogi do domu”.',
     formType: 'Dubbing / zwiastun',
     album: 'portfolio',
-    title: 'Lektor zwiastunów i dubbing reklam – Błażej Parda',
+    title: 'Lektor zwiastunów i dubbing reklam – Błażej Łukasz Parda',
     description: 'Lektor zwiastunów kinowych i dubbing reklam. Głos m.in. zwiastuna „Spider-Man: Bez drogi do domu”. Synchronizacja z obrazem i lektorem obcym.',
     h1: 'Lektor zwiastunów i dubbing reklam',
     lead: 'Niski głos, który niesie zwiastun kinowy, i postacie, które dają się polubić od pierwszej kwestii. Użyczam głosu bohaterom prawdziwym i bajkowym.',
@@ -149,25 +149,57 @@ export const versus = [
   ['Gotowy plik', 'Zwykle sam głos.', 'Głos z muzyką, efektami i masteringiem, w formacie pod radio, TV lub centralę.'],
 ];
 
-// Portfolio wideo (z dotychczasowej strony blparda.com). yt = YouTube ID, vimeo = Vimeo ID.
-export const videos = [
-  { yt: 'mxCtQiqP2wo', brand: 'Wise', title: 'Nagranie reklamy Wise — zza kulis studia' },
-  { yt: 'cRsVrhx_XRo', brand: 'BNP Paribas', title: 'Bankowość Premium w Banku BNP Paribas' },
-  { yt: 'AB5g9hcgaOI', brand: 'Cartoon Network', title: 'LEGO DREAMZzz – nowy serial' },
-  { vimeo: '1051992283', brand: 'Kingston Technology', title: 'Kingston – film wizerunkowy (PL)' },
-  { yt: '9GuMhSLXCWE', brand: 'Josera', title: 'Josera – karmy dla najbardziej wymagających psów' },
-  { yt: 'R7EqAzZ-qLU', brand: 'Jemy Eko', title: 'Przestaw się na eko!' },
-  { yt: 'FENP2LTVyL8', brand: 'Fiprex', title: 'Fiprex – w trosce o tych, których kochasz' },
-  { yt: 'zGVngq-y2EY', brand: 'Fiprex Duo', title: 'Fiprex Duo – reklama produktu' },
-  { yt: 'Yo5PTo7zQOo', brand: 'Teng Tools', title: 'Narzędzia Teng Tools – poczuj różnicę' },
-  { yt: 'eORWohrjisY', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango – film z poradami' },
+// Portfolio wideo. yt = YouTube ID, vimeo = Vimeo ID (+ thumb). cat: kulisy | reklamy | zwiastuny | narracja
+const VC = 'https://i.vimeocdn.com/video/';
+export const videoCats = [
+  { key: 'kulisy', title: 'Za kulisami: tak nagrywam reklamy', lead: 'Krótkie filmy z mojego studia — widać i słychać, jak powstaje nagranie.' },
+  { key: 'zwiastuny', title: 'Zwiastuny, dubbing i animacje', lead: 'Zwiastuny kinowe, dubbingowane reklamy i spoty dla Cartoon Network.' },
+  { key: 'reklamy', title: 'Reklamy telewizyjne i internetowe', lead: 'Gotowe spoty z moim głosem, opublikowane przez marki.' },
+  { key: 'narracja', title: 'Filmy firmowe, szkoleniowe i promocyjne', lead: 'Narracja do filmów wizerunkowych, szkoleń i materiałów promocyjnych.' },
 ];
+export const videos = [
+  { yt: 'qypBzSIXG1w', cat: 'kulisy', brand: 'Klarna', title: 'Za kulisami: nagrywam głos do reklamy Klarna' },
+  { yt: 'tE3UcIaHJV8', cat: 'kulisy', brand: 'BIC', title: 'Nagrywam głos do reklamy telewizyjnej BIC' },
+  { yt: 'mxCtQiqP2wo', cat: 'kulisy', brand: 'Wise', title: 'Nagranie reklamy Wise — zza kulis studia' },
+  { yt: '0BRnlsgDWic', cat: 'kulisy', brand: 'Kingston', title: 'Tak nagrywam głos do reklamy Kingston' },
+  { yt: 'q0spNqD8zrA', cat: 'kulisy', brand: 'Ochnik', title: 'Nagrywam głos dla marki Ochnik' },
+  { yt: 'HONJNcSQsUs', cat: 'kulisy', brand: 'Preparaty dla zwierząt', title: 'Nagrywam głos do reklamy preparatów dla zwierząt' },
+  { yt: 'seB7-Enls5E', cat: 'kulisy', brand: 'Produkty eko', title: 'Lektor w akcji — reklama ekologicznych produktów' },
+  { yt: 'OhxAq7dFSSU', cat: 'kulisy', brand: 'Wynajem aut', title: 'Nagranie dla firmy wynajmującej samochody' },
+  { yt: 'IHS0-VjxHfc', cat: 'kulisy', brand: 'Perfumy', title: 'Tak nagrywam głos do reklamy perfum' },
+  { yt: '6_NN9ZTlnLA', cat: 'kulisy', brand: 'Corn Flakes', title: 'Nagrywam głos do reklamy Corn Flakes' },
+  { yt: 'mfasH4G0BoI', cat: 'kulisy', brand: 'Qarson', title: 'Nagrywam reklamę dla Qarson' },
+  { yt: 'zrqgEWDfaJ0', cat: 'kulisy', brand: 'Marled', title: 'Nagranie lektorskie dla firmy Marled' },
+  { yt: 'IrFsuVmgkaU', cat: 'kulisy', brand: 'Doom', title: 'Nagranie głosu do reklamy gry Doom' },
+  { yt: 'TuLLoXWm_Kc', cat: 'zwiastuny', brand: 'Marvel', title: 'Spider-Man: Bez drogi do domu — nagranie zapowiedzi filmowej' },
+  { yt: '3EGUQuwByRo', cat: 'zwiastuny', brand: 'Warner Bros.', title: 'DC Liga Super-Pets — nagranie zwiastuna' },
+  { yt: 'q-QKk34p4Cg', cat: 'zwiastuny', brand: 'Black Adam', title: 'Nagrywam głos do zwiastuna filmu Black Adam' },
+  { yt: 'qYdhSPgY2FI', cat: 'zwiastuny', brand: 'Dubbing', title: 'Gram psa, pchłę, kleszcza i lektora — dubbing reklamy' },
+  { yt: 'f4KyLn8tEig', cat: 'zwiastuny', brand: 'Fiprex DUO', title: 'Pchły w szkole — dubbingowana reklama' },
+  { yt: '0O2CAU0Mflk', cat: 'zwiastuny', brand: 'Fiprex DUO', title: 'Fiprex DUO — reklama z dubbingiem postaci' },
+  { yt: 'AB5g9hcgaOI', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'LEGO DREAMZzz — nowy serial' },
+  { yt: 'mmZvA8YnQ2I', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Turniej Bakugan' },
+  { yt: 'LUDrM2IYvtA', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Tech Deck: Tytani Fingerboardingu' },
+  { yt: 'cRsVrhx_XRo', cat: 'reklamy', brand: 'BNP Paribas', title: 'Bankowość Premium w Banku BNP Paribas' },
+  { vimeo: '577569897', thumb: VC + '1194775675-ee869308b1164da72cb3230b38cfae1275c8b9d2167ba43fa6b8a3b22a4522e1-d_640', cat: 'reklamy', brand: 'Qarson', title: 'BMW 1 — nowe auto na abonament' },
+  { yt: '9GuMhSLXCWE', cat: 'reklamy', brand: 'Josera', title: 'Josera — karmy dla najbardziej wymagających psów' },
+  { yt: 'R7EqAzZ-qLU', cat: 'reklamy', brand: 'Jemy Eko', title: 'Przestaw się na eko!' },
+  { yt: 'FENP2LTVyL8', cat: 'reklamy', brand: 'Fiprex', title: 'Fiprex — w trosce o tych, których kochasz' },
+  { yt: 'zGVngq-y2EY', cat: 'reklamy', brand: 'Fiprex Duo', title: 'Fiprex Duo — reklama produktu' },
+  { yt: 'Yo5PTo7zQOo', cat: 'reklamy', brand: 'Teng Tools', title: 'Narzędzia Teng Tools — poczuj różnicę' },
+  { vimeo: '1051992283', thumb: VC + '1976974618-ac3ca707ef21d48c881fbca926cba673cc3ed66f72743df2fb68581bcd1d2b78-d_640', cat: 'narracja', brand: 'Kingston Technology', title: 'Kingston — film wizerunkowy (PL)' },
+  { yt: 'Xu6CPRufgLU', cat: 'narracja', brand: 'SolarEdge', title: 'Usługi szkoleniowe SolarEdge' },
+  { vimeo: '564594501', thumb: VC + '1167162441-796d7419995a7f28abdc777f66b4cb3f2f862c4de0408302bd6d2f933d981922-d_640', cat: 'narracja', brand: 'Visit Hungary', title: 'Węgry — film promocyjny' },
+  { yt: 'eORWohrjisY', cat: 'narracja', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango — film z poradami' },
+];
+export const homeVideos = ['qypBzSIXG1w', 'TuLLoXWm_Kc', 'tE3UcIaHJV8', '3EGUQuwByRo', 'mxCtQiqP2wo', 'cRsVrhx_XRo'];
 
-// Które filmy pokazać na której podstronie usługi (ID z listy videos)
+// Które filmy pokazać na której podstronie usługi
 export const serviceVideos = {
-  reklamy: ['mxCtQiqP2wo', 'cRsVrhx_XRo', '9GuMhSLXCWE', 'R7EqAzZ-qLU', 'FENP2LTVyL8', 'Yo5PTo7zQOo'],
-  elearning: ['eORWohrjisY', '1051992283', 'cRsVrhx_XRo'],
-  narracja: ['1051992283', 'eORWohrjisY', 'cRsVrhx_XRo', 'R7EqAzZ-qLU'],
-  dubbing: ['AB5g9hcgaOI', 'zGVngq-y2EY', 'FENP2LTVyL8', 'mxCtQiqP2wo'],
+  reklamy: ['qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo', '0BRnlsgDWic', 'q0spNqD8zrA', 'cRsVrhx_XRo', '577569897', '9GuMhSLXCWE', 'IHS0-VjxHfc'],
+  elearning: ['Xu6CPRufgLU', 'eORWohrjisY', '1051992283', '564594501'],
+  narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'R7EqAzZ-qLU', 'eORWohrjisY', 'seB7-Enls5E'],
+  dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig', 'IrFsuVmgkaU'],
   infolinia: [],
 };
+export const pickVideos = (ids) => ids.map((id) => videos.find((v) => v.yt === id || v.vimeo === id)).filter(Boolean);
