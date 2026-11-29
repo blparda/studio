@@ -220,6 +220,7 @@ export function page({ path, title, description, body, schema = [], lang = 'pl',
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="Dpt86cPtvtsHiecBJptGSQJvLO6xVwMysK4AHG1pnJc">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${path === '/404.html' ? '' : `<link rel="canonical" href="${abs(path)}">`}
