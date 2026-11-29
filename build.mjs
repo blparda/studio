@@ -612,6 +612,8 @@ emit('/404.html', page({ path: '/404.html', title: 'Nie znaleziono strony | Bła
 // ---------- Zasoby, sitemap, robots ----------
 fs.cpSync('src/assets', path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync('src/_headers', path.join(OUT, '_headers'));
+// Pliki weryfikacyjne itp. kopiowane 1:1 do katalogu głównego
+if (fs.existsSync('src/root')) fs.cpSync('src/root', OUT, { recursive: true });
 fs.cpSync('src/media', path.join(OUT, 'media'), { recursive: true });
 fs.copyFileSync('src/_redirects', path.join(OUT, '_redirects'));
 const today = new Date().toISOString().slice(0, 10);
