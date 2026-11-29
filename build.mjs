@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/config.mjs';
-import { services, clients, homeFaq, works, versus, videos, serviceVideos, videoCats, homeVideos, pickVideos } from './src/content.mjs';
+import { services, clients, homeFaq, works, versus, videos, serviceVideos, videoCats, homeVideos, homeBackstage, pickVideos, finishedFirst } from './src/content.mjs';
 import { page, esc, abs, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid } from './src/layout.mjs';
 
 const OUT = 'public';
@@ -81,8 +81,8 @@ const studioBlock = `<ul class="ticks">
 </div></div>
 
 <section id="reklamy-wideo"><div class="wrap">
-  <h2>Posłuchaj mnie w prawdziwych reklamach</h2>
-  <p class="lead">Kilka spotów i filmów z moim głosem. Film ładuje się dopiero po kliknięciu.</p>
+  <h2>Reklamy z moim głosem</h2>
+  <p class="lead">Spoty i filmy, które marki emitują w telewizji i internecie. Kliknij, żeby obejrzeć.</p>
   ${videoGrid(pickVideos(homeVideos))}
   <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio: ${videos.length} filmów</a></p>
 </div></section>
@@ -95,19 +95,19 @@ const studioBlock = `<ul class="ticks">
     .join('')}</ul>
 </div></section>
 
-<section class="alt" id="ai"><div class="wrap">
+<section id="ai"><div class="wrap">
   <h2>Lektor AI czy człowiek?</h2>
   <p class="lead">Syntezator przeczyta tekst. Ja go zinterpretuję — tak, żeby słuchacz uwierzył marce i zapamiętał, co ma zrobić.</p>
   ${versusTable}
   <p style="margin-top:1.5rem"><a href="/blog/lektor-ai-czy-prawdziwy-lektor/">Kiedy AI wystarczy, a kiedy warto zapłacić za człowieka</a></p>
 </div></section>
 
-<section><div class="wrap">
+<section class="alt"><div class="wrap">
   <h2>Jak wygląda współpraca</h2>
   ${steps}
 </div></section>
 
-<section class="alt"><div class="wrap split">
+<section><div class="wrap split">
   <div>
     <h2>Studio, które brzmi jak w radiu</h2>
     <p>Nagrywam we własnym, profesjonalnym studiu. Dzięki sesjom zdalnym pracuję z agencjami, studiami i firmami z całej Polski i zagranicy — bez dojazdów i bez czekania na termin w wynajętym studiu.</p>
@@ -118,6 +118,13 @@ const studioBlock = `<ul class="ticks">
     <h2>Wybrane realizacje</h2>
     <div class="works" style="grid-template-columns:1fr">${works.map((w) => `<div><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></div>`).join('')}</div>
   </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Za kulisami: tak powstaje nagranie</h2>
+  <p class="lead">Zajrzyj do mojego studia podczas nagrań dla Klarny, BIC i Wise.</p>
+  ${videoGrid(pickVideos(homeBackstage))}
+  <p style="margin-top:1.5rem"><a href="/portfolio/#kulisy">Więcej filmów zza kulis</a></p>
 </div></section>
 
 <section><div class="wrap narrow">
@@ -147,7 +154,7 @@ for (const s of services) {
 </div></section>
 
 ${(() => {
-  const vids = pickVideos(serviceVideos[s.key] || []);
+  const vids = finishedFirst(pickVideos(serviceVideos[s.key] || []));
   return vids.length ? `<section class="alt"><div class="wrap">
   <h2>Zobacz i posłuchaj: realizacje z moim głosem</h2>
   ${videoGrid(vids)}

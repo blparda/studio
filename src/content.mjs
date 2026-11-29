@@ -192,14 +192,18 @@ export const videos = [
   { vimeo: '564594501', thumb: VC + '1167162441-796d7419995a7f28abdc777f66b4cb3f2f862c4de0408302bd6d2f933d981922-d_640', cat: 'narracja', brand: 'Visit Hungary', title: 'Węgry — film promocyjny' },
   { yt: 'eORWohrjisY', cat: 'narracja', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango — film z poradami' },
 ];
-export const homeVideos = ['qypBzSIXG1w', 'TuLLoXWm_Kc', 'tE3UcIaHJV8', '3EGUQuwByRo', 'mxCtQiqP2wo', 'cRsVrhx_XRo'];
+// Strona główna: na górze gotowe reklamy, niżej (przy studiu) kulisy nagrań
+export const homeVideos = ['cRsVrhx_XRo', 'AB5g9hcgaOI', '577569897', '9GuMhSLXCWE', '1051992283', 'Yo5PTo7zQOo'];
+export const homeBackstage = ['qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'];
 
 // Które filmy pokazać na której podstronie usługi
 export const serviceVideos = {
-  reklamy: ['qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo', '0BRnlsgDWic', 'q0spNqD8zrA', 'cRsVrhx_XRo', '577569897', '9GuMhSLXCWE', 'IHS0-VjxHfc'],
+  reklamy: ['cRsVrhx_XRo', '577569897', '9GuMhSLXCWE', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
   elearning: ['Xu6CPRufgLU', 'eORWohrjisY', '1051992283', '564594501'],
   narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'R7EqAzZ-qLU', 'eORWohrjisY', 'seB7-Enls5E'],
   dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig', 'IrFsuVmgkaU'],
   infolinia: [],
 };
 export const pickVideos = (ids) => ids.map((id) => videos.find((v) => v.yt === id || v.vimeo === id)).filter(Boolean);
+// Gotowe reklamy przed filmami zza kulis (kolejność w obrębie grup bez zmian)
+export const finishedFirst = (list) => [...list.filter((v) => v.cat !== 'kulisy'), ...list.filter((v) => v.cat === 'kulisy')];
