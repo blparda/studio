@@ -71,6 +71,19 @@
     else closeMenu(true);
   });
 
+  // Podpowiedź wersji językowej (bez automatycznego przekierowania – przyjazne dla Google)
+  var hint = document.getElementById('lang-hint');
+  if (hint && !store('langHint')) {
+    var pageLang = document.documentElement.lang;
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(function (l) { return String(l).toLowerCase(); });
+    var wantsPl = langs.some(function (l) { return l.indexOf('pl') === 0; });
+    if ((pageLang === 'pl' && !wantsPl) || (pageLang === 'en' && wantsPl)) hint.hidden = false;
+    hint.addEventListener('click', function (e) {
+      if (e.target.closest('[data-lang-close]')) { store('langHint', 'closed'); hint.hidden = true; }
+      if (e.target.closest('[data-lang-go]')) { store('langHint', 'switched'); dl.push({ event: 'language_switch', from: pageLang }); }
+    });
+  }
+
   // Wideo ładowane dopiero po kliknięciu
   document.querySelectorAll('button.video').forEach(function (b) {
     b.addEventListener('click', function () {

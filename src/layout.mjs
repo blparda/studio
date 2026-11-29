@@ -243,6 +243,7 @@ ${gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new D
 <body>
 ${gtm ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''}
 <a class="skip" href="#main">${lang === 'en' ? 'Skip to content' : 'Przejdź do treści'}</a>
+<div class="lang-hint" id="lang-hint" hidden lang="${lang === 'en' ? 'pl' : 'en'}"><div class="wrap"><span>${lang === 'en' ? 'Ta strona jest też dostępna po polsku.' : 'This site is also available in English.'}</span> <a href="${lang === 'en' ? (alt && alt.pl ? alt.pl : '/') : (alt && alt.en ? alt.en : '/en/')}" hreflang="${lang === 'en' ? 'pl' : 'en'}" data-lang-go>${lang === 'en' ? 'Wersja polska' : 'English version'}</a> <button type="button" data-lang-close aria-label="${lang === 'en' ? 'Zamknij' : 'Close'}">×</button></div></div>
 ${header(path, lang)}
 <main id="main" tabindex="-1">
 ${body}
