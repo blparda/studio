@@ -194,6 +194,7 @@ export const videos = [
   { yt: 'cRsVrhx_XRo', cat: 'reklamy', brand: 'BNP Paribas', title: 'Bankowość Premium w Banku BNP Paribas' },
   { vimeo: '577569897', thumb: VC + '1194775675-ee869308b1164da72cb3230b38cfae1275c8b9d2167ba43fa6b8a3b22a4522e1-d_640', cat: 'reklamy', brand: 'Qarson', title: 'BMW 1 – nowe auto na abonament' },
   { yt: 'R7EqAzZ-qLU', cat: 'reklamy', brand: 'Jemy Eko', title: 'Przestaw się na eko!' },
+  { yt: 'lnwdzMU5hLw', cat: 'reklamy', brand: 'Refordog', title: 'Refordog – krople na pchły i kleszcze dla psów' },
   { yt: 'FENP2LTVyL8', cat: 'reklamy', brand: 'Fiprex', title: 'Fiprex – w trosce o tych, których kochasz' },
   { yt: 'zGVngq-y2EY', cat: 'reklamy', brand: 'Fiprex Duo', title: 'Fiprex Duo – reklama produktu' },
   { yt: 'Yo5PTo7zQOo', cat: 'reklamy', brand: 'Teng Tools', title: 'Narzędzia Teng Tools – poczuj różnicę' },
@@ -203,12 +204,12 @@ export const videos = [
   { yt: 'eORWohrjisY', cat: 'narracja', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango – film z poradami' },
 ];
 // Strona główna: na górze gotowe reklamy, niżej (przy studiu) kulisy nagrań
-export const homeVideos = ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'jfCY93nyji8', '1051992283', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'bic-tv', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo', 'AB5g9hcgaOI'];
+export const homeVideos = ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'jfCY93nyji8', '1051992283', 'lnwdzMU5hLw', 'R7EqAzZ-qLU', 'bic-tv', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo', 'AB5g9hcgaOI'];
 export const homeBackstage = ['mxCtQiqP2wo', 'OhxAq7dFSSU', 'IHS0-VjxHfc'];
 
 // Które filmy pokazać na której podstronie usługi
 export const serviceVideos = {
-  reklamy: ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'jfCY93nyji8', 'bic-tv', 'ochnik-1', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo', '577569897', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
+  reklamy: ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'jfCY93nyji8', 'lnwdzMU5hLw', 'bic-tv', 'ochnik-1', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo', '577569897', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
   elearning: ['Xu6CPRufgLU', 'eORWohrjisY', '1051992283', '564594501'],
   narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'R7EqAzZ-qLU', 'eORWohrjisY', 'seB7-Enls5E'],
   dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'irobot-roomba', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig'],
@@ -238,7 +239,7 @@ export const serviceExtra = {
       <li><strong>Nagranie.</strong> Nagrywam kilka interpretacji – energiczną, ciepłą, poważną. Na sesji zdalnej wybierasz wersję na żywo.</li>
       <li><strong>Muzyka i miks.</strong> Jeśli chcesz gotowy spot, dobieram muzykę i efekty z licencjonowanej biblioteki, miksuję i masteruję pod radio, telewizję albo internet.</li>
       <li><strong>Wersje i formaty.</strong> Z jednego nagrania przygotuję wersje 15-, 20-, 30- i 60-sekundowe oraz pliki dla każdej rozgłośni czy platformy.</li>
-    </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'Ochnik – kampania „Życie to podróż”', 'iRobot – Roomba Combo j7+ (dubbing postaci)', 'BNP Paribas – Bankowość Premium', 'Wise – reklama internetowa', 'Josera – karmy dla psów', 'Energa Obrót – kampania „Moc równowagi”', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
+    </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'Ochnik – kampania „Życie to podróż”', 'iRobot – Roomba Combo j7+ (dubbing postaci)', 'BNP Paribas – Bankowość Premium', 'Wise – reklama internetowa', 'Josera – karmy dla psów', 'Energa Obrót – kampania „Moc równowagi”', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Refordog, Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
     faqMore: [
       { q: 'Ile trwa nagranie spotu?', a: 'Popularne spoty oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Gotowa reklama z muzyką i miksem wymaga zwykle trochę więcej czasu – termin podam w wycenie.' },
       { q: 'Czy reklama internetowa kosztuje tyle samo co radiowa?', a: `Nie zawsze. Cena zależy od pola eksploatacji, czasu emisji i zasięgu kampanii. Wyjaśniam to dokładnie na stronie ${cennik}.` },
