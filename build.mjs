@@ -435,6 +435,7 @@ emit('/404.html', page({ path: '/404.html', title: 'Nie znaleziono strony | Bła
 
 // ---------- Zasoby, sitemap, robots ----------
 fs.cpSync('src/assets', path.join(OUT, 'assets'), { recursive: true });
+fs.copyFileSync('src/_headers', path.join(OUT, '_headers'));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
