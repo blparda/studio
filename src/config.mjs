@@ -14,8 +14,11 @@ export const site = {
   // Adres odbioru formularza (np. Formspree: https://formspree.io/f/xxxx).
   // Pusty = formularz otwiera program pocztowy z gotową wiadomością.
   formEndpoint: '',
-  // Zdjęcie lektora (docelowo podmień na plik w /assets/img/).
-  portrait: 'https://images.squarespace-cdn.com/content/v1/69e10c74a4d441558c04f8c0/1776356479400-YXTP4X9VNYF33QDG724D/M%C4%99ski+g%C5%82os.jpg',
+  // Zdjęcia lektora (lokalnie w src/assets/img/): portret 4:5 w 3 rozmiarach, kwadrat do ramki autora, kadr 1200×630 do udostępnień
+  portrait: '/assets/img/blazej-parda-750.jpg',
+  portraitSizes: { 480: '/assets/img/blazej-parda-480.jpg', 750: '/assets/img/blazej-parda-750.jpg', 1100: '/assets/img/blazej-parda-1100.jpg' },
+  avatar: '/assets/img/blazej-parda-160.jpg',
+  ogImage: '/assets/img/og-blazej-parda.jpg',
   sameAs: ['https://www.youtube.com/@blparda'],
   // Data ostatniej istotnej zmiany treści stron (sitemap lastmod) – aktualizuj przy zmianach tekstów
   updated: '2026-11-29',

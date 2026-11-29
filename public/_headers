@@ -9,14 +9,24 @@ https://:project.blparda.pages.dev/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Zasoby bez wersji w adresie (logo, favicon, zdjęcia, pliki czcionek): tydzień
 /assets/*
+  Cache-Control: public, max-age=604800
+
+# Pliki wersjonowane w adresie (?v=hash w layout.mjs): rok, immutable
+/assets/style.css
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/favicon.svg
+/assets/main.js
   ! Cache-Control
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/fonts.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
 /media/*
   Cache-Control: public, max-age=2592000

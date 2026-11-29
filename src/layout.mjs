@@ -2,12 +2,8 @@ import { site } from './config.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
-const V = { css: ver('style.css'), js: ver('main.js') };
+const V = { css: ver('style.css'), js: ver('main.js'), fonts: ver('fonts/fonts.css') };
 import { services, videos, albums } from './content.mjs';
-
-// Czcionki: build.mjs ustawia true, gdy udało się pobrać je na własny serwer
-let selfFonts = false;
-export const useSelfHostedFonts = (v) => { selfFonts = v; };
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const abs = (p) => site.url + p;
@@ -20,15 +16,18 @@ const icon = {
 };
 export { icon };
 
+// Obrazy z /assets/img/ – adres bezwzględny do og:image i schema.org
+export const img = (p) => (p.startsWith('http') ? p : abs(p));
+
 export const telLink = (loc = 'page', label = `Zadzwoń: ${site.phoneShort}`, cls = 'btn btn-ghost') =>
   `<a class="${cls}" href="tel:${site.phoneHref}" data-loc="${loc}">${icon.phone}${label}</a>`;
 
 export function bandcamp(album, title = 'Próbki nagrań', lang = 'pl') {
   const en = lang === 'en';
   const a = Object.values(albums).find((x) => x.id === album);
-  const list = a ? a.tracks : [];
+  const list = a ? (en && a.tracksEn ? a.tracksEn : a.tracks) : [];
   const shown = list.slice(0, 7);
-  return `<div class="audio-wrap"><button class="audio-facade" type="button" data-album="${album}" data-title="${esc(title)}"><span class="play" aria-hidden="true"></span><span>${en ? 'Play samples' : 'Odtwórz próbki'}<small>${list.length ? list.length + (en ? ' recordings · ' : ' nagrań · ') : ''}${en ? 'Bandcamp player' : 'odtwarzacz Bandcamp'}</small></span></button>${
+  return `<div class="audio-wrap"><button class="audio-facade" type="button" data-album="${album}" data-title="${esc(title)}" aria-label="${en ? 'Play samples' : 'Odtwórz próbki'}: ${esc(title)}${a ? ` (${en ? (a.titleEn || a.title) : a.title})` : ''}"><span class="play" aria-hidden="true"></span><span>${en ? 'Play samples' : 'Odtwórz próbki'}<small>${list.length ? list.length + (en ? ' recordings · ' : ' nagrań · ') : ''}${en ? 'Bandcamp player' : 'odtwarzacz Bandcamp'}</small></span></button>${
     shown.length ? `<ol class="tracks">${shown.map((t) => `<li>${esc(t)}</li>`).join('')}${list.length > shown.length ? `<li class="more">${en ? 'and ' + (list.length - shown.length) + ' more' : 'i ' + (list.length - shown.length) + ' więcej'}</li>` : ''}</ol>` : ''
   }</div>`;
 }
@@ -50,13 +49,17 @@ export function wave(n = 96) {
   return `<div class="wave" aria-hidden="true">${out}</div>`;
 }
 
+// Siatka filmów: podpis „Marka + tytuł” (tytuł nie powtarza marki). Na /en/ tytuł z pola titleEn.
 export function videoGrid(list = videos, lang = 'pl') {
+  const en = lang === 'en';
   return `<ul class="videos">${list
     .map((v) => {
+      const t = en && v.titleEn ? v.titleEn : v.title;
       const src = v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : v.thumb;
       const thumb = src ? `<img src="${src}" alt="" loading="lazy" width="480" height="360">` : '';
       const data = v.yt ? `data-yt="${v.yt}"` : v.mp4 ? `data-mp4="${v.mp4}"` : `data-vimeo="${v.vimeo}"`;
-      return `<li><button class="video" type="button" ${data} aria-label="${lang === 'en' ? 'Play' : 'Odtwórz'}: ${esc(v.title)}">${thumb}<span class="play" aria-hidden="true"></span></button><p><strong>${esc(v.brand)}</strong> ${esc(v.title)}</p></li>`;
+      const label = `${en ? 'Play' : 'Odtwórz'}: ${esc(v.brand)} – ${esc(t)}`;
+      return `<li><button class="video" type="button" ${data} aria-label="${label}">${thumb}<span class="play" aria-hidden="true"></span></button><p><strong>${esc(v.brand)}</strong> ${esc(t)}</p></li>`;
     })
     .join('')}</ul>`;
 }
@@ -102,7 +105,7 @@ export function quoteForm(defaultType = '') {
 </form>`;
 }
 
-export function quoteSection(defaultType = '', heading = 'Wyślij tekst, a odpiszę z wyceną i terminem') {
+export function quoteSection(defaultType = '', heading = 'Opisz nagranie, a odpiszę z wyceną i terminem') {
   return `<section class="quote" id="wycena"><div class="wrap split">
   <div>
     <h2>${heading}</h2>
@@ -121,14 +124,14 @@ function header(path, lang) {
   const cur = (p) => (path === p ? ' aria-current="page"' : '');
   if (lang === 'en') {
     return `<header class="site-header"><div class="wrap">
-  <a class="brand" href="/en/" aria-label="blparda – Błażej Łukasz Parda, Polish voice over, home"><span class="logo" aria-hidden="true">blparda<span>_</span></span><small>Błażej Łukasz Parda · voice over</small></a>
+  <a class="brand" href="/en/" aria-label="blparda – Błażej Łukasz Parda, Polish voice-over, home"><span class="logo" aria-hidden="true">blparda<span>_</span></span><small>Błażej Łukasz Parda · voice-over</small></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="/en/#services">Services</a>
     <a href="/en/#demos">Demos</a>
     <a href="/en/#videos">Videos</a>
     <a href="/en/#faq">FAQ</a>
-    <a href="/" hreflang="pl" lang="pl">PL</a>
+    <a href="/" hreflang="pl" lang="pl" title="Polska wersja">PL</a>
     <a class="btn btn-primary" href="#quote">Get a quote</a>
   </nav>
 </div></header>`;
@@ -154,23 +157,23 @@ function footer(lang) {
   const en = lang === 'en';
   const cols = en
     ? `<div><h2>Services</h2><ul><li><a href="/en/#services">Commercials and trailers</a></li><li><a href="/en/#services">E-learning and corporate films</a></li><li><a href="/en/#services">IVR and on-hold messages</a></li><li><a href="/en/#services">Dubbing and localisation</a></li></ul></div>
-    <div><h2>More</h2><ul><li><a href="/en/#demos">Audio demos</a></li><li><a href="/en/#videos">Video portfolio</a></li><li><a href="/" hreflang="pl">Polska wersja strony</a></li></ul></div>`
+    <div><h2>More</h2><ul><li><a href="/en/#demos">Audio demos</a></li><li><a href="/en/#videos">Video portfolio</a></li><li><a href="/" hreflang="pl" lang="pl">Polska wersja strony</a></li></ul></div>`
     : `<div><h2>Usługi</h2><ul>${services.map((s) => `<li><a href="/${s.slug}/">${esc(s.nav)}</a></li>`).join('')}</ul></div>
     <div><h2>Strona</h2><ul><li><a href="/portfolio/">Portfolio wideo</a></li><li><a href="/cennik/">Cena i wycena</a></li><li><a href="/o-mnie/">O mnie i studio</a></li><li><a href="/blog/">Poradnik</a></li><li><a href="/en/" hreflang="en">Polish voice over (EN)</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>`;
   return `<footer class="site-footer"><div class="wrap">
   <div class="cols">
     <div>
-      <h2>Błażej Łukasz Parda – ${en ? 'Polish voice over' : 'lektor'}</h2>
+      <h2>Błażej Łukasz Parda – ${en ? 'Polish voice-over' : 'lektor'}</h2>
       <p>${en ? 'Voice-over for commercials, trailers, e-learning, IVR and corporate films. Remote sessions for clients in Poland and worldwide.' : 'Nagrania lektorskie dla reklam, infolinii, e-learningu, filmów i zwiastunów. Nagrywam zdalnie – dla klientów z całej Polski i z zagranicy.'}</p>
       <ul><li><a href="tel:${site.phoneHref}" data-loc="footer">${site.phone}</a></li><li><a href="mailto:${site.email}" data-loc="footer">${site.email}</a></li></ul>
     </div>
     ${cols}
   </div>
-  <div class="legal"><span>© ${new Date().getFullYear()} Błażej Łukasz Parda</span><span><a href="/polityka-prywatnosci/">${en ? 'Privacy and cookies (PL)' : 'Polityka prywatności i cookies'}</a> · <button type="button" class="linklike" data-consent-open>${en ? 'Cookie settings' : 'Ustawienia cookies'}</button></span></div>
+  <div class="legal"><span>© ${new Date().getFullYear()} Błażej Łukasz Parda</span><span><a href="${en ? '/en/privacy/' : '/polityka-prywatnosci/'}">${en ? 'Privacy and cookies' : 'Polityka prywatności i cookies'}</a> · <button type="button" class="linklike" data-consent-open>${en ? 'Cookie settings' : 'Ustawienia cookies'}</button></span></div>
 </div></footer>
 <div class="mobile-bar">${telLink('mobile_bar', en ? 'Call' : 'Zadzwoń')}<a class="btn btn-primary" href="${en ? '#quote' : '#wycena'}">${en ? 'Get a quote' : 'Wyceń'}</a></div>
 <div class="consent-bar" id="consent" hidden role="dialog" aria-label="${en ? 'Cookies' : 'Pliki cookies'}">
-  <p>${en ? 'With your consent I use Google cookies (Analytics, Ads) for statistics and ad personalisation (remarketing). You can change your choice in the footer.' : 'Za Twoją zgodą używam cookies Google (Analytics, Ads) do statystyk i personalizacji reklam (remarketing). Zgodę zmienisz w każdej chwili w stopce.'} <a href="/polityka-prywatnosci/">${en ? 'Details' : 'Szczegóły'}</a></p>
+  <p>${en ? 'With your consent I use Google cookies (Analytics, Ads) for statistics and ad personalisation (remarketing). You can change your choice at any time via “Cookie settings” in the footer.' : 'Za Twoją zgodą używam cookies Google (Analytics, Ads) do statystyk i personalizacji reklam (remarketing). Zgodę zmienisz w każdej chwili w stopce.'} <a href="${en ? '/en/privacy/#cookies' : '/polityka-prywatnosci/#cookies'}">${en ? 'Details' : 'Szczegóły'}</a></p>
   <div class="actions"><button class="btn btn-primary" data-consent="all">${en ? 'Accept all' : 'Akceptuję wszystkie'}</button><button class="btn btn-primary" data-consent="necessary">${en ? 'Necessary only' : 'Tylko niezbędne'}</button></div>
 </div>`;
 }
@@ -181,10 +184,10 @@ export const orgSchema = () => ({
   name: 'Błażej Łukasz Parda – nagrania lektorskie',
   url: abs('/'),
   logo: abs('/assets/logo.png'),
-  image: site.portrait,
+  image: img(site.portrait),
   telephone: site.phone,
   email: site.email,
-  areaServed: [{ '@type': 'Country', name: 'Polska' }, 'Worldwide'],
+  areaServed: [{ '@type': 'Country', name: 'Poland' }, 'Worldwide'],
   knowsLanguage: ['pl', 'en'],
   founder: { '@id': abs('/#person') },
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
@@ -195,7 +198,7 @@ export const personSchema = () => ({
   '@id': abs('/#person'),
   name: site.person,
   jobTitle: 'Lektor',
-  image: site.portrait,
+  image: img(site.portrait),
   url: abs('/o-mnie/'),
   worksFor: { '@id': abs('/#studio') },
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
@@ -204,8 +207,8 @@ export const personSchema = () => ({
 export function page({ path, title, description, body, schema = [], lang = 'pl', ogType = 'website', alt = null, noindex = false }) {
   const graph = { '@context': 'https://schema.org', '@graph': [orgSchema(), personSchema(), ...schema] };
   const gtm = site.gtm;
-  const hreflang = alt ? `<link rel="alternate" hreflang="pl" href="${abs(alt.pl)}"><link rel="alternate" hreflang="en" href="${abs(alt.en)}"><link rel="alternate" hreflang="x-default" href="${abs(alt.pl)}">` : '';
-  const fix = (h) => (body.includes('id="wycena"') || body.includes('id="quote"') ? h : h.replaceAll('href="#wycena"', 'href="/kontakt/#wycena"'));
+  const hreflang = alt ? `<link rel="alternate" hreflang="pl" href="${abs(alt.pl)}"><link rel="alternate" hreflang="en" href="${abs(alt.en)}"><link rel="alternate" hreflang="x-default" href="${abs(alt.en)}">` : '';
+  const fix = (h) => (body.includes('id="wycena"') || body.includes('id="quote"') ? h : h.replaceAll('href="#wycena"', 'href="/kontakt/#wycena"').replaceAll('href="#quote"', 'href="/en/#quote"'));
   return fix(`<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -218,17 +221,20 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 ${hreflang}
 <meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="${lang === 'en' ? 'en_GB' : 'pl_PL'}">
-<meta property="og:site_name" content="Błażej Łukasz Parda – lektor">
+${alt ? `<meta property="og:locale:alternate" content="${lang === 'en' ? 'pl_PL' : 'en_GB'}">` : ''}
+<meta property="og:site_name" content="${lang === 'en' ? 'Błażej Łukasz Parda – Polish voice-over' : 'Błażej Łukasz Parda – lektor'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${abs(path)}">
-<meta property="og:image" content="${site.portrait}">
+<meta property="og:image" content="${img(site.ogImage)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${lang === 'en' ? 'Błażej Łukasz Parda – Polish voice-over' : 'Błażej Łukasz Parda – lektor radiowy i telewizyjny'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18202e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-${selfFonts ? `<link rel="stylesheet" href="/assets/fonts/fonts.css">` : `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">`}
+<link rel="preload" href="/assets/fonts/bricolage-2.woff2" as="font" type="font/woff2" crossorigin>
+${lang === 'en' ? '' : '<link rel="preload" href="/assets/fonts/bricolage-1.woff2" as="font" type="font/woff2" crossorigin>\n'}<link rel="stylesheet" href="/assets/fonts/fonts.css?v=${V.fonts}">
 <link rel="stylesheet" href="/assets/style.css?v=${V.css}">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var c=null;try{c=localStorage.getItem('consent')}catch(e){}gtag('consent','default',{ad_storage:c||'denied',ad_user_data:c||'denied',ad_personalization:c||'denied',analytics_storage:c||'denied',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 ${gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>` : ''}
@@ -238,7 +244,7 @@ ${gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new D
 ${gtm ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''}
 <a class="skip" href="#main">${lang === 'en' ? 'Skip to content' : 'Przejdź do treści'}</a>
 ${header(path, lang)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 ${footer(lang)}

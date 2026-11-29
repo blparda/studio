@@ -7,11 +7,10 @@ export const services = [
     key: 'reklamy',
     slug: 'lektor-reklamy',
     nav: 'Reklamy radiowe, TV i online',
-    listTitle: 'Reklamy',
     listText: 'Spoty radiowe, reklamy telewizyjne, wideo na YouTubie i w mediach społecznościowych. Mogę też przygotować całą reklamę: tekst, muzykę i miks pod emisję.',
     formType: 'Reklama radiowa / TV / internet',
     album: 'portfolio',
-    title: 'Lektor do reklamy radiowej, TV i internetowej | Parda',
+    title: 'Lektor do reklamy radiowej, TV i internetowej – B. Ł. Parda',
     description: 'Lektor reklam radiowych, TV i internetowych. Nagranie dopasowane do timingu spotu, produkcja z muzyką i masteringiem pod emisję. Posłuchaj próbek.',
     h1: 'Lektor do reklamy radiowej, telewizyjnej i internetowej',
     lead: 'Niski, ciepły męski głos, który słuchacz zapamiętuje. Nagrywam spoty po polsku i angielsku dla radia, telewizji, YouTube’a i mediów społecznościowych – od samego głosu po gotową reklamę z muzyką i miksem pod emisję.',
@@ -21,7 +20,7 @@ export const services = [
     extraTitle: 'Gotowa reklama, nie tylko głos',
     extra: `<p>Jeśli nie masz jeszcze tekstu, pomogę go napisać. Dobiorę muzykę i efekty z licencjonowanej biblioteki, zmiksuję i zmasteruję nagranie tak, żeby brzmiało głośno i czysto na antenie. Dostajesz plik gotowy do wysłania do rozgłośni.</p>`,
     faq: [
-      { q: 'Ile kosztuje nagranie spotu radiowego?', a: 'Cena zależy przede wszystkim od pola eksploatacji (radio lokalne, ogólnopolskie, internet, TV), okresu licencji i długości tekstu. Napisz, gdzie i jak długo spot będzie emitowany, a podam konkretną kwotę. Więcej w zakładce <a href="/cennik/">cennik</a>.' },
+      { q: 'Ile kosztuje nagranie spotu radiowego?', a: 'Cena zależy przede wszystkim od pola eksploatacji (radio lokalne, ogólnopolskie, internet, TV), okresu licencji i długości tekstu. Napisz, gdzie i jak długo spot będzie emitowany, a podam konkretną kwotę. Więcej na stronie <a href="/cennik/">Cena i wycena</a>.' },
       { q: 'Ile słów zmieści się w spocie 30-sekundowym?', a: 'Orientacyjnie 55–70 słów w naturalnym tempie. Szczegóły i tabela dla innych długości w artykule <a href="/blog/jak-napisac-tekst-spotu-radiowego/">jak napisać tekst spotu radiowego</a>.' },
       { q: 'Czy mogę reżyserować nagranie na żywo?', a: 'Tak. Łączymy się przez Source-Connect, Cleanfeed lub SessionLinkPRO – słyszysz nagranie w jakości studyjnej i od razu mówisz, co zmienić.' },
       { q: 'Czy dodasz muzykę i efekty?', a: 'Tak, korzystam z licencjonowanej biblioteki muzyki i efektów. Mogę też podłożyć głos pod Twoją muzykę i dopasować timing do obrazu.' },
@@ -32,22 +31,21 @@ export const services = [
     key: 'infolinia',
     slug: 'lektor-infolinia',
     nav: 'Zapowiedzi na infolinię (IVR)',
-    listTitle: 'Infolinie i IVR',
     listText: 'Powitania, menu wyboru, komunikaty oczekiwania i poza godzinami pracy. Po polsku i angielsku, w formacie gotowym do wgrania na centralę.',
     formType: 'Zapowiedzi na infolinię (IVR)',
     album: 'infolinia',
-    title: 'Nagrania na infolinię i zapowiedzi IVR – lektor Parda',
+    title: 'Nagrania na infolinię i zapowiedzi IVR – B. Ł. Parda',
     description: 'Nagrania na infolinię i zapowiedzi IVR: powitanie, menu, komunikaty. Głos z muzyką lub bez, pliki u-Law WAV 8 kHz gotowe do wgrania do centrali.',
     h1: 'Nagrania na infolinię i zapowiedzi IVR',
     lead: 'Pierwszy głos, który słyszy Twój klient, kiedy dzwoni do firmy. Nagrywam powitania, menu wyboru i komunikaty dla central telefonicznych i call center – po polsku i angielsku, w formacie gotowym do wgrania.',
-    proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Nagrywałem zapowiedzi m.in. dla Hertz i 1Core. Pliki u-Law WAV, 8 kHz, mono gotowe do wgrania; pilne nawet w ok. 4 godziny (dni robocze 10:00–21:00).',
+    proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Nagrywałem zapowiedzi m.in. dla firm Hertz i 1Core. Pliki u-Law WAV, 8 bit, 8 kHz, mono gotowe do wgrania. Pilne – nawet w ok. 4 godziny (dni robocze 10:00–21:00).',
     intro: `<p>Dobra zapowiedź na infolinii jest krótka, spokojna i zrozumiała za pierwszym razem. Nagrywam komunikaty z podkładem muzycznym, z logo dźwiękowym albo sam głos. Każdy plik dostajesz z poprawnymi parametrami technicznymi – najczęściej centrale wymagają formatu <strong>u-Law WAV, 8 bit, 8 kHz, mono</strong>, ale przygotuję też A-Law, MP3 czy inny format, który wskaże Twój dostawca.</p>`,
     bullets: ['zapowiedzi dla call center i biur obsługi klienta', 'powitanie i informacja o nagrywaniu rozmów', 'menu wyboru (IVR) z opcjami dla działów', 'komunikaty oczekiwania i muzyka na czekanie', 'komunikaty poza godzinami pracy, na weekendy i święta', 'poczta głosowa', 'wersje polska i angielska'],
     extraTitle: 'Nie masz jeszcze tekstu?',
-    extra: `<p>Przygotowałem <a href="/blog/zapowiedzi-na-infolinie-przyklady/">gotowe wzory zapowiedzi na infolinię</a>, które możesz dopasować do swojej firmy. Mogę też pomóc ułożyć menu tak, by dzwoniący szybko trafiał we właściwe miejsce.</p>`,
+    extra: `<p>Przygotowałem <a href="/blog/zapowiedzi-na-infolinie-przyklady/">gotowe wzory zapowiedzi na infolinię</a>, które możesz dopasować do swojej firmy.</p>`,
     faq: [
       { q: 'W jakim formacie dostanę nagrania na centralę?', a: 'W takim, jakiego wymaga Twoja centrala. Najczęściej jest to u-Law WAV, 8 bit, 8 kHz, mono. Jeśli nie wiesz, zapytaj dostawcę centrali albo przeczytaj <a href="/blog/format-plikow-centrala-telefoniczna/">poradnik o formatach plików</a>.' },
-      { q: 'Jak szybko nagrasz zapowiedzi?', a: 'Krótkie komunikaty zwykle oddaję tego samego lub następnego dnia roboczego. W pilnej sytuacji – nawet w około 4 godziny.' },
+      { q: 'Jak szybko nagrasz zapowiedzi?', a: 'Krótkie komunikaty zwykle oddaję tego samego lub następnego dnia roboczego. W pilnej sytuacji – nawet w ok. 4 godziny w dni robocze.' },
       { q: 'Czy nagrasz też wersję angielską?', a: 'Tak, nagrywam po polsku i angielsku. Przy innych językach współpracuję z lektorami zagranicznymi z banku głosów.' },
       { q: 'Czy mogę dodać muzykę na czekanie?', a: 'Tak. Dobiorę licencjonowaną muzykę albo zmiksuję głos z Twoim podkładem lub logo dźwiękowym.' },
     ],
@@ -57,7 +55,6 @@ export const services = [
     key: 'elearning',
     slug: 'lektor-e-learning',
     nav: 'E-learning i szkolenia',
-    listTitle: 'E-learning i szkolenia',
     listText: 'Kursy online, szkolenia BHP i produktowe, onboarding, audioprzewodniki. Równe tempo, czytelna dykcja, timing pod slajdy.',
     formType: 'E-learning / szkolenie',
     album: 'narracja',
@@ -68,10 +65,10 @@ export const services = [
     proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Narracje m.in. dla SolarEdge, DHL Express, Renault Group i Grupy Eurocash. Pliki nazwane według slajdów.',
     intro: `<p>W e-learningu głos pracuje dłużej niż w reklamie: kursant słucha go przez kilkanaście, czasem kilkadziesiąt minut. Dlatego stawiam na naturalną, spokojną narrację, poprawną wymowę terminów branżowych i nazw obcych oraz stałe brzmienie we wszystkich modułach – także wtedy, gdy kurs aktualizujesz po kilku miesiącach.</p>`,
     bullets: ['kursy e-learningowe (SCORM, LMS, platformy kursowe)', 'szkolenia BHP, compliance i produktowe', 'onboarding nowych pracowników', 'webinary i prezentacje szkoleniowe', 'audioprzewodniki po muzeach i wystawach', 'podział nagrań na pliki według slajdów lub scen', 'synchronizacja z animacją lub z wersją obcojęzyczną'],
-    extraTitle: 'Jak przygotować skrypt?',
-    extra: `<p>Najlepiej w arkuszu lub dokumencie, z numerem slajdu przy każdym fragmencie. Wskazówki, jak zapisywać liczby, skróty i nazwy obce, znajdziesz w artykule <a href="/blog/jak-przygotowac-tekst-dla-lektora/">jak przygotować tekst dla lektora</a>.</p>`,
+    extraTitle: 'Spójne brzmienie całego kursu',
+    extra: `<p>Nagrywam w tym samym studiu, na tym samym mikrofonie i z tymi samymi ustawieniami, więc moduł dograny po kilku miesiącach brzmi jak reszta kursu. Wymowę terminów branżowych i nazw ustalamy na początku – potem brzmi tak samo w każdym module.</p>`,
     faq: [
-      { q: 'Jak liczy się cenę nagrania e-learningu?', a: 'Głównie według długości tekstu (strona A4 to 1800 znaków ze spacjami) i pola eksploatacji, np. szkolenie wewnętrzne lub kurs sprzedawany publicznie. Ceny podaję netto – doliczam do nich 23% VAT i wystawiam fakturę VAT.' },
+      { q: 'Jak wyceniasz nagranie e-learningu?', a: 'Głównie według długości tekstu (strona A4 to 1800 znaków ze spacjami) i pola eksploatacji, np. szkolenie wewnętrzne lub kurs sprzedawany publicznie. Ceny podaję netto – doliczam do nich 23% VAT i wystawiam fakturę VAT.' },
       { q: 'Czy podzielisz nagranie na pliki według slajdów?', a: 'Tak. Pliki nazywam zgodnie z Twoim skryptem, więc od razu wgrywasz je do programu, w którym tworzysz kurs.' },
       { q: 'Czy nagrasz kurs po angielsku?', a: 'Tak, nagrywam także po angielsku. Inne języki zapewniam we współpracy z lektorami zagranicznymi.' },
       { q: 'A co, jeśli za pół roku zmienimy treść kursu?', a: 'Nagram poprawione fragmenty w tym samym studiu i na tym samym sprzęcie, więc brzmienie będzie spójne z resztą kursu.' },
@@ -82,7 +79,6 @@ export const services = [
     key: 'narracja',
     slug: 'lektor-film-narracja',
     nav: 'Narracja do filmów i prezentacji',
-    listTitle: 'Filmy i narracje',
     listText: 'Filmy firmowe, dokumentalne, animacje, prezentacje produktowe i audiobooki. Także synchronizacja z istniejącym filmem.',
     formType: 'Film / narracja / prezentacja',
     album: 'narracja',
@@ -91,7 +87,7 @@ export const services = [
     h1: 'Lektor do filmu – narracja do filmów firmowych, animacji i dokumentów',
     lead: 'Filmy firmowe, dokumenty, animacje explainer, prezentacje produktowe i audiobooki. Nagrywam narrację po polsku i angielsku i dopasowuję ją do obrazu – także do filmu, który ma już wersję obcojęzyczną.',
     proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Narracje m.in. dla BNP Paribas, DHL Express, L’Oréal i Kingston. Zdalna reżyseria na żywo: Source-Connect, Cleanfeed, SessionLinkPRO.',
-    intro: `<p>Narracja w filmie prowadzi widza: nadaje tempo, buduje napięcie albo zaufanie. Nagrywam z podkładem muzycznym, z logo dźwiękowym lub sam głos – w zależności od tego, czy montaż robisz sam, czy chcesz dostać gotową ścieżkę. Jeśli masz film z angielskim lub niemieckim lektorem, nagram polską wersję zsynchronizowaną z obrazem.</p>`,
+    intro: `<p>Narracja w filmie prowadzi widza: nadaje tempo, buduje napięcie albo zaufanie. Nagrywam z podkładem muzycznym, z logo dźwiękowym lub sam głos – w zależności od tego, czy montaż robisz sam, czy chcesz dostać gotową ścieżkę.</p>`,
     bullets: ['filmy firmowe i wizerunkowe', 'filmy dokumentalne i reportaże', 'animacje explainer i motion design', 'prezentacje produktowe i targowe', 'audiobooki i podcasty', 'lokalizacja filmów: synchronizacja z oryginalnym lektorem'],
     extraTitle: 'Zdalnie, z całego świata',
     extra: `<p>Agencje i studia z zagranicy mogą podłączyć się do sesji przez Source-Connect, Cleanfeed lub SessionLinkPRO. Reżyser słyszy nagranie na żywo w jakości studyjnej, a ja wprowadzam poprawki od ręki.</p>`,
@@ -106,18 +102,17 @@ export const services = [
     key: 'dubbing',
     slug: 'lektor-dubbing-zwiastuny',
     nav: 'Dubbing i zwiastuny filmowe',
-    listTitle: 'Dubbing i zwiastuny',
     listText: 'Zwiastuny kinowe, dubbing reklam i postaci animowanych. Mój głos słychać m.in. w zwiastunie „Spider-Man: Bez drogi do domu”.',
     formType: 'Dubbing / zwiastun',
     album: 'portfolio',
     title: 'Lektor zwiastunów i dubbing reklam – Błażej Łukasz Parda',
-    description: 'Lektor zwiastunów kinowych i dubbing reklam. Głos m.in. zwiastuna „Spider-Man: Bez drogi do domu”. Synchronizacja z obrazem i lektorem obcym.',
+    description: 'Lektor zwiastunów kinowych i dubbing reklam. Głos m.in. zwiastuna „Spider-Man: Bez drogi do domu”. Synchronizacja z obrazem i z obcojęzycznym lektorem.',
     h1: 'Lektor zwiastunów i dubbing reklam',
-    lead: 'Niski głos, który niesie zwiastun kinowy, i postacie, które dają się polubić od pierwszej kwestii. Użyczam głosu bohaterom prawdziwym i bajkowym.',
+    lead: 'Niski głos, który niesie zwiastun kinowy, i postacie, które dają się polubić od pierwszej kwestii.',
     proof: 'Głos polskiego zwiastuna „Spider-Man: Bez drogi do domu” i zwiastuna „DC Liga Super-Pets” (Warner Bros.). Spoty dla Cartoon Network. Ponad 15 lat w radiu i telewizji.',
     intro: `<p>Nagrywałem narrację do zwiastuna filmu <strong>„Spider-Man: Bez drogi do domu”</strong> oraz zwiastun <strong>„DC Liga Super-Pets”</strong> dla Warner Bros. W dubbingowanych reklamach byłem już pchłą, psem i kleszczem – i każda z tych postaci miała swój charakter. Pracuję z obrazem, pilnuję synchronizacji ruchu ust i timingu.</p>`,
     bullets: ['lektor zwiastunów kinowych i VOD', 'dubbing reklam i spotów zagranicznych', 'głosy postaci animowanych', 'gry i aplikacje', 'zapowiedzi stacji i programów', 'synchronizacja z obrazem (lip-sync, timing)'],
-    extraTitle: 'Making of',
+    extraTitle: 'Produkcje międzynarodowe',
     extra: `<p>Pracowałem przy reklamie telewizyjnej BIC, realizowanej w Londynie, Warszawie i Bukareszcie. Z Twoim zespołem też mogę pracować zdalnie – przez Source-Connect, Cleanfeed lub SessionLinkPRO.</p>`,
     faq: [
       { q: 'Czy nagrywasz głosy postaci animowanych?', a: 'Tak, użyczam głosu postaciom prawdziwym i bajkowym – w reklamach, animacjach i grach.' },
@@ -129,12 +124,12 @@ export const services = [
 ];
 
 export const homeFaq = [
-  { q: 'Ile kosztuje nagranie lektorskie?', a: 'Cena zależy od pola eksploatacji (internet, social media, radio, TV, sklep, środki transportu), długości tekstu (strona A4 to 1800 znaków ze spacjami), okresu licencji, a przy lektorach zagranicznych – od języka. Ceny podaję netto, doliczam 23% VAT i wystawiam fakturę VAT. Szczegóły w zakładce <a href="/cennik/">cennik</a>.' },
+  { q: 'Ile kosztuje nagranie lektorskie?', a: 'Cena zależy od pola eksploatacji (internet, social media, radio, TV, sklep, środki transportu), długości tekstu (strona A4 to 1800 znaków ze spacjami), okresu licencji, a przy lektorach zagranicznych – od języka. Ceny podaję netto, doliczam 23% VAT i wystawiam fakturę VAT. Szczegóły na stronie <a href="/cennik/">Cena i wycena</a>.' },
   { q: 'Jak szybko dostanę nagranie?', a: 'Popularne nagrania oddaję zwykle tego samego lub następnego dnia. Pilne zlecenia – nawet w ok. 4 godziny w dni robocze między 10:00 a 21:00.' },
   { q: 'Czy muszę wysłać tekst, żeby dostać wycenę?', a: 'Nie. Wystarczy, że napiszesz, co nagrywamy, mniej więcej jak długi jest tekst i gdzie nagranie będzie emitowane.' },
   { q: 'Czy mogę słuchać i reżyserować nagranie na żywo?', a: 'Tak. Łączymy się przez Source-Connect, Cleanfeed lub SessionLinkPRO – słyszysz nagranie w jakości studyjnej i na bieżąco wprowadzamy zmiany.' },
   { q: 'Czy nagrywasz w innych językach?', a: 'Sam nagrywam po polsku i angielsku. Przy innych językach – od niemieckiego po fiński – współpracuję z lektorami zagranicznymi i dobieram głos do briefu.' },
-  { q: 'W jakim formacie dostanę pliki?', a: 'W takim, jakiego potrzebujesz: WAV, MP3, pliki pod emisję radiową lub telewizyjną, a dla central telefonicznych najczęściej u-Law WAV 8 kHz mono.' },
+  { q: 'W jakim formacie dostanę pliki?', a: 'W takim, jakiego potrzebujesz: WAV, MP3, pliki pod emisję radiową lub telewizyjną, a dla central telefonicznych najczęściej u-Law WAV, 8 bit, 8 kHz, mono.' },
   { q: 'Czy lektor AI nie wystarczy?', a: 'Do roboczej wersji czasem tak. Gdy nagranie ma sprzedawać, budować zaufanie do marki albo wymaga interpretacji i poprawek na żywo, człowiek wygrywa. Piszę o tym uczciwie w artykule <a href="/blog/lektor-ai-czy-prawdziwy-lektor/">lektor AI czy prawdziwy lektor</a>.' },
 ];
 
@@ -157,49 +152,50 @@ export const versus = [
 // Portfolio wideo. yt = YouTube ID, vimeo = Vimeo ID (+ thumb). cat: kulisy | reklamy | zwiastuny | narracja
 const VC = 'https://i.vimeocdn.com/video/';
 export const videoCats = [
-  { key: 'kulisy', title: 'Za kulisami: tak nagrywam reklamy', lead: 'Krótkie filmy z mojego studia – widać i słychać, jak powstaje nagranie.' },
-  { key: 'zwiastuny', title: 'Zwiastuny, dubbing i animacje', lead: 'Zwiastuny kinowe, dubbingowane reklamy i spoty dla Cartoon Network.' },
   { key: 'reklamy', title: 'Reklamy telewizyjne i internetowe', lead: 'Gotowe spoty z moim głosem, opublikowane przez marki.' },
+  { key: 'zwiastuny', title: 'Zwiastuny, dubbing i animacje', lead: 'Zwiastuny kinowe, dubbingowane reklamy i spoty dla Cartoon Network.' },
   { key: 'narracja', title: 'Filmy firmowe, szkoleniowe i promocyjne', lead: 'Narracja do filmów wizerunkowych, szkoleń i materiałów promocyjnych.' },
+  { key: 'kulisy', title: 'Za kulisami: tak powstaje nagranie', lead: 'Krótkie filmy z mojego studia – widać i słychać, jak powstaje nagranie.' },
 ];
+// Podpis na stronie: <strong>brand</strong> title – dlatego title nie powtarza marki. titleEn = podpis na /en/ (wymagany dla homeVideos).
 export const videos = [
-  { yt: 'mxCtQiqP2wo', cat: 'kulisy', brand: 'Wise', title: 'Nagranie reklamy Wise – zza kulis studia' },
+  { yt: 'mxCtQiqP2wo', cat: 'kulisy', brand: 'Wise', title: 'Nagranie reklamy – zza kulis studia' },
   { yt: 'OhxAq7dFSSU', cat: 'kulisy', brand: 'Wynajem aut', title: 'Nagranie dla firmy wynajmującej samochody' },
   { yt: 'IHS0-VjxHfc', cat: 'kulisy', brand: 'Perfumy', title: 'Tak nagrywam głos do reklamy perfum' },
-  { yt: 'qypBzSIXG1w', cat: 'kulisy', brand: 'Klarna', title: 'Za kulisami: nagrywam głos do reklamy Klarna' },
-  { yt: 'tE3UcIaHJV8', cat: 'kulisy', brand: 'BIC', title: 'Nagrywam głos do reklamy telewizyjnej BIC' },
-  { yt: '0BRnlsgDWic', cat: 'kulisy', brand: 'Kingston', title: 'Tak nagrywam głos do reklamy Kingston' },
-  { yt: 'q0spNqD8zrA', cat: 'kulisy', brand: 'Ochnik', title: 'Nagrywam głos dla marki Ochnik' },
+  { yt: 'qypBzSIXG1w', cat: 'kulisy', brand: 'Klarna', title: 'Za kulisami: nagrywam głos do reklamy' },
+  { yt: 'tE3UcIaHJV8', cat: 'kulisy', brand: 'BIC', title: 'Nagrywam głos do reklamy telewizyjnej' },
+  { yt: '0BRnlsgDWic', cat: 'kulisy', brand: 'Kingston', title: 'Tak nagrywam głos do reklamy' },
+  { yt: 'q0spNqD8zrA', cat: 'kulisy', brand: 'Ochnik', title: 'Nagrywam głos do reklamy' },
   { yt: 'HONJNcSQsUs', cat: 'kulisy', brand: 'Preparaty dla zwierząt', title: 'Nagrywam głos do reklamy preparatów dla zwierząt' },
   { yt: 'seB7-Enls5E', cat: 'kulisy', brand: 'Produkty eko', title: 'Lektor w akcji – reklama ekologicznych produktów' },
-  { yt: '6_NN9ZTlnLA', cat: 'kulisy', brand: 'Corn Flakes', title: 'Nagrywam głos do reklamy Corn Flakes' },
-  { yt: 'zrqgEWDfaJ0', cat: 'kulisy', brand: 'Marled', title: 'Nagranie lektorskie dla firmy Marled' },
-  { yt: 'TuLLoXWm_Kc', cat: 'zwiastuny', brand: 'Marvel', title: 'Spider-Man: Bez drogi do domu – nagranie zapowiedzi filmowej' },
-  { yt: '3EGUQuwByRo', cat: 'zwiastuny', brand: 'Warner Bros.', title: 'DC Liga Super-Pets – nagranie zwiastuna' },
-  { yt: 'q-QKk34p4Cg', cat: 'zwiastuny', brand: 'Black Adam', title: 'Nagrywam głos do zwiastuna filmu „Black Adam”' },
-  { yt: 'qYdhSPgY2FI', cat: 'zwiastuny', brand: 'Dubbing', title: 'Gram psa, pchłę, kleszcza i lektora – dubbing reklamy' },
+  { yt: '6_NN9ZTlnLA', cat: 'kulisy', brand: 'Corn Flakes', title: 'Nagrywam głos do reklamy płatków' },
+  { yt: 'zrqgEWDfaJ0', cat: 'kulisy', brand: 'Marled', title: 'Nagranie lektorskie w studiu' },
+  { yt: 'TuLLoXWm_Kc', cat: 'zwiastuny', brand: 'Marvel', title: 'Zwiastun „Spider-Man: Bez drogi do domu”' },
+  { yt: '3EGUQuwByRo', cat: 'zwiastuny', brand: 'Warner Bros.', title: 'Zwiastun „DC Liga Super-Pets”' },
+  { yt: 'q-QKk34p4Cg', cat: 'zwiastuny', brand: 'Zwiastun kinowy', title: '„Black Adam” – nagrywam głos do zwiastuna' },
+  { yt: 'qYdhSPgY2FI', cat: 'zwiastuny', brand: 'Dubbing reklamy', title: 'Gram psa, pchłę, kleszcza i lektora' },
   { yt: 'f4KyLn8tEig', cat: 'zwiastuny', brand: 'Fiprex DUO', title: 'Pchły w szkole – dubbingowana reklama' },
-  { yt: '0O2CAU0Mflk', cat: 'zwiastuny', brand: 'Fiprex DUO', title: 'Fiprex DUO – reklama z dubbingiem postaci' },
-  { yt: 'AB5g9hcgaOI', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'LEGO DREAMZzz – nowy serial' },
-  { yt: 'mmZvA8YnQ2I', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Turniej Bakugan' },
+  { yt: '0O2CAU0Mflk', cat: 'zwiastuny', brand: 'Fiprex DUO', title: 'Reklama z dubbingiem postaci' },
+  { yt: 'AB5g9hcgaOI', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'LEGO DREAMZzz – zapowiedź serialu', titleEn: 'LEGO DREAMZzz – series promo' },
+  { yt: 'mmZvA8YnQ2I', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Bakugan – zapowiedź turnieju' },
   { yt: 'LUDrM2IYvtA', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Tech Deck: Tytani Fingerboardingu' },
-  { id: 'klarna-tv', mp4: '/media/klarna.mp4', thumb: '/media/klarna.jpg', cat: 'reklamy', brand: 'Klarna', title: 'Reklama Klarna – gotowy spot' },
-  { id: 'bic-tv', mp4: '/media/bic-tv.mp4', thumb: '/media/bic-tv.jpg', cat: 'reklamy', brand: 'BIC', title: 'Reklama telewizyjna BIC' },
-  { id: 'ochnik-1', mp4: '/media/ochnik-1.mp4', thumb: '/media/ochnik-1.jpg', cat: 'reklamy', brand: 'Ochnik', title: 'Ochnik – reklama kolekcji podróżnej' },
-  { id: 'ochnik-2', mp4: '/media/ochnik-2.mp4', thumb: '/media/ochnik-2.jpg', cat: 'reklamy', brand: 'Ochnik', title: 'Ochnik – „Życie to podróż”' },
-  { id: 'irobot-roomba', mp4: '/media/irobot-roomba.mp4', thumb: '/media/irobot-roomba.jpg', cat: 'reklamy', brand: 'iRobot', title: 'Roomba Combo j7+ – reklama z dubbingiem postaci' },
-  { yt: 'jfCY93nyji8', cat: 'reklamy', brand: 'Energa Obrót', title: 'Nowa kampania Energi Obrót – Moc równowagi w Twoim ekosystemie' },
-  { yt: 'PGfKrHPOImQ', cat: 'reklamy', brand: 'Sinupret', title: 'Sinupret extract – extra siła w leczeniu zatok' },
-  { yt: '9GuMhSLXCWE', cat: 'reklamy', brand: 'Josera', title: 'Josera – karmy dla najbardziej wymagających psów' },
-  { yt: 'cRsVrhx_XRo', cat: 'reklamy', brand: 'BNP Paribas', title: 'Bankowość Premium w Banku BNP Paribas' },
+  { id: 'irobot-roomba', mp4: '/media/irobot-roomba.mp4', thumb: '/media/irobot-roomba.jpg', cat: 'zwiastuny', brand: 'iRobot', title: 'Roomba Combo j7+ – reklama z dubbingiem postaci', titleEn: 'Roomba Combo j7+ – commercial with dubbed characters' },
+  { id: 'klarna-tv', mp4: '/media/klarna.mp4', thumb: '/media/klarna.jpg', cat: 'reklamy', brand: 'Klarna', title: 'Spot telewizyjny', titleEn: 'TV commercial' },
+  { id: 'bic-tv', mp4: '/media/bic-tv.mp4', thumb: '/media/bic-tv.jpg', cat: 'reklamy', brand: 'BIC', title: 'Reklama telewizyjna', titleEn: 'TV commercial' },
+  { id: 'ochnik-1', mp4: '/media/ochnik-1.mp4', thumb: '/media/ochnik-1.jpg', cat: 'reklamy', brand: 'Ochnik', title: 'Reklama kolekcji podróżnej' },
+  { id: 'ochnik-2', mp4: '/media/ochnik-2.mp4', thumb: '/media/ochnik-2.jpg', cat: 'reklamy', brand: 'Ochnik', title: 'Kampania „Życie to podróż”', titleEn: 'Campaign “Life is a journey”' },
+  { yt: 'jfCY93nyji8', cat: 'reklamy', brand: 'Energa Obrót', title: 'Kampania „Moc równowagi w Twoim ekosystemie”', titleEn: 'Campaign “The power of balance in your ecosystem”' },
+  { yt: 'PGfKrHPOImQ', cat: 'reklamy', brand: 'Sinupret', title: 'Sinupret extract – extra siła w leczeniu zatok', titleEn: 'Sinupret extract – extra strength for sinus treatment' },
+  { yt: '9GuMhSLXCWE', cat: 'reklamy', brand: 'Josera', title: 'Karmy dla najbardziej wymagających psów', titleEn: 'Food for the most demanding dogs' },
+  { yt: 'cRsVrhx_XRo', cat: 'reklamy', brand: 'BNP Paribas', title: 'Bankowość Premium', titleEn: 'Premium Banking' },
   { vimeo: '577569897', thumb: VC + '1194775675-ee869308b1164da72cb3230b38cfae1275c8b9d2167ba43fa6b8a3b22a4522e1-d_640', cat: 'reklamy', brand: 'Qarson', title: 'BMW 1 – nowe auto na abonament' },
-  { yt: 'R7EqAzZ-qLU', cat: 'reklamy', brand: 'Jemy Eko', title: 'Przestaw się na eko!' },
-  { yt: 'lnwdzMU5hLw', cat: 'reklamy', brand: 'Refordog', title: 'Refordog – krople na pchły i kleszcze dla psów' },
-  { yt: 'FENP2LTVyL8', cat: 'reklamy', brand: 'Fiprex', title: 'Fiprex – w trosce o tych, których kochasz' },
-  { yt: 'zGVngq-y2EY', cat: 'reklamy', brand: 'Fiprex Duo', title: 'Fiprex Duo – reklama produktu' },
-  { yt: 'Yo5PTo7zQOo', cat: 'reklamy', brand: 'Teng Tools', title: 'Narzędzia Teng Tools – poczuj różnicę' },
-  { vimeo: '1051992283', thumb: VC + '1976974618-ac3ca707ef21d48c881fbca926cba673cc3ed66f72743df2fb68581bcd1d2b78-d_640', cat: 'narracja', brand: 'Kingston Technology', title: 'Kingston – film wizerunkowy (PL)' },
-  { yt: 'Xu6CPRufgLU', cat: 'narracja', brand: 'SolarEdge', title: 'Usługi szkoleniowe SolarEdge' },
+  { yt: 'R7EqAzZ-qLU', cat: 'reklamy', brand: 'Jemy Eko', title: '„Przestaw się na eko!”', titleEn: '“Switch to eco!”' },
+  { yt: 'lnwdzMU5hLw', cat: 'reklamy', brand: 'Refordog', title: 'Krople na pchły i kleszcze dla psów', titleEn: 'Flea and tick drops for dogs' },
+  { yt: 'FENP2LTVyL8', cat: 'reklamy', brand: 'Fiprex', title: '„W trosce o tych, których kochasz”' },
+  { yt: 'zGVngq-y2EY', cat: 'reklamy', brand: 'Fiprex DUO', title: 'Reklama produktu' },
+  { yt: 'Yo5PTo7zQOo', cat: 'reklamy', brand: 'Teng Tools', title: 'Narzędzia – „Poczuj różnicę”' },
+  { vimeo: '1051992283', thumb: VC + '1976974618-ac3ca707ef21d48c881fbca926cba673cc3ed66f72743df2fb68581bcd1d2b78-d_640', cat: 'narracja', brand: 'Kingston', title: 'Film wizerunkowy', titleEn: 'Corporate image film' },
+  { yt: 'Xu6CPRufgLU', cat: 'narracja', brand: 'SolarEdge', title: 'Film o usługach szkoleniowych' },
   { vimeo: '564594501', thumb: VC + '1167162441-796d7419995a7f28abdc777f66b4cb3f2f862c4de0408302bd6d2f933d981922-d_640', cat: 'narracja', brand: 'Visit Hungary', title: 'Węgry – film promocyjny' },
   { yt: 'eORWohrjisY', cat: 'narracja', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango – film z poradami' },
 ];
@@ -209,9 +205,10 @@ export const homeBackstage = ['mxCtQiqP2wo', 'OhxAq7dFSSU', 'IHS0-VjxHfc'];
 
 // Które filmy pokazać na której podstronie usługi
 export const serviceVideos = {
-  reklamy: ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'jfCY93nyji8', 'lnwdzMU5hLw', 'bic-tv', 'ochnik-1', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo', '577569897', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
-  elearning: ['Xu6CPRufgLU', 'eORWohrjisY', '1051992283', '564594501'],
-  narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'R7EqAzZ-qLU', 'eORWohrjisY', 'seB7-Enls5E'],
+  // 9 gotowych spotów (3 rzędy na desktopie); reszta w portfolio
+  reklamy: ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'jfCY93nyji8', 'lnwdzMU5hLw', 'bic-tv', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo'],
+  elearning: ['Xu6CPRufgLU', '1051992283'],
+  narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'eORWohrjisY'],
   dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'irobot-roomba', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig'],
   infolinia: [],
 };
@@ -221,9 +218,15 @@ export const finishedFirst = (list) => [...list.filter((v) => v.cat !== 'kulisy'
 
 // Albumy próbek na Bandcamp (listy utworów z odtwarzaczy, stan 29.11.2026)
 export const albums = {
-  portfolio: { id: '3401355883', title: 'Demo: reklamy, narracje, zwiastuny', tracks: ['Qarson – reklama', 'Tabac Wild Ride – reklama', 'Eurocash – narracja', 'Signal – komunikat telefoniczny', 'AE Group – narracja', '„Spider-Man: Bez drogi do domu” – zwiastun', 'Piekarnia Familijna – reklama', 'Suplementy IHS – narracja', 'Prolab Ucholek – zapowiedź sponsorska', 'Jubiler – reklama', 'Rysunkowo – narracja', 'Rakuten TV – zapowiedź', 'Hertz Poland – zapowiedź telefoniczna (EN)', 'Nutricia Foundation – narracja (EN)', 'Nie Chrap – reklama'] },
-  infolinia: { id: '2519580823', title: 'Zapowiedzi na infolinię PL i EN', tracks: ['Kancelaria podatkowa Mencel – centrala telefoniczna', '1Core – powitanie', '1Core – powitanie (EN)', 'Hertz – wynajem samochodów, infolinia', 'Hertz – infolinia (EN)', 'Pomysłowa Łazienka – infolinia', 'Abask – centrala telefoniczna', '1Core – komunikat sobotni', '1Core – Samsung', '1Core – konsultanci', '1Core – Samsung (EN)'] },
-  narracja: { id: '1713170785', title: 'Narracja do filmów PL i EN', tracks: ['BNP Paribas – Bankowość Premium', 'DHL Express – narracja', 'Grupa Eurocash – narracja', 'L’Oréal – narracja', 'Rysunkowo – „Emocje”', 'Renault Group – narracja', 'Danone Nutricia – zapowiedź', 'AE Group – narracja'] },
+  portfolio: { id: '3401355883', title: 'Demo: reklamy, narracje, zwiastuny', tracks: ['Qarson – reklama', 'Tabac Wild Ride – reklama', 'Eurocash – narracja', 'Signal – komunikat telefoniczny', 'AE Group – narracja', '„Spider-Man: Bez drogi do domu” – zwiastun', 'Piekarnia Familijna – reklama', 'Suplementy IHS – narracja', 'Prolab Ucholek – zapowiedź sponsorska', 'Jubiler – reklama', 'Rysunkowo – narracja', 'Rakuten TV – zapowiedź', 'Hertz Poland – zapowiedź telefoniczna (EN)', 'Nutricia Foundation – narracja (EN)', 'Nie Chrap – reklama'],
+    titleEn: 'Demo: commercials, narration, trailers',
+    tracksEn: ['Qarson – commercial', 'Tabac Wild Ride – commercial', 'Eurocash – narration', 'Signal – phone message', 'AE Group – narration', '“Spider-Man: No Way Home” – Polish trailer', 'Piekarnia Familijna (bakery) – commercial', 'IHS supplements – narration', 'Prolab Ucholek – sponsor message', 'Jeweller – commercial', 'Rysunkowo – narration', 'Rakuten TV – promo', 'Hertz Poland – phone message (English)', 'Nutricia Foundation – narration (English)', 'Nie Chrap (anti-snoring) – commercial'] },
+  infolinia: { id: '2519580823', title: 'Zapowiedzi na infolinię PL i EN', tracks: ['Kancelaria podatkowa Mencel – centrala telefoniczna', '1Core – powitanie', '1Core – powitanie (EN)', 'Hertz – wynajem samochodów, infolinia', 'Hertz – infolinia (EN)', 'Pomysłowa Łazienka – infolinia', 'Abask – centrala telefoniczna', '1Core – komunikat sobotni', '1Core – Samsung', '1Core – konsultanci', '1Core – Samsung (EN)'],
+    titleEn: 'IVR messages – Polish and English',
+    tracksEn: ['Mencel tax advisory – phone system', '1Core – welcome message', '1Core – welcome message (English)', 'Hertz car rental – helpline', 'Hertz – helpline (English)', 'Pomysłowa Łazienka – helpline', 'Abask – phone system', '1Core – Saturday message', '1Core – Samsung line', '1Core – customer service agents', '1Core – Samsung line (English)'] },
+  narracja: { id: '1713170785', title: 'Narracja do filmów PL i EN', tracks: ['BNP Paribas – Bankowość Premium', 'DHL Express – narracja', 'Grupa Eurocash – narracja', 'L’Oréal – narracja', 'Rysunkowo – „Emocje”', 'Renault Group – narracja', 'Danone Nutricia – zapowiedź', 'AE Group – narracja'],
+    titleEn: 'Narration – Polish and English',
+    tracksEn: ['BNP Paribas – Premium Banking', 'DHL Express – narration', 'Eurocash Group – narration', 'L’Oréal – narration', 'Rysunkowo – “Emotions”', 'Renault Group – narration', 'Danone Nutricia – announcement', 'AE Group – narration'] },
 };
 const col = (h, body) => `<div class="prose"><h2>${h}</h2>${body}</div>`;
 const ul = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
@@ -239,7 +242,7 @@ export const serviceExtra = {
       <li><strong>Nagranie.</strong> Nagrywam kilka interpretacji – energiczną, ciepłą, poważną. Na sesji zdalnej wybierasz wersję na żywo.</li>
       <li><strong>Muzyka i miks.</strong> Jeśli chcesz gotowy spot, dobieram muzykę i efekty z licencjonowanej biblioteki, miksuję i masteruję pod radio, telewizję albo internet.</li>
       <li><strong>Wersje i formaty.</strong> Z jednego nagrania przygotuję wersje 15-, 20-, 30- i 60-sekundowe oraz pliki dla każdej rozgłośni czy platformy.</li>
-    </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'Ochnik – kampania „Życie to podróż”', 'iRobot – Roomba Combo j7+ (dubbing postaci)', 'BNP Paribas – Bankowość Premium', 'Wise – reklama internetowa', 'Josera – karmy dla psów', 'Energa Obrót – kampania „Moc równowagi”', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Refordog, Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
+    </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'Ochnik – kampania „Życie to podróż”', 'iRobot – Roomba Combo j7+ (dubbing postaci)', 'BNP Paribas – Bankowość Premium', 'Wise – nagranie reklamy (film zza kulis)', 'Josera – karmy dla psów', 'Energa Obrót – kampania „Moc równowagi”', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Refordog, Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
     faqMore: [
       { q: 'Ile trwa nagranie spotu?', a: 'Popularne spoty oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Gotowa reklama z muzyką i miksem wymaga zwykle trochę więcej czasu – termin podam w wycenie.' },
       { q: 'Czy reklama internetowa kosztuje tyle samo co radiowa?', a: `Nie zawsze. Cena zależy od pola eksploatacji, czasu emisji i zasięgu kampanii. Wyjaśniam to dokładnie na stronie ${cennik}.` },
@@ -257,7 +260,7 @@ export const serviceExtra = {
       <li><strong>Aktualizacje.</strong> Zmiana godzin, komunikat świąteczny, nowy dział – dogram je później tym samym głosem.</li>
     </ol>`) + col('Komu nagrywałem zapowiedzi', ul(['Hertz – infolinia wypożyczalni samochodów, PL i EN', '1Core – powitania i komunikaty, m.in. linia Samsung, PL i EN', 'Kancelaria podatkowa Mencel – centrala telefoniczna', 'Abask – centrala telefoniczna', 'Pomysłowa Łazienka – infolinia']) + '<p>Każdy z tych komunikatów usłyszysz w odtwarzaczu na górze strony.</p>'),
     faqMore: [
-      { q: 'Ile kosztują zapowiedzi na infolinię?', a: `Zależy to od liczby i długości komunikatów, języków oraz tego, czy dodaję muzykę. Wyjaśniam to na stronie ${cennik}.` },
+      { q: 'Ile kosztują zapowiedzi na infolinię?', a: `Zależy to od liczby i długości komunikatów, okresu licencji, języków oraz tego, czy dodaję muzykę. Wyjaśniam to na stronie ${cennik}.` },
       { q: 'Czy później nagrasz zmianę godzin albo komunikat świąteczny?', a: 'Tak. Dogrywam nowe komunikaty tym samym głosem i na tym samym sprzęcie, więc brzmią spójnie z resztą centrali.' },
     ],
   },
@@ -266,7 +269,7 @@ export const serviceExtra = {
     versusTitle: 'Syntezator czy lektor w szkoleniu?',
     versus: [['Długie słuchanie', 'Monotonia męczy już po kilku minutach modułu.', 'Naturalne tempo i intonacja, które utrzymują uwagę do końca kursu.']],
     more: col('Jak pracuję z kursem', `<ol>
-      <li><strong>Skrypt.</strong> Najlepiej w arkuszu: numer slajdu, tekst, uwagi. Wskazówki znajdziesz w artykule <a href="/blog/jak-przygotowac-tekst-dla-lektora/">jak przygotować tekst dla lektora</a>.</li>
+      <li><strong>Skrypt.</strong> Najlepiej w arkuszu lub dokumencie: numer slajdu, tekst, uwagi. Jak zapisywać liczby, skróty i nazwy obce – podpowiadam w artykule <a href="/blog/jak-przygotowac-tekst-dla-lektora/">jak przygotować tekst dla lektora</a>.</li>
       <li><strong>Wymowa.</strong> Przed nagraniem sprawdzam terminy branżowe, nazwy obce i skróty. Gdy coś budzi wątpliwość, pytam, zamiast zgadywać.</li>
       <li><strong>Nagranie.</strong> Równe tempo i poziom we wszystkich modułach, po polsku lub po angielsku.</li>
       <li><strong>Pliki.</strong> Dzielę nagranie i nazywam pliki według Twojego skryptu, więc od razu wgrywasz je do programu, w którym tworzysz kurs.</li>
@@ -281,7 +284,7 @@ export const serviceExtra = {
     versusTitle: 'Syntezator czy lektor w filmie?',
     versus: [['Dopasowanie do obrazu', 'Tempo trzeba dopasowywać ręcznie, często kosztem naturalności.', 'Narracja nagrana pod obraz i kod czasowy, z oddechem tam, gdzie scena go potrzebuje.']],
     more: col('Lokalizacja filmów na polski', `<p>Masz film z angielskim lub niemieckim lektorem i potrzebujesz wersji polskiej? Nagram polską narrację zsynchronizowaną z obrazem albo z oryginalnym lektorem – tak, żeby polskie zdania zaczynały się i kończyły w tych samych miejscach.</p>
-      <p>Dostajesz sam głos do Twojego montażu albo gotową ścieżkę z muzyką i efektami. Agencje i studia mogą reżyserować sesję zdalnie przez Source-Connect, Cleanfeed lub SessionLinkPRO.</p>`) + col('Wybrane narracje', ul(['BNP Paribas – Bankowość Premium', 'DHL Express – film firmowy', 'L’Oréal – narracja', 'Renault Group – narracja', 'Kingston Technology – film wizerunkowy', 'Visit Hungary – film promocyjny', 'Grupa Eurocash – narracja', 'Rysunkowo – animacja edukacyjna']) + '<p><a href="/portfolio/#narracja">Zobacz filmy w portfolio</a></p>'),
+`) + col('Wybrane narracje', ul(['BNP Paribas – Bankowość Premium', 'DHL Express – narracja', 'L’Oréal – narracja', 'Renault Group – narracja', 'Kingston – film wizerunkowy', 'Visit Hungary – film promocyjny', 'Grupa Eurocash – narracja', 'Rysunkowo – narracja „Emocje”']) + '<p><a href="/portfolio/#narracja">Zobacz filmy w portfolio</a></p>'),
     faqMore: [
       { q: 'Ile kosztuje narracja do filmu?', a: `Liczy się długość tekstu, pole eksploatacji (np. strona www, targi, telewizja) i okres licencji. Szczegóły na stronie ${cennik}.` },
       { q: 'W jakim formacie dostanę nagranie?', a: 'Najczęściej WAV lub MP3, w parametrach dopasowanych do Twojego montażu. Mogę też podzielić narrację na pliki według scen.' },
@@ -291,7 +294,7 @@ export const serviceExtra = {
     listTitle: 'Lektor zwiastunów i dubbing',
     versusTitle: 'Syntezator czy lektor w zwiastunie i dubbingu?',
     versus: [['Postać i emocja', 'Trudno o charakter postaci i komediowy timing.', 'Głos z charakterem – od pchły w reklamie po narratora kinowego zwiastuna.']],
-    more: col('Zwiastuny kinowe', ul(['„Spider-Man: Bez drogi do domu” – polski zwiastun', '„DC Liga Super-Pets” (Warner Bros.) – zwiastun', '„Black Adam” – zwiastun']) + '<p>W zwiastunie liczy się napięcie i tempo. Nagrywam kilka interpretacji pod obraz, a reżyser może wybrać wersję na żywo.</p>') + col('Dubbing i animacja', ul(['dubbingowana seria reklam – głosy psa, pchły i kleszcza', 'Fiprex DUO – reklamy z postaciami', 'Cartoon Network – LEGO DREAMZzz, Turniej Bakugan, Tech Deck']) + '<p><a href="/portfolio/#zwiastuny">Zobacz zwiastuny i dubbing w portfolio</a></p>'),
+    more: col('Zwiastuny kinowe', ul(['„Spider-Man: Bez drogi do domu” – polski zwiastun', '„DC Liga Super-Pets” (Warner Bros.) – zwiastun', '„Black Adam” – zwiastun']) + '<p>W zwiastunie liczy się napięcie i tempo – każde zdanie musi trafić w cięcie montażowe.</p>') + col('Dubbing i animacja', ul(['dubbingowana seria reklam – głosy psa, pchły i kleszcza', 'Fiprex DUO – reklamy z postaciami', 'Cartoon Network – LEGO DREAMZzz, Turniej Bakugan, Tech Deck']) + '<p><a href="/portfolio/#zwiastuny">Zobacz zwiastuny i dubbing w portfolio</a></p>'),
     faqMore: [
       { q: 'Ile kosztuje nagranie zwiastuna lub dubbingu?', a: `Zależy od pola eksploatacji (kino, telewizja, internet), okresu licencji i liczby postaci. Szczegóły na stronie ${cennik}.` },
     ],

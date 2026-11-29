@@ -3,6 +3,29 @@
   function gtag() { dl.push(arguments); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
+  // Teksty zależne od języka strony (<html lang>)
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var T = EN ? {
+    sending: 'Sending…',
+    ok: 'Thank you! Your message has been sent. I’ll reply with a quote and delivery time.',
+    err: 'Sorry, the form could not be sent. Please email studio@blparda.com or call +48 788 448 417.',
+    mailOpen: 'Opening your email app with a ready-made message. If nothing opens, please email ',
+    subject: 'Polish voice-over enquiry: ',
+    fallbackType: 'recording',
+    labels: { imie: 'Name', email: 'Email', telefon: 'Phone', rodzaj: 'Type of recording', termin: 'Deadline', pole_eksploatacji: 'Usage', wiadomosc: 'Message' },
+    video: 'Video', samples: 'Voice samples'
+  } : {
+    sending: 'Wysyłam…',
+    ok: 'Dziękuję! Wiadomość dotarła. Odpiszę z wyceną i terminem.',
+    err: 'Nie udało się wysłać formularza. Napisz na studio@blparda.com lub zadzwoń: 788 448 417.',
+    mailOpen: 'Otwieram program pocztowy z gotową wiadomością. Jeśli się nie otworzył, napisz na ',
+    subject: 'Zapytanie o nagranie: ',
+    fallbackType: 'nagranie',
+    labels: { imie: 'Imię', email: 'E-mail', telefon: 'Telefon', rodzaj: 'Rodzaj nagrania', termin: 'Termin', pole_eksploatacji: 'Pole eksploatacji', wiadomosc: 'Wiadomość' },
+    video: 'Film', samples: 'Próbki nagrań'
+  };
+  var title = function (b) { return (b.getAttribute('aria-label') || '').replace(/^(Play|Odtwórz)(?: [^:]*)?: /, ''); };
+
   // Menu mobilne
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
@@ -18,6 +41,9 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
+    // Zamknij menu, gdy fokus (Tab) lub dotknięcie wyjdzie poza nagłówek
+    nav.addEventListener('focusout', function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== toggle) closeMenu(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) closeMenu(false); });
   }
   // Rozwijane „Usługi”
   document.querySelectorAll('.nav-drop > button').forEach(function (b) {
@@ -52,6 +78,8 @@
       if (mp4) {
         var v = document.createElement('video');
         v.src = mp4; v.controls = true; v.autoplay = true; v.playsInline = true;
+        v.setAttribute('aria-label', title(b) || T.video);
+        var im = b.querySelector('img'); if (im) v.poster = im.src;
         var w = document.createElement('div'); w.className = 'video'; w.appendChild(v);
         b.replaceWith(w); v.play && v.play(); v.focus();
         dl.push({ event: 'video_play', video: mp4 });
@@ -59,7 +87,7 @@
       }
       var src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0' : 'https://player.vimeo.com/video/' + vm + '?autoplay=1&dnt=1';
       var f = document.createElement('iframe');
-      f.src = src; f.title = b.getAttribute('aria-label') || 'Film';
+      f.src = src; f.title = title(b) || T.video;
       f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
       var box = document.createElement('div'); box.className = 'video'; box.appendChild(f);
       b.replaceWith(box); f.focus();
@@ -84,28 +112,36 @@
       if (form.querySelector('.hp input').value) return;
       var data = new FormData(form);
       var endpoint = form.getAttribute('data-endpoint');
-      var type = data.get('rodzaj') || 'nagranie';
+      var type = data.get('rodzaj') || T.fallbackType;
       if (endpoint) {
-        status.textContent = 'Wysyłam…';
+        // Blokada podwójnego wysłania (jedno zapytanie = jedna konwersja generate_lead)
+        var btn = form.querySelector('[type=submit]');
+        if (form.getAttribute('data-busy')) return;
+        form.setAttribute('data-busy', '1');
+        if (btn) { btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); }
+        var done = function () { form.removeAttribute('data-busy'); if (btn) { btn.disabled = false; btn.removeAttribute('aria-disabled'); } };
+        status.textContent = T.sending;
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
           .then(function (r) {
             if (!r.ok) throw new Error();
             // Konwersja liczona dopiero po faktycznym wysłaniu
             dl.push({ event: 'generate_lead', form_type: type, page: location.pathname });
             form.reset();
-            status.textContent = 'Dziękuję! Wiadomość dotarła. Odpiszę z wyceną i terminem.';
+            status.textContent = T.ok;
+            done();
           })
           .catch(function () {
-            status.textContent = 'Nie udało się wysłać formularza. Napisz na studio@blparda.com lub zadzwoń: 788 448 417.';
+            status.textContent = T.err;
+            done();
           });
         return;
       }
       var lines = [];
-      data.forEach(function (v, k) { if (k !== 'firma_www' && v) lines.push(k.replace(/_/g, ' ') + ': ' + v); });
+      data.forEach(function (v, k) { if (k !== 'firma_www' && v) lines.push((T.labels[k] || k.replace(/_/g, ' ')) + ': ' + v); });
       var mail = form.getAttribute('data-mail');
       dl.push({ event: 'form_mailto_open', form_type: type, page: location.pathname });
-      window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Zapytanie o nagranie: ' + type) + '&body=' + encodeURIComponent(lines.join('\n'));
-      status.textContent = 'Otwieram program pocztowy z gotową wiadomością. Jeśli się nie otworzył, napisz na ' + mail + '.';
+      window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(T.subject + type) + '&body=' + encodeURIComponent(lines.join('\n'));
+      status.textContent = T.mailOpen + mail + '.';
     });
   });
 
@@ -113,6 +149,7 @@
   var bar = document.getElementById('consent');
   if (bar) {
     var root = document.documentElement;
+    var opener = null;
     if (!store('consent')) { bar.hidden = false; root.classList.add('consent-open'); }
     bar.addEventListener('click', function (e) {
       var choice = e.target.getAttribute('data-consent');
@@ -123,9 +160,13 @@
       dl.push({ event: 'consent_update', consent: v });
       bar.hidden = true;
       root.classList.remove('consent-open');
+      // Fokus wraca tam, skąd otwarto baner (albo na początek treści)
+      var back = opener || document.getElementById('main');
+      opener = null;
+      if (back) back.focus({ preventScroll: true });
     });
     document.querySelectorAll('[data-consent-open]').forEach(function (b) {
-      b.addEventListener('click', function () { bar.hidden = false; root.classList.add('consent-open'); var f = bar.querySelector('button'); if (f) f.focus(); });
+      b.addEventListener('click', function () { opener = b; bar.hidden = false; root.classList.add('consent-open'); var f = bar.querySelector('button'); if (f) f.focus(); });
     });
   }
 
@@ -133,12 +174,12 @@
   document.querySelectorAll('button.audio-facade').forEach(function (b) {
     b.addEventListener('click', function () {
       var f = document.createElement('iframe');
-      f.title = b.getAttribute('data-title') || 'Próbki nagrań';
+      f.title = (b.getAttribute('aria-label') || b.getAttribute('data-title') || T.samples).replace(/^(Play samples|Odtwórz próbki): /, '');
       f.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + b.getAttribute('data-album') + '/size=large/bgcol=ffffff/linkcol=b02a13/artwork=none/tracklist=true/transparent=true/';
       f.setAttribute('seamless', '');
       (b.closest('.audio-wrap') || b).replaceWith(f);
       f.focus();
-      dl.push({ event: 'sample_play', sample_name: b.getAttribute('data-title') || '' });
+      dl.push({ event: 'sample_play', sample_name: b.getAttribute('data-title') || '', album: b.getAttribute('data-album') || '', page: location.pathname });
     });
   });
 })();

@@ -7,3 +7,12 @@
 /contact                      /kontakt/                    301
 /portfolio                    /portfolio/                  301
 /cart                         /                            301
+# Warianty z ukośnikiem na końcu i dawna strona /home
+/lektordoinfolinii/           /lektor-infolinia/           301
+/lektor-do-filmu-i-animacji/  /lektor-film-narracja/       301
+/lektor-do-dubbingu/          /lektor-dubbing-zwiastuny/   301
+/rodzaje-nagran/              /#uslugi                     301
+/about/                       /o-mnie/                     301
+/contact/                     /kontakt/                    301
+/home                         /                            301
+/home/                        /                            301
