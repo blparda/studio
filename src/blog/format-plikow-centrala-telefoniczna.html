@@ -1,0 +1,78 @@
+<!--
+{"title":"Format plików audio do centrali telefonicznej: u-Law, A-Law, 8 kHz","seoTitle":"Format nagrania do centrali telefonicznej: u-Law, A-Law","description":"Jaki format nagrania do centrali telefonicznej wybrać? Wyjaśniam G.711 u-Law i A-Law, 8 kHz mono, WAV, MP3 i GSM oraz jak sprawdzić wymagania systemu.","date":"2026-11-28","keyword":"format nagrania centrala telefoniczna","excerpt":"Dlaczego centrala odrzuca plik MP3 ze studia i czym różni się u-Law od A-Law? Wyjaśniam formaty audio dla central telefonicznych i podpowiadam, jak sprawdzić wymagania.","faq":[{"q":"Jaki format pliku jest najlepszy do centrali telefonicznej?","a":"Najczęściej jest to WAV w kodowaniu G.711 u-Law lub A-Law, 8 kHz, 8 bitów, mono. Część central wymaga jednak WAV PCM 16 bitów 8 kHz mono albo przyjmuje MP3, dlatego warto sprawdzić dokumentację systemu."},{"q":"Czym różni się u-Law od A-Law?","a":"To dwa warianty kompresji logarytmicznej w standardzie G.711. u-Law stosuje się głównie w Ameryce Północnej i Japonii, a A-Law w Europie i większości pozostałych krajów. Jakość mowy w obu wariantach jest bardzo zbliżona."},{"q":"Czy mogę użyć dowolnej piosenki jako muzyki na czekanie?","a":"Nie warto. Utwory komercyjne są chronione prawem autorskim, a ich odtwarzanie dzwoniącym może wymagać licencji. Bezpieczniej korzystać z muzyki z biblioteki, której licencja obejmuje takie wykorzystanie."}]}
+-->
+<p class="lead">Częsty scenariusz: firma wgrywa nowe nagranie do centrali, a system go nie przyjmuje. Albo przyjmuje, ale głos na infolinii brzmi jak z puszki. Zwykle przyczyna jest ta sama – nieodpowiedni format pliku. W tym artykule wyjaśniam, czym jest G.711, czym różni się u-Law od A-Law, dlaczego centrale pracują na 8 kHz i jak sprawdzić, czego wymaga Twój system.</p>
+
+<h2>Dlaczego centrala telefoniczna nie lubi „zwykłych” plików?</h2>
+<p>Telefonia – klasyczna i w dużej części także VoIP – przenosi dźwięk w wąskim paśmie, mniej więcej od 300 do 3400 Hz. To wystarcza do zrozumiałej mowy, ale nie do jakości hi-fi. Dlatego centrale najczęściej pracują na plikach o częstotliwości próbkowania <strong>8 kHz, mono</strong>.</p>
+<p>Plik prosto ze studia (np. 48 kHz, 24 bity, stereo) jest dla wielu central po prostu nieczytelny. Jeśli system go odrzuci – kłopot jest oczywisty. Jeśli przekonwertuje go sam, efekt bywa gorszy niż przy profesjonalnej konwersji: pojawiają się zniekształcenia, szumy, a w skrajnych przypadkach nagranie odtwarza się ze złą prędkością.</p>
+
+<h2>G.711 – u-Law i A-Law w pigułce</h2>
+<p>G.711 to standard ITU-T z lat 70. ubiegłego wieku, do dziś podstawowy w telefonii. Koduje mowę z próbkowaniem 8 kHz i 8 bitami na próbkę, co daje przepływność <strong>64 kbit/s</strong>.</p>
+<p>Sztuka polega na tym, że 8 bitów nie jest zapisywanych liniowo. G.711 stosuje kompresję logarytmiczną (tzw. kompandowanie): ciche fragmenty są kodowane dokładniej niż głośne. Dzięki temu 8-bitowy sygnał brzmi w telefonie znacznie lepiej, niż sugerowałaby sama liczba bitów.</p>
+<p>Standard ma dwa warianty:</p>
+<ul>
+<li><strong>u-Law (μ-law)</strong> – stosowany głównie w Ameryce Północnej i Japonii,</li>
+<li><strong>A-Law</strong> – stosowany w Europie (także w Polsce) i w większości pozostałych krajów.</li>
+</ul>
+<p>Dla ucha słuchacza różnica jest minimalna. W praktyce ważniejsze jest to, czego oczekuje konkretna centrala. Format pliku z zapowiedzią to coś innego niż kodek używany w sieci – wiele central przyjmuje pliki u-Law niezależnie od kraju i samo przekodowuje dźwięk w trakcie połączenia. Dlatego najczęściej dostarczam klientom pliki <strong>WAV u-Law, 8 bitów, 8 kHz, mono</strong>, a na życzenie przygotowuję inne warianty.</p>
+
+<h2>Najpopularniejsze formaty plików do central</h2>
+<p>Rozmiary w tabeli są przybliżone i dotyczą jednej minuty nagrania.</p>
+<table>
+<thead>
+<tr><th>Format</th><th>Parametry</th><th>Kiedy się go używa</th><th>Ok. 1 minuta</th></tr>
+</thead>
+<tbody>
+<tr><td>WAV G.711 u-Law</td><td>8 kHz, 8 bitów, mono, 64 kbit/s</td><td>bardzo popularny w centralach IP i sprzętowych</td><td>ok. 470 KB</td></tr>
+<tr><td>WAV G.711 A-Law</td><td>8 kHz, 8 bitów, mono, 64 kbit/s</td><td>gdy system wymaga wariantu europejskiego</td><td>ok. 470 KB</td></tr>
+<tr><td>WAV PCM</td><td>8 kHz, 16 bitów, mono, 128 kbit/s</td><td>często wymagany przez centrale IP</td><td>ok. 940 KB</td></tr>
+<tr><td>GSM (.gsm)</td><td>8 kHz, mono, ok. 13 kbit/s</td><td>starsze systemy, oszczędność miejsca</td><td>ok. 100 KB</td></tr>
+<tr><td>MP3</td><td>różne</td><td>niektóre centrale wirtualne, które konwertują plik same</td><td>zależy od ustawień</td></tr>
+</tbody>
+</table>
+<p>Część systemów korzysta też z plików „surowych”, bez nagłówka WAV (np. z rozszerzeniem .ulaw lub .alaw). Wtedy nazwa i rozszerzenie pliku muszą dokładnie odpowiadać temu, czego oczekuje centrala.</p>
+
+<h2>Rodzaje central – kilka ogólnych prawidłowości</h2>
+<p>Nie będę podawał specyfikacji poszczególnych marek, bo zmieniają się one wraz z wersjami oprogramowania. Ogólne prawidłowości wyglądają jednak tak:</p>
+<ul>
+<li><strong>Centrale sprzętowe (lokalne)</strong> – często mają ściśle określony format, limit długości lub rozmiaru pliku, a nagrania wgrywa się przez oprogramowanie producenta.</li>
+<li><strong>Centrale IP, także oparte na oprogramowaniu open source</strong> – zwykle obsługują kilka formatów, ale najlepiej działają z plikami 8 kHz mono (PCM lub G.711).</li>
+<li><strong>Centrale wirtualne u operatora</strong> – często przyjmują WAV lub MP3 przez panel www i konwertują je same. Mimo to warto wgrać plik już w docelowym formacie, żeby mieć kontrolę nad brzmieniem.</li>
+<li><strong>Systemy contact center</strong> – rozbudowane IVR z wieloma plikami, często z wymaganą konwencją nazw.</li>
+</ul>
+
+<h2>Jak sprawdzić, jakiego formatu wymaga Twoja centrala?</h2>
+<ol>
+<li><strong>Zajrzyj do dokumentacji lub panelu administracyjnego.</strong> Szukaj haseł: „zapowiedzi”, „komunikaty”, „prompty”, „muzyka na czekanie”, „MOH”, „audio format”.</li>
+<li><strong>Zapytaj dostawcę lub integratora.</strong> Opiekun techniczny zwykle odpowie jednym zdaniem.</li>
+<li><strong>Sprawdź plik, który już działa.</strong> Pobierz obecną zapowiedź i odczytaj jej parametry, np. w programie MediaInfo albo w informacjach o kodeku w odtwarzaczu VLC.</li>
+<li><strong>Ustal ograniczenia.</strong> Maksymalna długość i rozmiar pliku, dozwolone znaki w nazwie, wymagana cisza na początku lub końcu.</li>
+<li><strong>Jeśli nadal masz wątpliwości</strong> – poproś o kilka wariantów formatu i przetestuj je w centrali.</li>
+</ol>
+<div class="callout"><p><strong>Porada:</strong> razem z tekstem zapowiedzi wyślij mi nazwę centrali lub dostawcy i – jeśli to możliwe – przykładowy plik, który poprawnie działa w Twoim systemie. Przygotuję nagranie w identycznym formacie.</p></div>
+
+<h2>Jak przygotować nagranie, żeby dobrze brzmiało w słuchawce?</h2>
+<ul>
+<li><strong>Najpierw jakość studyjna, potem konwersja.</strong> Nagrywam w pełnej jakości, a do formatu telefonicznego konwertuję dopiero na końcu – nigdy odwrotnie.</li>
+<li><strong>Obróbka pod wąskie pasmo.</strong> Filtrowanie, kompresja i wyrównanie głośności sprawiają, że głos jest czytelny także w słabej słuchawce.</li>
+<li><strong>Muzyka ciszej niż w radiu.</strong> W paśmie telefonicznym bas znika, a gęsta aranżacja zamazuje słowa.</li>
+<li><strong>Krótka cisza na początku i na końcu.</strong> Dzięki niej centrala nie „utnie” pierwszej sylaby.</li>
+<li><strong>Logiczne nazwy plików</strong>, np. 01_powitanie.wav, 02_menu.wav, 03_oczekiwanie.wav.</li>
+</ul>
+<p>Gotowe wzory tekstów do poszczególnych komunikatów znajdziesz w artykule <a href="/blog/zapowiedzi-na-infolinie-przyklady/">Zapowiedzi na infolinię: przykładowe teksty IVR</a>.</p>
+
+<h2>Muzyka na czekanie i licencje</h2>
+<p>Muzyka na czekanie (ang. music on hold, MOH) to częsty punkt zapalny. Puszczenie ulubionego przeboju z radia nie jest dobrym pomysłem. Utwory komercyjne są chronione prawem autorskim, a ich odtwarzanie dzwoniącym może wymagać licencji i opłat. Bezpieczniej sięgnąć po muzykę z biblioteki, której licencja obejmuje taki sposób wykorzystania. W moich realizacjach korzystam z podkładów z licencjonowanej biblioteki.</p>
+<p>Liczy się też dobór utworu. Dobra muzyka na czekanie:</p>
+<ul>
+<li>nie ma wokalu, który konkurowałby z komunikatami,</li>
+<li>ma wyrównaną dynamikę – bez nagłych wejść perkusji i cichych fragmentów, w których klient myśli, że połączenie zostało przerwane,</li>
+<li>nie opiera się na basie, który w telefonie i tak nie wybrzmi.</li>
+</ul>
+<p>Warto pamiętać, że kodeki o niskiej przepływności, stosowane w części połączeń VoIP, są zoptymalizowane pod mowę – muzyka potrafi w nich brzmieć wyraźnie gorzej niż głos.</p>
+
+<div class="cta-box">
+<h2>Zapowiedzi w formacie gotowym do wgrania</h2>
+<p>Nagram komunikaty na Twoją infolinię – z muzyką, logo dźwiękowym lub sam głos – i dostarczę pliki w formacie wymaganym przez Twoją centralę. Szczegóły znajdziesz na stronie <a href="/lektor-infolinia/">lektor na infolinię</a>. Wyślij tekst na <a href="mailto:studio@blparda.com">studio@blparda.com</a>, zadzwoń: <a href="tel:+48788448417">+48 788 448 417</a> lub napisz przez stronę <a href="/kontakt/">Kontakt</a>.</p>
+</div>
