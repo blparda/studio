@@ -163,17 +163,16 @@ export const videoCats = [
   { key: 'narracja', title: 'Filmy firmowe, szkoleniowe i promocyjne', lead: 'Narracja do filmów wizerunkowych, szkoleń i materiałów promocyjnych.' },
 ];
 export const videos = [
+  { yt: 'mxCtQiqP2wo', cat: 'kulisy', brand: 'Wise', title: 'Nagranie reklamy Wise – zza kulis studia' },
+  { yt: 'OhxAq7dFSSU', cat: 'kulisy', brand: 'Wynajem aut', title: 'Nagranie dla firmy wynajmującej samochody' },
+  { yt: 'IHS0-VjxHfc', cat: 'kulisy', brand: 'Perfumy', title: 'Tak nagrywam głos do reklamy perfum' },
   { yt: 'qypBzSIXG1w', cat: 'kulisy', brand: 'Klarna', title: 'Za kulisami: nagrywam głos do reklamy Klarna' },
   { yt: 'tE3UcIaHJV8', cat: 'kulisy', brand: 'BIC', title: 'Nagrywam głos do reklamy telewizyjnej BIC' },
-  { yt: 'mxCtQiqP2wo', cat: 'kulisy', brand: 'Wise', title: 'Nagranie reklamy Wise – zza kulis studia' },
   { yt: '0BRnlsgDWic', cat: 'kulisy', brand: 'Kingston', title: 'Tak nagrywam głos do reklamy Kingston' },
   { yt: 'q0spNqD8zrA', cat: 'kulisy', brand: 'Ochnik', title: 'Nagrywam głos dla marki Ochnik' },
   { yt: 'HONJNcSQsUs', cat: 'kulisy', brand: 'Preparaty dla zwierząt', title: 'Nagrywam głos do reklamy preparatów dla zwierząt' },
   { yt: 'seB7-Enls5E', cat: 'kulisy', brand: 'Produkty eko', title: 'Lektor w akcji – reklama ekologicznych produktów' },
-  { yt: 'OhxAq7dFSSU', cat: 'kulisy', brand: 'Wynajem aut', title: 'Nagranie dla firmy wynajmującej samochody' },
-  { yt: 'IHS0-VjxHfc', cat: 'kulisy', brand: 'Perfumy', title: 'Tak nagrywam głos do reklamy perfum' },
   { yt: '6_NN9ZTlnLA', cat: 'kulisy', brand: 'Corn Flakes', title: 'Nagrywam głos do reklamy Corn Flakes' },
-  { yt: 'mfasH4G0BoI', cat: 'kulisy', brand: 'Qarson', title: 'Nagrywam reklamę dla Qarson' },
   { yt: 'zrqgEWDfaJ0', cat: 'kulisy', brand: 'Marled', title: 'Nagranie lektorskie dla firmy Marled' },
   { yt: 'TuLLoXWm_Kc', cat: 'zwiastuny', brand: 'Marvel', title: 'Spider-Man: Bez drogi do domu – nagranie zapowiedzi filmowej' },
   { yt: '3EGUQuwByRo', cat: 'zwiastuny', brand: 'Warner Bros.', title: 'DC Liga Super-Pets – nagranie zwiastuna' },
@@ -204,7 +203,7 @@ export const videos = [
 ];
 // Strona główna: na górze gotowe reklamy, niżej (przy studiu) kulisy nagrań
 export const homeVideos = ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'bic-tv', 'ochnik-1', 'irobot-roomba', 'cRsVrhx_XRo', 'AB5g9hcgaOI', '577569897'];
-export const homeBackstage = ['qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'];
+export const homeBackstage = ['mxCtQiqP2wo', 'OhxAq7dFSSU', 'IHS0-VjxHfc'];
 
 // Które filmy pokazać na której podstronie usługi
 export const serviceVideos = {

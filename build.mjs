@@ -159,7 +159,7 @@ const studioBlock = `<ul class="ticks">
 
 <section class="alt"><div class="wrap">
   <h2>Za kulisami: tak powstaje nagranie</h2>
-  <p class="lead">Zajrzyj do mojego studia podczas nagrań dla Klarny, BIC i Wise.</p>
+  <p class="lead">Zajrzyj do mojego studia podczas nagrań reklam – od fintechu po perfumy.</p>
   ${videoGrid(pickVideos(homeBackstage))}
   <p style="margin-top:1.5rem"><a href="/portfolio/#kulisy">Więcej filmów zza kulis</a></p>
 </div></section>
