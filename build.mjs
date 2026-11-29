@@ -88,24 +88,24 @@ const studioBlock = `<ul class="ticks">
   <div class="wrap wave-wrap">${wave()}</div>
 </section>
 
+<section id="reklamy-wideo"><div class="wrap">
+  <h2>Reklamy z moim głosem</h2>
+  <p class="lead">Spoty i filmy emitowane w telewizji i internecie. Kliknij miniaturę, żeby obejrzeć.</p>
+  ${videoGrid(pickVideos(homeVideos))}
+  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio: ${filmy(videos.length)}</a></p>
+</div></section>
+
 <div class="clients"><div class="wrap">
   <p>Mój głos słychać w realizacjach dla:</p>
   <ul>${clients.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
 </div></div>
 
-<section id="uslugi"><div class="wrap">
+<section id="uslugi" class="alt"><div class="wrap">
   <h2>Co nagrywam</h2>
   <p class="lead">Wybierz rodzaj nagrania, żeby posłuchać próbek i zobaczyć, jak pracuję.</p>
   <ul class="services">${services
     .map((s) => `<li><h3><a href="/${s.slug}/">${esc(s.listTitle)}</a></h3><p>${esc(s.listText)}</p><a class="more" href="/${s.slug}/" aria-label="${esc(s.listTitle)}: próbki i szczegóły">Próbki i szczegóły</a></li>`)
     .join('')}</ul>
-</div></section>
-
-<section id="reklamy-wideo" class="alt"><div class="wrap">
-  <h2>Reklamy z moim głosem</h2>
-  <p class="lead">Spoty i filmy emitowane w telewizji i internecie. Kliknij miniaturę, żeby obejrzeć.</p>
-  ${videoGrid(pickVideos(homeVideos))}
-  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio: ${filmy(videos.length)}</a></p>
 </div></section>
 
 <section id="ai"><div class="wrap">
@@ -466,6 +466,12 @@ ${quoteSection()}
   </div>
   <div class="wrap wave-wrap">${wave()}</div>
 </section>
+<section id="videos"><div class="wrap">
+  <h2>Commercials featuring my voice</h2>
+  <p class="lead">TV and online spots and films I have voiced – all in Polish. Click a thumbnail to play.</p>
+  ${videoGrid(enVideos, 'en')}
+  <p style="margin-top:1.5rem"><a href="/portfolio/" hreflang="pl">Full video portfolio – ${videos.length} videos, including film trailers (page in Polish)</a></p>
+</div></section>
 <div class="clients"><div class="wrap">
   <p>Brands and broadcasters that have used my voice:</p>
   <ul>${clients.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -496,12 +502,7 @@ ${quoteSection()}
     </ul>
   </div>
 </div></section>
-<section id="videos"><div class="wrap">
-  <h2>Commercials featuring my voice</h2>
-  <p class="lead">TV and online spots and films I have voiced – all in Polish. Click a thumbnail to play.</p>
-  ${videoGrid(enVideos, 'en')}
-  <p style="margin-top:1.5rem"><a href="/portfolio/" hreflang="pl">Full video portfolio – ${videos.length} videos, including film trailers (page in Polish)</a></p>
-</div></section>
+
 <section class="alt"><div class="wrap">
   <h2>A real voice, not AI</h2>
   <p class="lead">You get interpretation instead of a synthetic read: correct Polish pronunciation of names and numbers, live direction via Source-Connect, consistent sound across updates, and a clear licence covering the media and term you need.</p>
