@@ -186,6 +186,10 @@ export const videos = [
   { yt: 'mmZvA8YnQ2I', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Turniej Bakugan' },
   { yt: 'LUDrM2IYvtA', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Tech Deck: Tytani Fingerboardingu' },
   { id: 'klarna-tv', mp4: '/media/klarna.mp4', thumb: '/media/klarna.jpg', cat: 'reklamy', brand: 'Klarna', title: 'Reklama Klarna – gotowy spot' },
+  { id: 'bic-tv', mp4: '/media/bic-tv.mp4', thumb: '/media/bic-tv.jpg', cat: 'reklamy', brand: 'BIC', title: 'Reklama telewizyjna BIC' },
+  { id: 'ochnik-1', mp4: '/media/ochnik-1.mp4', thumb: '/media/ochnik-1.jpg', cat: 'reklamy', brand: 'Ochnik', title: 'Ochnik – reklama kolekcji podróżnej' },
+  { id: 'ochnik-2', mp4: '/media/ochnik-2.mp4', thumb: '/media/ochnik-2.jpg', cat: 'reklamy', brand: 'Ochnik', title: 'Ochnik – „Życie to podróż”' },
+  { id: 'irobot-roomba', mp4: '/media/irobot-roomba.mp4', thumb: '/media/irobot-roomba.jpg', cat: 'reklamy', brand: 'iRobot', title: 'Roomba Combo j7+ – reklama z dubbingiem postaci' },
   { yt: 'PGfKrHPOImQ', cat: 'reklamy', brand: 'Sinupret', title: 'Sinupret extract – extra siła w leczeniu zatok' },
   { yt: '9GuMhSLXCWE', cat: 'reklamy', brand: 'Josera', title: 'Josera – karmy dla najbardziej wymagających psów' },
   { yt: 'cRsVrhx_XRo', cat: 'reklamy', brand: 'BNP Paribas', title: 'Bankowość Premium w Banku BNP Paribas' },
@@ -200,15 +204,15 @@ export const videos = [
   { yt: 'eORWohrjisY', cat: 'narracja', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango – film z poradami' },
 ];
 // Strona główna: na górze gotowe reklamy, niżej (przy studiu) kulisy nagrań
-export const homeVideos = ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'cRsVrhx_XRo', 'AB5g9hcgaOI', '577569897'];
+export const homeVideos = ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'bic-tv', 'ochnik-1', 'irobot-roomba', 'cRsVrhx_XRo', 'AB5g9hcgaOI', '577569897'];
 export const homeBackstage = ['qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'];
 
 // Które filmy pokazać na której podstronie usługi
 export const serviceVideos = {
-  reklamy: ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'cRsVrhx_XRo', '577569897', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
+  reklamy: ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'bic-tv', 'ochnik-1', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo', '577569897', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
   elearning: ['Xu6CPRufgLU', 'eORWohrjisY', '1051992283', '564594501'],
   narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'R7EqAzZ-qLU', 'eORWohrjisY', 'seB7-Enls5E'],
-  dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig', 'IrFsuVmgkaU'],
+  dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'irobot-roomba', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig', 'IrFsuVmgkaU'],
   infolinia: [],
 };
 export const pickVideos = (ids) => ids.map((id) => videos.find((v) => v.yt === id || v.vimeo === id || v.id === id)).filter(Boolean);
@@ -235,7 +239,7 @@ export const serviceExtra = {
       <li><strong>Nagranie.</strong> Nagrywam kilka interpretacji – energiczną, ciepłą, poważną. Na sesji zdalnej wybierasz wersję na żywo.</li>
       <li><strong>Muzyka i miks.</strong> Jeśli chcesz gotowy spot, dobieram muzykę i efekty z licencjonowanej biblioteki, miksuję i masteruję pod radio, telewizję albo internet.</li>
       <li><strong>Wersje i formaty.</strong> Z jednego nagrania przygotuję wersje 15-, 20-, 30- i 60-sekundowe oraz pliki dla każdej rozgłośni czy platformy.</li>
-    </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'BNP Paribas – Bankowość Premium', 'Wise – reklama internetowa', 'Josera – karmy dla psów', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
+    </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'Ochnik – kampania „Życie to podróż”', 'iRobot – Roomba Combo j7+ (dubbing postaci)', 'BNP Paribas – Bankowość Premium', 'Wise – reklama internetowa', 'Josera – karmy dla psów', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
     faqMore: [
       { q: 'Ile trwa nagranie spotu?', a: 'Popularne spoty oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Gotowa reklama z muzyką i miksem wymaga zwykle trochę więcej czasu – termin podam w wycenie.' },
       { q: 'Czy reklama internetowa kosztuje tyle samo co radiowa?', a: `Nie zawsze. Cena zależy od pola eksploatacji, czasu emisji i zasięgu kampanii. Wyjaśniam to dokładnie na stronie ${cennik}.` },
