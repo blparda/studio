@@ -33,7 +33,15 @@
   // Wideo ładowane dopiero po kliknięciu
   document.querySelectorAll('button.video').forEach(function (b) {
     b.addEventListener('click', function () {
-      var yt = b.getAttribute('data-yt'), vm = b.getAttribute('data-vimeo');
+      var yt = b.getAttribute('data-yt'), vm = b.getAttribute('data-vimeo'), mp4 = b.getAttribute('data-mp4');
+      if (mp4) {
+        var v = document.createElement('video');
+        v.src = mp4; v.controls = true; v.autoplay = true; v.playsInline = true;
+        var w = document.createElement('div'); w.className = 'video'; w.appendChild(v);
+        b.replaceWith(w); v.play && v.play();
+        dl.push({ event: 'video_play', video: mp4 });
+        return;
+      }
       var src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0' : 'https://player.vimeo.com/video/' + vm + '?autoplay=1&dnt=1';
       var f = document.createElement('iframe');
       f.src = src; f.title = b.getAttribute('aria-label') || 'Film';

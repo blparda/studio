@@ -6,6 +6,7 @@ import { services, clients, homeFaq, works, versus, videos, serviceVideos, video
 import { page, esc, abs, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid } from './src/layout.mjs';
 
 const OUT = 'public';
+const filmy = (n) => `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'filmy' : 'filmów'}`;
 fs.rmSync(OUT, { recursive: true, force: true });
 const pages = [];
 function emit(p, html, opts = {}) {
@@ -84,7 +85,7 @@ const studioBlock = `<ul class="ticks">
   <h2>Reklamy z moim głosem</h2>
   <p class="lead">Spoty i filmy, które marki emitują w telewizji i internecie. Kliknij, żeby obejrzeć.</p>
   ${videoGrid(pickVideos(homeVideos))}
-  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio: ${videos.length} filmów</a></p>
+  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio: ${filmy(videos.length)}</a></p>
 </div></section>
 
 <section id="uslugi" class="alt"><div class="wrap">
@@ -213,7 +214,7 @@ ${quoteSection(s.formType)}
 <section class="page-hero"><div class="wrap">
   ${c.html}
   <h1>Portfolio lektora: reklamy, filmy i zwiastuny</h1>
-  <p class="lead">${videos.length} filmów z moim głosem: kulisy nagrań w studiu, zwiastuny kinowe, dubbing, reklamy telewizyjne i filmy firmowe. Do tego próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
+  <p class="lead">${filmy(videos.length)} z moim głosem: kulisy nagrań w studiu, zwiastuny kinowe, dubbing, reklamy telewizyjne i filmy firmowe. Do tego próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
   <div class="actions"><a class="btn btn-primary" href="#wycena">Zapytaj o wycenę</a>${telLink('portfolio_hero')}</div>
 </div></section>
 <nav class="wrap cat-nav" aria-label="Kategorie portfolio"><ul>${videoCats.map((c) => `<li><a href="#${c.key}">${esc(c.title)}</a></li>`).join('')}<li><a href="#audio">Próbki audio</a></li></ul></nav>
@@ -492,6 +493,7 @@ emit('/404.html', page({ path: '/404.html', title: 'Nie znaleziono strony | Bła
 // ---------- Zasoby, sitemap, robots ----------
 fs.cpSync('src/assets', path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync('src/_headers', path.join(OUT, '_headers'));
+fs.cpSync('src/media', path.join(OUT, 'media'), { recursive: true });
 fs.copyFileSync('src/_redirects', path.join(OUT, '_redirects'));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(

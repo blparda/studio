@@ -6,3 +6,6 @@ https://:project.blparda.pages.dev/*
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/media/*
+  Cache-Control: public, max-age=2592000

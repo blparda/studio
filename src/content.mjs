@@ -180,6 +180,7 @@ export const videos = [
   { yt: 'AB5g9hcgaOI', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'LEGO DREAMZzz — nowy serial' },
   { yt: 'mmZvA8YnQ2I', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Turniej Bakugan' },
   { yt: 'LUDrM2IYvtA', cat: 'zwiastuny', brand: 'Cartoon Network', title: 'Tech Deck: Tytani Fingerboardingu' },
+  { id: 'klarna-tv', mp4: '/media/klarna.mp4', thumb: '/media/klarna.jpg', cat: 'reklamy', brand: 'Klarna', title: 'Reklama Klarna — gotowy spot' },
   { yt: 'cRsVrhx_XRo', cat: 'reklamy', brand: 'BNP Paribas', title: 'Bankowość Premium w Banku BNP Paribas' },
   { vimeo: '577569897', thumb: VC + '1194775675-ee869308b1164da72cb3230b38cfae1275c8b9d2167ba43fa6b8a3b22a4522e1-d_640', cat: 'reklamy', brand: 'Qarson', title: 'BMW 1 — nowe auto na abonament' },
   { yt: '9GuMhSLXCWE', cat: 'reklamy', brand: 'Josera', title: 'Josera — karmy dla najbardziej wymagających psów' },
@@ -193,17 +194,17 @@ export const videos = [
   { yt: 'eORWohrjisY', cat: 'narracja', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango — film z poradami' },
 ];
 // Strona główna: na górze gotowe reklamy, niżej (przy studiu) kulisy nagrań
-export const homeVideos = ['cRsVrhx_XRo', 'AB5g9hcgaOI', '577569897', '9GuMhSLXCWE', '1051992283', 'Yo5PTo7zQOo'];
+export const homeVideos = ['klarna-tv', 'cRsVrhx_XRo', 'AB5g9hcgaOI', '577569897', '9GuMhSLXCWE', '1051992283'];
 export const homeBackstage = ['qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'];
 
 // Które filmy pokazać na której podstronie usługi
 export const serviceVideos = {
-  reklamy: ['cRsVrhx_XRo', '577569897', '9GuMhSLXCWE', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
+  reklamy: ['klarna-tv', 'cRsVrhx_XRo', '577569897', '9GuMhSLXCWE', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
   elearning: ['Xu6CPRufgLU', 'eORWohrjisY', '1051992283', '564594501'],
   narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'R7EqAzZ-qLU', 'eORWohrjisY', 'seB7-Enls5E'],
   dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig', 'IrFsuVmgkaU'],
   infolinia: [],
 };
-export const pickVideos = (ids) => ids.map((id) => videos.find((v) => v.yt === id || v.vimeo === id)).filter(Boolean);
+export const pickVideos = (ids) => ids.map((id) => videos.find((v) => v.yt === id || v.vimeo === id || v.id === id)).filter(Boolean);
 // Gotowe reklamy przed filmami zza kulis (kolejność w obrębie grup bez zmian)
 export const finishedFirst = (list) => [...list.filter((v) => v.cat !== 'kulisy'), ...list.filter((v) => v.cat === 'kulisy')];

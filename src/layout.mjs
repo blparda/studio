@@ -43,7 +43,7 @@ export function videoGrid(list = videos) {
     .map((v) => {
       const src = v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : v.thumb;
       const thumb = src ? `<img src="${src}" alt="" loading="lazy" width="480" height="360">` : '';
-      const data = v.yt ? `data-yt="${v.yt}"` : `data-vimeo="${v.vimeo}"`;
+      const data = v.yt ? `data-yt="${v.yt}"` : v.mp4 ? `data-mp4="${v.mp4}"` : `data-vimeo="${v.vimeo}"`;
       return `<li><button class="video" type="button" ${data} aria-label="Odtwórz: ${esc(v.title)}">${thumb}<span class="play" aria-hidden="true"></span></button><p><strong>${esc(v.brand)}</strong> ${esc(v.title)}</p></li>`;
     })
     .join('')}</ul>`;
