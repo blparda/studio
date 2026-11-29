@@ -175,7 +175,6 @@ export const videos = [
   { yt: '6_NN9ZTlnLA', cat: 'kulisy', brand: 'Corn Flakes', title: 'Nagrywam głos do reklamy Corn Flakes' },
   { yt: 'mfasH4G0BoI', cat: 'kulisy', brand: 'Qarson', title: 'Nagrywam reklamę dla Qarson' },
   { yt: 'zrqgEWDfaJ0', cat: 'kulisy', brand: 'Marled', title: 'Nagranie lektorskie dla firmy Marled' },
-  { yt: 'IrFsuVmgkaU', cat: 'kulisy', brand: 'Doom', title: 'Nagranie głosu do reklamy gry Doom' },
   { yt: 'TuLLoXWm_Kc', cat: 'zwiastuny', brand: 'Marvel', title: 'Spider-Man: Bez drogi do domu – nagranie zapowiedzi filmowej' },
   { yt: '3EGUQuwByRo', cat: 'zwiastuny', brand: 'Warner Bros.', title: 'DC Liga Super-Pets – nagranie zwiastuna' },
   { yt: 'q-QKk34p4Cg', cat: 'zwiastuny', brand: 'Black Adam', title: 'Nagrywam głos do zwiastuna filmu „Black Adam”' },
@@ -212,7 +211,7 @@ export const serviceVideos = {
   reklamy: ['klarna-tv', 'PGfKrHPOImQ', '9GuMhSLXCWE', 'bic-tv', 'ochnik-1', 'ochnik-2', 'irobot-roomba', 'cRsVrhx_XRo', '577569897', 'Yo5PTo7zQOo', 'FENP2LTVyL8', 'R7EqAzZ-qLU', 'qypBzSIXG1w', 'tE3UcIaHJV8', 'mxCtQiqP2wo'],
   elearning: ['Xu6CPRufgLU', 'eORWohrjisY', '1051992283', '564594501'],
   narracja: ['1051992283', '564594501', 'Xu6CPRufgLU', 'R7EqAzZ-qLU', 'eORWohrjisY', 'seB7-Enls5E'],
-  dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'irobot-roomba', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig', 'IrFsuVmgkaU'],
+  dubbing: ['TuLLoXWm_Kc', '3EGUQuwByRo', 'q-QKk34p4Cg', 'irobot-roomba', 'qYdhSPgY2FI', 'AB5g9hcgaOI', 'mmZvA8YnQ2I', 'LUDrM2IYvtA', 'f4KyLn8tEig'],
   infolinia: [],
 };
 export const pickVideos = (ids) => ids.map((id) => videos.find((v) => v.yt === id || v.vimeo === id || v.id === id)).filter(Boolean);
@@ -291,7 +290,7 @@ export const serviceExtra = {
     listTitle: 'Lektor zwiastunów i dubbing',
     versusTitle: 'Syntezator czy lektor w zwiastunie i dubbingu?',
     versus: [['Postać i emocja', 'Trudno o charakter postaci i komediowy timing.', 'Głos z charakterem – od pchły w reklamie po narratora kinowego zwiastuna.']],
-    more: col('Zwiastuny kinowe', ul(['„Spider-Man: Bez drogi do domu” – polski zwiastun', '„DC Liga Super-Pets” (Warner Bros.) – zwiastun', '„Black Adam” – zwiastun']) + '<p>W zwiastunie liczy się napięcie i tempo. Nagrywam kilka interpretacji pod obraz, a reżyser może wybrać wersję na żywo.</p>') + col('Dubbing i animacja', ul(['dubbingowana seria reklam – głosy psa, pchły i kleszcza', 'Fiprex DUO – reklamy z postaciami', 'Cartoon Network – LEGO DREAMZzz, Turniej Bakugan, Tech Deck', 'reklama gry Doom']) + '<p><a href="/portfolio/#zwiastuny">Zobacz zwiastuny i dubbing w portfolio</a></p>'),
+    more: col('Zwiastuny kinowe', ul(['„Spider-Man: Bez drogi do domu” – polski zwiastun', '„DC Liga Super-Pets” (Warner Bros.) – zwiastun', '„Black Adam” – zwiastun']) + '<p>W zwiastunie liczy się napięcie i tempo. Nagrywam kilka interpretacji pod obraz, a reżyser może wybrać wersję na żywo.</p>') + col('Dubbing i animacja', ul(['dubbingowana seria reklam – głosy psa, pchły i kleszcza', 'Fiprex DUO – reklamy z postaciami', 'Cartoon Network – LEGO DREAMZzz, Turniej Bakugan, Tech Deck']) + '<p><a href="/portfolio/#zwiastuny">Zobacz zwiastuny i dubbing w portfolio</a></p>'),
     faqMore: [
       { q: 'Ile kosztuje nagranie zwiastuna lub dubbingu?', a: `Zależy od pola eksploatacji (kino, telewizja, internet), okresu licencji i liczby postaci. Szczegóły na stronie ${cennik}.` },
     ],
