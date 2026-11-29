@@ -40,13 +40,11 @@ node build.mjs   # generuje folder public/
 node check.mjs   # sprawdza linki, title, description, H1, schema
 ```
 
-## Publikacja (do wyboru)
+## Publikacja
 
-1. **Netlify lub Cloudflare Pages (zalecane, darmowe, działa z prywatnym repo):** połącz repozytorium, polecenie budowania `node build.mjs`, folder `public`. Plik `netlify.toml` jest gotowy.
-2. **GitHub Pages** (uwaga: nie robi przekierowań 301, więc .pl trzeba przekierować u rejestratora domeny): workflow `.github/workflows/pages.yml` jest gotowy. Dla prywatnego repozytorium wymaga płatnego planu GitHub (albo ustaw repo jako publiczne). W Settings → Pages wybierz „GitHub Actions”.
-3. **Dowolny hosting (FTP):** wgraj zawartość folderu `public/`.
+Strona działa na **Cloudflare Pages** (projekt `blparda`, https://blparda.pages.dev). Każdy push na `main` buduje ją automatycznie (`node build.mjs && node check.mjs`, folder `public`). Podczas budowania czcionka Bricolage Grotesque pobierana jest na własny serwer (bez Google Fonts przed zgodą).
 
-Potem: podepnij domenę, dodaj stronę do **Google Search Console** i wyślij `https://<domena>/sitemap.xml`.
+Przekierowania domen (blparda.com → www, blparda.pl → www.blparda.com) ustawia się w Cloudflare (Redirect Rules) albo u rejestratora – plik `_redirects` obsługuje tylko stare ścieżki z Squarespace.
 
 ## Do uzupełnienia przed startem
 
@@ -56,9 +54,11 @@ Potem: podepnij domenę, dodaj stronę do **Google Search Console** i wyślij `h
 - [ ] **Polityka prywatności** — sprawdź dane administratora (forma działalności, NIP, adres).
 - [ ] **Próbki** — odtwarzacze to albumy Bandcamp (portfolio, infolinie, narracja). Warto dodać osobny album z reklamami i z e-learningiem.
 - [ ] **Opinie klientów** — strona celowo ich nie zawiera (nie wymyślamy). 3–5 prawdziwych opinii z imieniem i firmą mocno podniesie konwersję.
-- [ ] **GTM** — w kontenerze GTM-KVX23RWC ustaw tagi Google Ads/GA4 na zdarzenia `click_phone`, `click_email`, `generate_lead`.
+- [ ] **GTM** — w kontenerze GTM-KVX23RWC: konwersja podstawowa `generate_lead` (liczona dopiero po wysłaniu formularza), dodatkowe: `click_phone`, `click_email`, `form_mailto_open`; obserwacja: `video_play`, `sample_play`.
 
 ## Dokumenty
+
+- `docs/audyt-seo-techniczny.md` i `docs/audyt-tresci-i-ads.md` — audyty z 29.11.2026 (większość poprawek wdrożona)
 
 - `docs/seo-i-google-ads.md` — badanie fraz, konkurencji i plan kampanii Google Ads
 - `docs/fakty-o-firmie.md` — fakty, na których opierają się wszystkie teksty
