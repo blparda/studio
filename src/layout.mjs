@@ -3,10 +3,16 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const ver = (f) => crypto.createHash('md5').update(fs.readFileSync(new URL('./assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
 const V = { css: ver('style.css'), js: ver('main.js') };
-import { services, videos } from './content.mjs';
+import { services, videos, albums } from './content.mjs';
+
+// Czcionki: build.mjs ustawia true, gdy udało się pobrać je na własny serwer
+let selfFonts = false;
+export const useSelfHostedFonts = (v) => { selfFonts = v; };
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const abs = (p) => site.url + p;
+// Twarde spacje po jednoliterowych spójnikach i przyimkach (typografia polska)
+export const nb = (s = '') => String(s).replace(/(^|[\s(„])([aiouwzAIOUWZ])\s+/g, '$1$2\u00a0');
 
 const icon = {
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -17,12 +23,18 @@ export { icon };
 export const telLink = (loc = 'page', label = `Zadzwoń: ${site.phoneShort}`, cls = 'btn btn-ghost') =>
   `<a class="${cls}" href="tel:${site.phoneHref}" data-loc="${loc}">${icon.phone}${label}</a>`;
 
-export function bandcamp(album, title = 'Próbki nagrań') {
-  return `<iframe title="${esc(title)}" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=${album}/size=large/bgcol=ffffff/linkcol=b02a13/artwork=none/tracklist=true/transparent=true/" seamless></iframe>`;
+export function bandcamp(album, title = 'Próbki nagrań', lang = 'pl') {
+  const en = lang === 'en';
+  const a = Object.values(albums).find((x) => x.id === album);
+  const list = a ? a.tracks : [];
+  const shown = list.slice(0, 7);
+  return `<div class="audio-wrap"><button class="audio-facade" type="button" data-album="${album}" data-title="${esc(title)}"><span class="play" aria-hidden="true"></span><span>${en ? 'Play samples' : 'Odtwórz próbki'}<small>${list.length ? list.length + (en ? ' recordings · ' : ' nagrań · ') : ''}${en ? 'Bandcamp player' : 'odtwarzacz Bandcamp'}</small></span></button>${
+    shown.length ? `<ol class="tracks">${shown.map((t) => `<li>${esc(t)}</li>`).join('')}${list.length > shown.length ? `<li class="more">${en ? 'and ' + (list.length - shown.length) + ' more' : 'i ' + (list.length - shown.length) + ' więcej'}</li>` : ''}</ol>` : ''
+  }</div>`;
 }
 
-export function player(album, title, note = 'Odtwarzacz Bandcamp') {
-  return `<div class="player"><div class="player-head"><h2>${esc(title)}</h2><span>${note}</span></div>${bandcamp(album, title)}</div>`;
+export function player(album, title, note = 'Odtwarzacz Bandcamp', id = '', lang = 'pl') {
+  return `<div class="player"${id ? ` id="${id}"` : ''}><div class="player-head"><h2>${esc(title)}</h2><span>${note}</span></div>${bandcamp(album, title, lang)}</div>`;
 }
 
 // Deterministyczna „fala dźwięku” w hero – jedyna animacja na stronie
@@ -38,13 +50,13 @@ export function wave(n = 96) {
   return `<div class="wave" aria-hidden="true">${out}</div>`;
 }
 
-export function videoGrid(list = videos) {
+export function videoGrid(list = videos, lang = 'pl') {
   return `<ul class="videos">${list
     .map((v) => {
       const src = v.yt ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : v.thumb;
       const thumb = src ? `<img src="${src}" alt="" loading="lazy" width="480" height="360">` : '';
       const data = v.yt ? `data-yt="${v.yt}"` : v.mp4 ? `data-mp4="${v.mp4}"` : `data-vimeo="${v.vimeo}"`;
-      return `<li><button class="video" type="button" ${data} aria-label="Odtwórz: ${esc(v.title)}">${thumb}<span class="play" aria-hidden="true"></span></button><p><strong>${esc(v.brand)}</strong> ${esc(v.title)}</p></li>`;
+      return `<li><button class="video" type="button" ${data} aria-label="${lang === 'en' ? 'Play' : 'Odtwórz'}: ${esc(v.title)}">${thumb}<span class="play" aria-hidden="true"></span></button><p><strong>${esc(v.brand)}</strong> ${esc(v.title)}</p></li>`;
     })
     .join('')}</ul>`;
 }
@@ -76,15 +88,16 @@ export function crumbs(list) {
 export function quoteForm(defaultType = '') {
   const opts = ['Reklama radiowa / TV / internet', 'Zapowiedzi na infolinię (IVR)', 'E-learning / szkolenie', 'Film / narracja / prezentacja', 'Dubbing / zwiastun', 'Nagranie po angielsku', 'Inne'];
   return `<form class="qf" data-endpoint="${esc(site.formEndpoint)}" data-mail="${site.email}" ${site.formEndpoint ? `action="${esc(site.formEndpoint)}" method="post"` : ''}>
-  <div><label for="f-name">Imię i nazwisko</label><input id="f-name" name="imie" autocomplete="name" required></div>
+  <div><label for="f-name">Imię</label><input id="f-name" name="imie" autocomplete="given-name" required></div>
   <div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
   <div><label for="f-tel">Telefon <span>(opcjonalnie)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
   <div><label for="f-type">Rodzaj nagrania</label><select id="f-type" name="rodzaj">${opts.map((o) => `<option${o === defaultType ? ' selected' : ''}>${o}</option>`).join('')}</select></div>
-  <div class="full"><label for="f-use">Gdzie będzie emitowane? <span>(np. radio lokalne, YouTube, centrala, szkolenie wewnętrzne)</span></label><input id="f-use" name="pole_eksploatacji"></div>
-  <div class="full"><label for="f-msg">Tekst lub opis projektu <span>(wklejenie tekstu nie jest obowiązkowe)</span></label><textarea id="f-msg" name="wiadomosc" required></textarea></div>
+  <div><label for="f-use">Gdzie nagranie będzie emitowane? <span>(opcjonalnie)</span></label><input id="f-use" name="pole_eksploatacji" placeholder="np. radio lokalne, YouTube, centrala"></div>
+  <div><label for="f-when">Na kiedy potrzebujesz nagrania? <span>(opcjonalnie)</span></label><input id="f-when" name="termin" placeholder="np. jutro do 12:00"></div>
+  <div class="full"><label for="f-msg">Opis projektu <span>(wystarczy kilka zdań – tekst możesz wkleić, ale nie musisz)</span></label><textarea id="f-msg" name="wiadomosc" required></textarea></div>
   <div class="hp" aria-hidden="true"><label for="f-www">Strona firmy</label><input id="f-www" name="firma_www" tabindex="-1" autocomplete="off"></div>
-  <p class="consent full">Wysyłając formularz, przekazujesz dane w celu przygotowania wyceny. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
-  <div class="full"><button class="btn btn-primary" type="submit">Wyślij zapytanie o wycenę</button></div>
+  <p class="consent full">Administratorem danych jest Błażej Łukasz Parda (${site.email}). Dane z formularza przetwarzam, aby odpowiedzieć na zapytanie i przygotować wycenę (art. 6 ust. 1 lit. b RODO). Więcej w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
+  <div class="full"><button class="btn btn-primary" type="submit">Wyceń nagranie</button></div>
   <p class="status full" role="status" aria-live="polite"></p>
 </form>`;
 }
@@ -93,53 +106,72 @@ export function quoteSection(defaultType = '', heading = 'Wyślij tekst, a odpis
   return `<section class="quote" id="wycena"><div class="wrap split">
   <div>
     <h2>${heading}</h2>
-    <p class="lead">Napisz, co nagrywamy i gdzie nagranie będzie emitowane. Wolisz porozmawiać? Zadzwoń — w dni robocze odbieram w godzinach 10:00–21:00.</p>
+    <p class="lead">Napisz, co nagrywamy i gdzie nagranie będzie emitowane. Wolisz porozmawiać? Zadzwoń – w dni robocze odbieram w godzinach 10:00–21:00.</p>
     <ul class="contact-lines">
       <li>Telefon: <a href="tel:${site.phoneHref}" data-loc="quote">${site.phone}</a></li>
       <li>E-mail: <a href="mailto:${site.email}?subject=Zapytanie%20o%20nagranie" data-loc="quote">${site.email}</a></li>
     </ul>
-    <p class="muted" style="color:#9ea8b8">Popularne nagrania oddaję zwykle tego samego lub następnego dnia. Pilne — nawet w około 4 godziny.</p>
+    <p class="muted" style="color:#9ea8b8">Popularne nagrania oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Ceny netto + 23% VAT, wystawiam fakturę VAT.</p>
   </div>
   ${quoteForm(defaultType)}
 </div></section>`;
 }
 
-function header(path) {
+function header(path, lang) {
   const cur = (p) => (path === p ? ' aria-current="page"' : '');
+  if (lang === 'en') {
+    return `<header class="site-header"><div class="wrap">
+  <a class="brand" href="/en/" aria-label="blparda – Błażej Łukasz Parda, Polish voice over, home"><span class="logo" aria-hidden="true">blparda<span>_</span></span><small>Błażej Łukasz Parda · voice over</small></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="/en/#services">Services</a>
+    <a href="/en/#demos">Demos</a>
+    <a href="/en/#videos">Videos</a>
+    <a href="/en/#faq">FAQ</a>
+    <a href="/" hreflang="pl" lang="pl">PL</a>
+    <a class="btn btn-primary" href="#quote">Get a quote</a>
+  </nav>
+</div></header>`;
+  }
   return `<header class="site-header"><div class="wrap">
   <a class="brand" href="/" aria-label="blparda – Błażej Łukasz Parda, lektor, strona główna"><span class="logo" aria-hidden="true">blparda<span>_</span></span><small>Błażej Łukasz Parda · lektor</small></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Główna">
-    <div class="nav-drop"><button type="button" aria-expanded="false">Usługi</button><ul>${services
+    <div class="nav-drop"><button type="button" aria-expanded="false" aria-controls="nav-uslugi">Usługi</button><ul id="nav-uslugi">${services
       .map((s) => `<li><a href="/${s.slug}/"${cur('/' + s.slug + '/')}>${esc(s.nav)}</a></li>`)
       .join('')}</ul></div>
     <a href="/portfolio/"${cur('/portfolio/')}>Portfolio</a>
-    <a href="/cennik/"${cur('/cennik/')}>Cennik</a>
+    <a href="/cennik/"${cur('/cennik/')}>Cena i wycena</a>
     <a href="/o-mnie/"${cur('/o-mnie/')}>O mnie</a>
     <a href="/blog/"${path.startsWith('/blog/') ? ' aria-current="page"' : ''}>Poradnik</a>
-    <a href="/en/" hreflang="en" lang="en"${cur('/en/')}>EN</a>
-    <a class="btn btn-primary" href="${path === '/en/' ? '#quote' : '#wycena'}">${path === '/en/' ? 'Get a quote' : 'Bezpłatna wycena'}</a>
+    <a href="/en/" hreflang="en" lang="en">EN</a>
+    <a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>
   </nav>
 </div></header>`;
 }
 
 function footer(lang) {
+  const en = lang === 'en';
+  const cols = en
+    ? `<div><h2>Services</h2><ul><li><a href="/en/#services">Commercials and trailers</a></li><li><a href="/en/#services">E-learning and corporate films</a></li><li><a href="/en/#services">IVR and on-hold messages</a></li><li><a href="/en/#services">Dubbing and localisation</a></li></ul></div>
+    <div><h2>More</h2><ul><li><a href="/en/#demos">Audio demos</a></li><li><a href="/en/#videos">Video portfolio</a></li><li><a href="/" hreflang="pl">Polska wersja strony</a></li></ul></div>`
+    : `<div><h2>Usługi</h2><ul>${services.map((s) => `<li><a href="/${s.slug}/">${esc(s.nav)}</a></li>`).join('')}</ul></div>
+    <div><h2>Strona</h2><ul><li><a href="/portfolio/">Portfolio wideo</a></li><li><a href="/cennik/">Cena i wycena</a></li><li><a href="/o-mnie/">O mnie i studio</a></li><li><a href="/blog/">Poradnik</a></li><li><a href="/en/" hreflang="en">Polish voice over (EN)</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>`;
   return `<footer class="site-footer"><div class="wrap">
   <div class="cols">
     <div>
-      <h2>Błażej Łukasz Parda — lektor</h2>
-      <p>Nagrania lektorskie dla reklam, infolinii, e-learningu, filmów i zwiastunów. Studio zdalne — pracuję z klientami z całej Polski i z zagranicy.</p>
+      <h2>Błażej Łukasz Parda – ${en ? 'Polish voice over' : 'lektor'}</h2>
+      <p>${en ? 'Voice-over for commercials, trailers, e-learning, IVR and corporate films. Remote sessions for clients in Poland and worldwide.' : 'Nagrania lektorskie dla reklam, infolinii, e-learningu, filmów i zwiastunów. Nagrywam zdalnie – dla klientów z całej Polski i z zagranicy.'}</p>
       <ul><li><a href="tel:${site.phoneHref}" data-loc="footer">${site.phone}</a></li><li><a href="mailto:${site.email}" data-loc="footer">${site.email}</a></li></ul>
     </div>
-    <div><h2>Usługi</h2><ul>${services.map((s) => `<li><a href="/${s.slug}/">${esc(s.nav)}</a></li>`).join('')}</ul></div>
-    <div><h2>Strona</h2><ul><li><a href="/portfolio/">Portfolio wideo</a></li><li><a href="/cennik/">Cennik i wycena</a></li><li><a href="/o-mnie/">O mnie i studio</a></li><li><a href="/blog/">Poradnik</a></li><li><a href="/en/" hreflang="en">Polish voice over (EN)</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>
+    ${cols}
   </div>
-  <div class="legal"><span>© ${new Date().getFullYear()} Błażej Łukasz Parda</span><a href="/polityka-prywatnosci/">Polityka prywatności i cookies</a></div>
+  <div class="legal"><span>© ${new Date().getFullYear()} Błażej Łukasz Parda</span><span><a href="/polityka-prywatnosci/">${en ? 'Privacy and cookies (PL)' : 'Polityka prywatności i cookies'}</a> · <button type="button" class="linklike" data-consent-open>${en ? 'Cookie settings' : 'Ustawienia cookies'}</button></span></div>
 </div></footer>
-<div class="mobile-bar">${telLink('mobile_bar', lang === 'en' ? 'Call' : 'Zadzwoń')}<a class="btn btn-primary" href="${lang === 'en' ? '#quote' : '#wycena'}">${lang === 'en' ? 'Get a quote' : 'Wycena'}</a></div>
-<div class="consent-bar" id="consent" hidden role="dialog" aria-label="Pliki cookies">
-  <p>${lang === 'en' ? 'I use cookies to measure traffic and the effectiveness of ads. You can accept them or keep only the necessary ones.' : 'Używam plików cookies do mierzenia ruchu i skuteczności reklam. Możesz je zaakceptować albo zostawić tylko niezbędne.'} <a href="/polityka-prywatnosci/">${lang === 'en' ? 'Details' : 'Szczegóły'}</a></p>
-  <div class="actions"><button class="btn btn-primary" data-consent="all">${lang === 'en' ? 'Accept' : 'Akceptuję'}</button><button class="btn btn-ghost" data-consent="necessary">${lang === 'en' ? 'Necessary only' : 'Tylko niezbędne'}</button></div>
+<div class="mobile-bar">${telLink('mobile_bar', en ? 'Call' : 'Zadzwoń')}<a class="btn btn-primary" href="${en ? '#quote' : '#wycena'}">${en ? 'Get a quote' : 'Wyceń'}</a></div>
+<div class="consent-bar" id="consent" hidden role="dialog" aria-label="${en ? 'Cookies' : 'Pliki cookies'}">
+  <p>${en ? 'With your consent I use Google cookies (Analytics, Ads) for statistics and ad personalisation (remarketing). You can change your choice in the footer.' : 'Za Twoją zgodą używam cookies Google (Analytics, Ads) do statystyk i personalizacji reklam (remarketing). Zgodę zmienisz w każdej chwili w stopce.'} <a href="/polityka-prywatnosci/">${en ? 'Details' : 'Szczegóły'}</a></p>
+  <div class="actions"><button class="btn btn-primary" data-consent="all">${en ? 'Accept all' : 'Akceptuję wszystkie'}</button><button class="btn btn-primary" data-consent="necessary">${en ? 'Necessary only' : 'Tylko niezbędne'}</button></div>
 </div>`;
 }
 
@@ -151,7 +183,6 @@ export const orgSchema = () => ({
   image: site.portrait,
   telephone: site.phone,
   email: site.email,
-  priceRange: '$$',
   areaServed: [{ '@type': 'Country', name: 'Polska' }, 'Worldwide'],
   knowsLanguage: ['pl', 'en'],
   founder: { '@id': abs('/#person') },
@@ -193,18 +224,18 @@ ${hreflang}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18202e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+${selfFonts ? `<link rel="stylesheet" href="/assets/fonts/fonts.css">` : `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">`}
 <link rel="stylesheet" href="/assets/style.css?v=${V.css}">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var c=null;try{c=localStorage.getItem('consent')}catch(e){}gtag('consent','default',{ad_storage:c||'denied',ad_user_data:c||'denied',ad_personalization:c||'denied',analytics_storage:c||'denied',wait_for_update:500});gtag('set','ads_data_redaction',true);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var c=null;try{c=localStorage.getItem('consent')}catch(e){}gtag('consent','default',{ad_storage:c||'denied',ad_user_data:c||'denied',ad_personalization:c||'denied',analytics_storage:c||'denied',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 ${gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>` : ''}
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 </head>
 <body>
 ${gtm ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''}
 <a class="skip" href="#main">${lang === 'en' ? 'Skip to content' : 'Przejdź do treści'}</a>
-${header(path)}
+${header(path, lang)}
 <main id="main">
 ${body}
 </main>

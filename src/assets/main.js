@@ -69,12 +69,13 @@
       var data = new FormData(form);
       var endpoint = form.getAttribute('data-endpoint');
       var type = data.get('rodzaj') || 'nagranie';
-      dl.push({ event: 'generate_lead', form_type: type });
       if (endpoint) {
         status.textContent = 'Wysyłam…';
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
           .then(function (r) {
             if (!r.ok) throw new Error();
+            // Konwersja liczona dopiero po faktycznym wysłaniu
+            dl.push({ event: 'generate_lead', form_type: type, page: location.pathname });
             form.reset();
             status.textContent = 'Dziękuję! Wiadomość dotarła. Odpiszę z wyceną i terminem.';
           })
@@ -86,15 +87,16 @@
       var lines = [];
       data.forEach(function (v, k) { if (k !== 'firma_www' && v) lines.push(k.replace(/_/g, ' ') + ': ' + v); });
       var mail = form.getAttribute('data-mail');
+      dl.push({ event: 'form_mailto_open', form_type: type, page: location.pathname });
       window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Zapytanie o nagranie: ' + type) + '&body=' + encodeURIComponent(lines.join('\n'));
       status.textContent = 'Otwieram program pocztowy z gotową wiadomością. Jeśli się nie otworzył, napisz na ' + mail + '.';
     });
   });
 
-  // Zgoda na pliki cookies (Google Consent Mode v2)
+  // Zgoda na pliki cookies (Google Consent Mode v2) – można ją zmienić w stopce
   var bar = document.getElementById('consent');
-  if (bar && !store('consent')) {
-    bar.hidden = false;
+  if (bar) {
+    if (!store('consent')) bar.hidden = false;
     bar.addEventListener('click', function (e) {
       var choice = e.target.getAttribute('data-consent');
       if (!choice) return;
@@ -104,5 +106,20 @@
       dl.push({ event: 'consent_update', consent: v });
       bar.hidden = true;
     });
+    document.querySelectorAll('[data-consent-open]').forEach(function (b) {
+      b.addEventListener('click', function () { bar.hidden = false; var f = bar.querySelector('button'); if (f) f.focus(); });
+    });
   }
+
+  // Próbki audio (Bandcamp) ładowane dopiero po kliknięciu
+  document.querySelectorAll('button.audio-facade').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.title = b.getAttribute('data-title') || 'Próbki nagrań';
+      f.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + b.getAttribute('data-album') + '/size=large/bgcol=ffffff/linkcol=b02a13/artwork=none/tracklist=true/transparent=true/';
+      f.setAttribute('seamless', '');
+      (b.closest('.audio-wrap') || b).replaceWith(f);
+      dl.push({ event: 'sample_play', sample_name: b.getAttribute('data-title') || '' });
+    });
+  });
 })();

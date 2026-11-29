@@ -1,4 +1,6 @@
-# SEO i Google Ads – plan dla nowej strony Błażeja Łukasza Pardy (lektor)
+# SEO i Google Ads
+
+> Aktualizacja 29.11.2026 po audycie (docs/audyt-tresci-i-ads.md): poprawione obietnice czasu („ok. 4 h”, dni robocze), nazwy zdarzeń (`generate_lead` liczone dopiero po wysłaniu formularza, `form_mailto_open`, `sample_play`, `video_play`) i część nagłówków RSA. Pozostałe uwagi do RSA – w audycie, sekcja 1. – plan dla nowej strony Błażeja Łukasza Pardy (lektor)
 
 Data opracowania: 29.11.2026. Wszystkie fakty o firmie pochodzą z `docs/fakty-o-firmie.md`. W tekstach i reklamach nie ma cen, liczb klientów, nagród ani opinii spoza tego pliku.
 
@@ -231,7 +233,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 2 | Profesjonalny lektor męski | 26 |
 | 3 | Lektor radiowy i telewizyjny | 28 |
 | 4 | Ponad 15 lat doświadczenia | 26 |
-| 5 | Pilne nagranie nawet w 4 h | 26 |
+| 5 | Pilne nawet w ok. 4 h | 26 |
 | 6 | Niski, ciepły męski głos | 24 |
 | 7 | Mikrofon Sennheiser MKH 416 | 27 |
 | 8 | Zdalna reżyseria na żywo | 24 |
@@ -281,7 +283,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 6 | Pliki gotowe do emisji | 22 |
 | 7 | Ponad 15 lat w radiu i TV | 25 |
 | 8 | Timing idealnie pod spot | 24 |
-| 9 | Pilne nagranie nawet w 4 h | 26 |
+| 9 | Pilne nawet w ok. 4 h | 26 |
 | 10 | Niski, przyjazny męski głos | 27 |
 
 | # | Opis | Znaki |
@@ -326,7 +328,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 5 | Głos z muzyką lub bez | 21 |
 | 6 | Menu IVR i komunikaty | 21 |
 | 7 | Nagrania IVR po polsku i EN | 27 |
-| 8 | Pilne nagranie nawet w 4 h | 26 |
+| 8 | Pilne nawet w ok. 4 h | 26 |
 | 9 | Lektor radiowy i TV | 19 |
 | 10 | Format pod Twoją centralę | 25 |
 
@@ -387,12 +389,12 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 
 | # | Nagłówek | Znaki |
 |---|---|---|
-| 1 | Szkolenie, które się słucha | 27 |
+| 1 | Szkolenie, którego słuchasz | 27 |
 | 2 | Lektor zamiast głosu AI | 23 |
 | 3 | Narracja e-learning PL i EN | 27 |
 | 4 | Kurs online z lektorem | 22 |
 | 5 | Głos do filmów szkoleniowych | 28 |
-| 6 | Lektor do filmów onboardingu | 28 |
+| 6 | Narracja do onboardingu | 28 |
 | 7 | Poprawna wymowa terminów | 24 |
 | 8 | Szybki termin realizacji | 24 |
 | 9 | Wycena wg długości tekstu | 25 |
@@ -420,7 +422,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 7 | Zdalna reżyseria na żywo | 24 |
 | 8 | Lektor radiowy i TV | 19 |
 | 9 | Nagrania po polsku i angielsku | 30 |
-| 10 | Pilne nagranie nawet w 4 h | 26 |
+| 10 | Pilne nawet w ok. 4 h | 26 |
 
 | # | Opis | Znaki |
 |---|---|---|
@@ -433,7 +435,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 
 | # | Nagłówek | Znaki |
 |---|---|---|
-| 1 | Film, który brzmi pro | 21 |
+| 1 | Profesjonalny głos do filmu | 21 |
 | 2 | Narrator z doświadczeniem TV | 28 |
 | 3 | Prawdziwy głos, nie AI | 22 |
 | 4 | Lektor do wideo i explainerów | 29 |
@@ -486,7 +488,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 5 | Głosy postaci do reklam | 23 |
 | 6 | Lektor trailerów PL i EN | 24 |
 | 7 | Prawdziwy głos, nie AI | 22 |
-| 8 | Nagranie nawet w 4 h | 20 |
+| 8 | Nagranie nawet w ok. 4 h | 20 |
 | 9 | Reżyseria zdalna na żywo | 24 |
 | 10 | Wyślij brief zwiastuna | 22 |
 
@@ -514,7 +516,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 7 | Licencja na pola eksploatacji | 29 |
 | 8 | Profesjonalny lektor męski | 26 |
 | 9 | Ponad 15 lat doświadczenia | 26 |
-| 10 | Pilne nagranie nawet w 4 h | 26 |
+| 10 | Pilne nawet w ok. 4 h | 26 |
 
 | # | Opis | Znaki |
 |---|---|---|
@@ -531,12 +533,12 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 2 | Cena nagrania lektorskiego | 26 |
 | 3 | Strona A4 = 1800 znaków | 23 |
 | 4 | Płacisz za realną licencję | 26 |
-| 5 | Bez ukrytych kosztów AI | 23 |
+| 5 | Przejrzyste zasady wyceny | 23 |
 | 6 | Faktura VAT | 11 |
 | 7 | Nagrania lektorskie PL i EN | 27 |
 | 8 | Lektor radiowy i TV | 19 |
 | 9 | Zapytaj o wycenę | 16 |
-| 10 | Popularne nagrania w 1 dzień | 28 |
+| 10 | Zwykle dziś lub jutro | 28 |
 
 | # | Opis | Znaki |
 |---|---|---|
@@ -545,7 +547,7 @@ Limity: nagłówek ≤ 30 znaków, opis ≤ 90 znaków (spacje i polskie znaki l
 | 3 | Popularne nagrania zwykle tego samego lub następnego dnia. Pilne nawet w ok. 4 h. | 81 |
 | 4 | Lektor z 15-letnim stażem w radiu i TV. Posłuchaj próbek i zapytaj o termin. | 76 |
 
-> „Bez ukrytych kosztów AI” to skrót myślowy (poprawki, czas, ryzyko prawne). Jeśli Google lub Błażej uzna go za niejasny, zamień na „Przejrzyste zasady wyceny”.
+> „Przejrzyste zasady wyceny” to skrót myślowy (poprawki, czas, ryzyko prawne). Jeśli Google lub Błażej uzna go za niejasny, zamień na „Przejrzyste zasady wyceny”.
 
 #### Grupa 8 – EN: Polish voice over (`/en/`)
 
@@ -650,14 +652,14 @@ W grupie danej usługi nie pokazuj linku do tej samej podstrony. Ustaw linki na 
 | `click_phone` | Kliknięcie – tylko linki, `Click URL` zaczyna się od `tel:` | konwersja **podstawowa** „Kliknięcie tel.” (wartość np. 50 zł) |
 | `click_email` | Kliknięcie – tylko linki, `Click URL` zaczyna się od `mailto:` | konwersja **podstawowa** „Kliknięcie e-mail” (wartość np. 30 zł) |
 | `copy_email` | Zdarzenie niestandardowe `copy_email` (JS: nasłuch `copy` na elemencie z adresem) | dodatkowa (obserwacja) |
-| `generate_lead` | **Wyświetlenie strony** `/kontakt/dziekuje/` (strona z `noindex`) **lub** zdarzenie niestandardowe `form_success` wysłane przez JS po udanej wysyłce | konwersja **podstawowa** „Formularz” (wartość np. 150 zł) + **konwersje rozszerzone** (e-mail z formularza) |
+| `generate_lead` | **Wyświetlenie strony** `/kontakt/dziekuje/` (strona z `noindex`) **lub** zdarzenie niestandardowe `generate_lead` wysłane przez JS po udanej wysyłce | konwersja **podstawowa** „Formularz” (wartość np. 150 zł) + **konwersje rozszerzone** (e-mail z formularza) |
 | `sample_play` | Zdarzenie niestandardowe z JS (`audio.addEventListener('play', …)` → `dataLayer.push({event:'sample_play', sample_name:'…'})`) | dodatkowa (sygnał zaangażowania, nie optymalizujemy pod nią) |
 | – | Zasób z numerem telefonu w reklamie, połączenie ≥ 60 s | konwersja **podstawowa** „Połączenie z reklamy” |
 
    Przykładowe wywołanie po udanej wysyłce formularza (np. Formspree, Web3Forms, Netlify Forms):
    ```js
    window.dataLayer = window.dataLayer || [];
-   dataLayer.push({ event: 'form_success', form_id: 'wycena', service: 'infolinia' });
+   dataLayer.push({ event: 'generate_lead', form_id: 'wycena', service: 'infolinia' });
    ```
 4. **Google Ads.** Dodaj tag **Łącznik konwersji (Conversion Linker)** na wszystkich stronach oraz tagi „Śledzenie konwersji Google Ads” dla powyższych akcji. **Nie importuj tych samych akcji jeszcze raz z GA4**, bo konwersje liczyłyby się podwójnie. GA4 traktuj jako źródło do analiz, a Ads tagi jako źródło do optymalizacji. Połącz GA4 z Google Ads i z Search Console.
 5. **Jakość leadów (opcjonalnie, po 1–2 miesiącach).** W formularzu dodaj ukryte pole `gclid` (odczyt z URL lub cookie). Zrealizowane zlecenia importuj do Ads jako konwersję offline „Zamówienie” z wartością netto. Wtedy można optymalizować pod sprzedaż, a nie tylko pod zapytania.

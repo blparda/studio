@@ -17,3 +17,11 @@ Nie wymyślaj faktów spoza tej listy (cen, liczb klientów, nagród, opinii kli
 - 2013: wygrana 100 000 zł w konkursie Banku Millennium.
 - Kontakt: **studio@blparda.com**, **+48 788 448 417**. Brak adresu publicznego (działa zdalnie dla całej Polski i świata).
 - Próbki: Bandcamp – album 3401355883 (portfolio ogólne), 2519580823 (infolinie PL/EN), 1713170785 (narracja PL/EN).
+
+## Uzupełnienie (29.11.2026) – z własnych materiałów Błażeja
+- Kanał YouTube @blparda: filmy zza kulis nagrań m.in. dla Klarny, BIC, Wise, Kingston, Ochnik, Qarson, Corn Flakes, Marled; zwiastuny „Spider-Man: Bez drogi do domu”, „DC Liga Super-Pets”, „Black Adam”; dubbing reklam (pies, pchła, kleszcz); reklama gry Doom.
+- Filmy na dawnej blparda.com/.pl: BNP Paribas, Josera, Jemy Eko, Fiprex/Fiprex DUO, Teng Tools, LEGO DREAMZzz / Bakugan / Tech Deck (Cartoon Network), SolarEdge (szkolenia), Kingston (film wizerunkowy), Visit Hungary, Qarson BMW, Sinupret (Bionorica), Klarna (spot TV – plik od Błażeja).
+- Bandcamp – infolinie: Hertz (PL/EN), 1Core (w tym linia Samsung), Kancelaria podatkowa Mencel, Abask, Pomysłowa Łazienka.
+- Bandcamp – narracje: BNP Paribas, DHL Express, Grupa Eurocash, L’Oréal, Rysunkowo, Renault Group, Danone Nutricia, AE Group.
+- Bandcamp – demo: Qarson, Tabac, Eurocash, Signal, AE Group, Spider-Man, Piekarnia Familijna, Suplementy IHS, Prolab, Rakuten TV, Hertz Poland (EN), Nutricia Foundation (EN), Nie Chrap.
+- Do potwierdzenia przez Błażeja: zgoda na publikację pełnego spotu Klarny; czy przedwzmacniacz jest lampowy; rok rozpoczęcia pracy.
