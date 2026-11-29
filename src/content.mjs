@@ -221,3 +221,75 @@ export const albums = {
   infolinia: { id: '2519580823', title: 'Zapowiedzi na infolinię PL i EN', tracks: ['Kancelaria podatkowa Mencel – centrala telefoniczna', '1Core – powitanie', '1Core – powitanie (EN)', 'Hertz – wynajem samochodów, infolinia', 'Hertz – infolinia (EN)', 'Pomysłowa Łazienka – infolinia', 'Abask – centrala telefoniczna', '1Core – komunikat sobotni', '1Core – Samsung', '1Core – konsultanci', '1Core – Samsung (EN)'] },
   narracja: { id: '1713170785', title: 'Narracja do filmów PL i EN', tracks: ['BNP Paribas – Bankowość Premium', 'DHL Express – narracja', 'Grupa Eurocash – narracja', 'L’Oréal – narracja', 'Rysunkowo – „Emocje”', 'Renault Group – narracja', 'Danone Nutricia – zapowiedź', 'AE Group – narracja'] },
 };
+const col = (h, body) => `<div class="prose"><h2>${h}</h2>${body}</div>`;
+const ul = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+const cennik = '<a href="/cennik/">od czego zależy cena nagrania</a>';
+
+export const serviceExtra = {
+  reklamy: {
+    listTitle: 'Lektor do reklamy',
+    versusTitle: 'Lektor AI czy człowiek w reklamie?',
+    versus: [['Rozpoznawalność', 'Gładki, ale anonimowy głos, który łatwo przeoczyć.', 'Charakter głosu i akcent, które budują rozpoznawalność marki.']],
+    more: col('Jak powstaje spot z moim głosem', `<ol>
+      <li><strong>Brief i tekst.</strong> Dostaję gotowy tekst albo piszemy go razem. Sprawdzam, czy mieści się w czasie spotu, i proponuję skróty, zanim wejdę do studia.</li>
+      <li><strong>Nagranie.</strong> Nagrywam kilka interpretacji – energiczną, ciepłą, poważną. Na sesji zdalnej wybierasz wersję na żywo.</li>
+      <li><strong>Muzyka i miks.</strong> Jeśli chcesz gotowy spot, dobieram muzykę i efekty z licencjonowanej biblioteki, miksuję i masteruję pod radio, telewizję albo internet.</li>
+      <li><strong>Wersje i formaty.</strong> Z jednego nagrania przygotuję wersje 15-, 20-, 30- i 60-sekundowe oraz pliki dla każdej rozgłośni czy platformy.</li>
+    </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'BNP Paribas – Bankowość Premium', 'Wise – reklama internetowa', 'Josera – karmy dla psów', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
+    faqMore: [
+      { q: 'Ile trwa nagranie spotu?', a: 'Popularne spoty oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Gotowa reklama z muzyką i miksem wymaga zwykle trochę więcej czasu – termin podam w wycenie.' },
+      { q: 'Czy reklama internetowa kosztuje tyle samo co radiowa?', a: `Nie zawsze. Cena zależy od pola eksploatacji, czasu emisji i zasięgu kampanii. Wyjaśniam to dokładnie na stronie ${cennik}.` },
+    ],
+  },
+  infolinia: {
+    listTitle: 'Nagrania na infolinię',
+    versusTitle: 'Syntezator czy lektor na infolinii?',
+    versus: [['Pierwszy kontakt z firmą', 'Darmowy generator powitań brzmi jak automat, a klient często dzwoni z problemem.', 'Spokojny, ciepły głos, który obniża napięcie i prowadzi przez menu.']],
+    more: col('Od tekstu do pliku na centralę', `<ol>
+      <li><strong>Tekst.</strong> Przysyłasz treść komunikatów albo korzystasz z <a href="/blog/zapowiedzi-na-infolinie-przyklady/">gotowych wzorów zapowiedzi</a>. Podpowiem, jak skrócić menu, żeby dzwoniący szybko trafiał we właściwe miejsce.</li>
+      <li><strong>Nagranie PL i EN.</strong> Nagrywam wszystkie komunikaty jednym, spójnym głosem – po polsku i po angielsku.</li>
+      <li><strong>Muzyka.</strong> Dodaję licencjonowaną muzykę na czekanie, Twoje logo dźwiękowe albo zostawiam sam głos.</li>
+      <li><strong>Format.</strong> Eksportuję pliki w formacie Twojej centrali – najczęściej u-Law WAV, 8 bit, 8 kHz, mono. Szczegóły w <a href="/blog/format-plikow-centrala-telefoniczna/">poradniku o formatach plików</a>.</li>
+      <li><strong>Aktualizacje.</strong> Zmiana godzin, komunikat świąteczny, nowy dział – dogram je później tym samym głosem.</li>
+    </ol>`) + col('Komu nagrywałem zapowiedzi', ul(['Hertz – infolinia wypożyczalni samochodów, PL i EN', '1Core – powitania i komunikaty, m.in. linia Samsung, PL i EN', 'Kancelaria podatkowa Mencel – centrala telefoniczna', 'Abask – centrala telefoniczna', 'Pomysłowa Łazienka – infolinia']) + '<p>Każdy z tych komunikatów usłyszysz w odtwarzaczu na górze strony.</p>'),
+    faqMore: [
+      { q: 'Ile kosztują zapowiedzi na infolinię?', a: `Zależy to od liczby i długości komunikatów, języków oraz tego, czy dodaję muzykę. Wyjaśniam to na stronie ${cennik}.` },
+      { q: 'Czy później nagrasz zmianę godzin albo komunikat świąteczny?', a: 'Tak. Dogrywam nowe komunikaty tym samym głosem i na tym samym sprzęcie, więc brzmią spójnie z resztą centrali.' },
+    ],
+  },
+  elearning: {
+    listTitle: 'Lektor e-learning',
+    versusTitle: 'Syntezator czy lektor w szkoleniu?',
+    versus: [['Długie słuchanie', 'Monotonia męczy już po kilku minutach modułu.', 'Naturalne tempo i intonacja, które utrzymują uwagę do końca kursu.']],
+    more: col('Jak pracuję z kursem', `<ol>
+      <li><strong>Skrypt.</strong> Najlepiej w arkuszu: numer slajdu, tekst, uwagi. Wskazówki znajdziesz w artykule <a href="/blog/jak-przygotowac-tekst-dla-lektora/">jak przygotować tekst dla lektora</a>.</li>
+      <li><strong>Wymowa.</strong> Przed nagraniem sprawdzam terminy branżowe, nazwy obce i skróty. Gdy coś budzi wątpliwość, pytam, zamiast zgadywać.</li>
+      <li><strong>Nagranie.</strong> Równe tempo i poziom we wszystkich modułach, po polsku lub po angielsku.</li>
+      <li><strong>Pliki.</strong> Dzielę nagranie i nazywam pliki według Twojego skryptu, więc od razu wgrywasz je do programu, w którym tworzysz kurs.</li>
+    </ol>`) + col('Wybrane narracje szkoleniowe i firmowe', ul(['SolarEdge – usługi szkoleniowe', 'DHL Express – narracja', 'Grupa Eurocash – narracja', 'Renault Group – narracja', 'L’Oréal – narracja', 'Danone Nutricia – zapowiedź', 'AE Group – narracja']) + '<p><a href="/portfolio/#narracja">Zobacz filmy szkoleniowe i firmowe</a></p>'),
+    faqMore: [
+      { q: 'Czy poprawnie przeczytasz terminy branżowe i nazwy angielskie?', a: 'Tak. Przed nagraniem sprawdzam wymowę, a przy nazwach własnych proszę o listę z wymową, jeśli firma ma swoją wersję. Wymowa jest potem taka sama we wszystkich modułach.' },
+    ],
+    faqPriceLink: true,
+  },
+  narracja: {
+    listTitle: 'Lektor do filmu',
+    versusTitle: 'Syntezator czy lektor w filmie?',
+    versus: [['Dopasowanie do obrazu', 'Tempo trzeba dopasowywać ręcznie, często kosztem naturalności.', 'Narracja nagrana pod obraz i kod czasowy, z oddechem tam, gdzie scena go potrzebuje.']],
+    more: col('Lokalizacja filmów na polski', `<p>Masz film z angielskim lub niemieckim lektorem i potrzebujesz wersji polskiej? Nagram polską narrację zsynchronizowaną z obrazem albo z oryginalnym lektorem – tak, żeby polskie zdania zaczynały się i kończyły w tych samych miejscach.</p>
+      <p>Dostajesz sam głos do Twojego montażu albo gotową ścieżkę z muzyką i efektami. Agencje i studia mogą reżyserować sesję zdalnie przez Source-Connect, Cleanfeed lub SessionLinkPRO.</p>`) + col('Wybrane narracje', ul(['BNP Paribas – Bankowość Premium', 'DHL Express – film firmowy', 'L’Oréal – narracja', 'Renault Group – narracja', 'Kingston Technology – film wizerunkowy', 'Visit Hungary – film promocyjny', 'Grupa Eurocash – narracja', 'Rysunkowo – animacja edukacyjna']) + '<p><a href="/portfolio/#narracja">Zobacz filmy w portfolio</a></p>'),
+    faqMore: [
+      { q: 'Ile kosztuje narracja do filmu?', a: `Liczy się długość tekstu, pole eksploatacji (np. strona www, targi, telewizja) i okres licencji. Szczegóły na stronie ${cennik}.` },
+      { q: 'W jakim formacie dostanę nagranie?', a: 'Najczęściej WAV lub MP3, w parametrach dopasowanych do Twojego montażu. Mogę też podzielić narrację na pliki według scen.' },
+    ],
+  },
+  dubbing: {
+    listTitle: 'Lektor zwiastunów i dubbing',
+    versusTitle: 'Syntezator czy lektor w zwiastunie i dubbingu?',
+    versus: [['Postać i emocja', 'Trudno o charakter postaci i komediowy timing.', 'Głos z charakterem – od pchły w reklamie po narratora kinowego zwiastuna.']],
+    more: col('Zwiastuny kinowe', ul(['„Spider-Man: Bez drogi do domu” – polski zwiastun', '„DC Liga Super-Pets” (Warner Bros.) – zwiastun', '„Black Adam” – zwiastun']) + '<p>W zwiastunie liczy się napięcie i tempo. Nagrywam kilka interpretacji pod obraz, a reżyser może wybrać wersję na żywo.</p>') + col('Dubbing i animacja', ul(['dubbingowana seria reklam – głosy psa, pchły i kleszcza', 'Fiprex DUO – reklamy z postaciami', 'Cartoon Network – LEGO DREAMZzz, Turniej Bakugan, Tech Deck', 'reklama gry Doom']) + '<p><a href="/portfolio/#zwiastuny">Zobacz zwiastuny i dubbing w portfolio</a></p>'),
+    faqMore: [
+      { q: 'Ile kosztuje nagranie zwiastuna lub dubbingu?', a: `Zależy od pola eksploatacji (kino, telewizja, internet), okresu licencji i liczby postaci. Szczegóły na stronie ${cennik}.` },
+    ],
+  },
+};

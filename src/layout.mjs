@@ -33,8 +33,8 @@ export function bandcamp(album, title = 'Próbki nagrań', lang = 'pl') {
   }</div>`;
 }
 
-export function player(album, title, note = 'Odtwarzacz Bandcamp', id = '', lang = 'pl') {
-  return `<div class="player"${id ? ` id="${id}"` : ''}><div class="player-head"><h2>${esc(title)}</h2><span>${note}</span></div>${bandcamp(album, title, lang)}</div>`;
+export function player(album, title, note = 'Odtwarzacz Bandcamp', id = '', lang = 'pl', h = 'h2') {
+  return `<div class="player"${id ? ` id="${id}"` : ''}><div class="player-head"><${h}>${esc(title)}</${h}><span>${note}</span></div>${bandcamp(album, title, lang)}</div>`;
 }
 
 // Deterministyczna „fala dźwięku” w hero – jedyna animacja na stronie
@@ -176,18 +176,19 @@ function footer(lang) {
 }
 
 export const orgSchema = () => ({
-  '@type': 'ProfessionalService',
+  '@type': 'OnlineBusiness',
   '@id': abs('/#studio'),
   name: 'Błażej Łukasz Parda – nagrania lektorskie',
   url: abs('/'),
+  logo: abs('/assets/logo.png'),
   image: site.portrait,
   telephone: site.phone,
   email: site.email,
   areaServed: [{ '@type': 'Country', name: 'Polska' }, 'Worldwide'],
   knowsLanguage: ['pl', 'en'],
   founder: { '@id': abs('/#person') },
-  sameAs: site.sameAs,
-  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '10:00', closes: '21:00' }],
+  ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phone, email: site.email, availableLanguage: ['pl', 'en'], hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '10:00', closes: '21:00' } },
 });
 export const personSchema = () => ({
   '@type': 'Person',
@@ -197,6 +198,7 @@ export const personSchema = () => ({
   image: site.portrait,
   url: abs('/o-mnie/'),
   worksFor: { '@id': abs('/#studio') },
+  ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
 });
 
 export function page({ path, title, description, body, schema = [], lang = 'pl', ogType = 'website', alt = null, noindex = false }) {
@@ -211,7 +213,7 @@ export function page({ path, title, description, body, schema = [], lang = 'pl',
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${abs(path)}">
+${path === '/404.html' ? '' : `<link rel="canonical" href="${abs(path)}">`}
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 ${hreflang}
 <meta property="og:type" content="${ogType}">

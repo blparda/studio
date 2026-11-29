@@ -6,18 +6,29 @@
   // Menu mobilne
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
+  function closeMenu(focusBack) {
+    if (!nav || !nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    if (focusBack) toggle.focus();
+  }
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
   }
   // Rozwijane „Usługi”
   document.querySelectorAll('.nav-drop > button').forEach(function (b) {
+    var p = b.parentElement;
     b.addEventListener('click', function (e) {
       e.stopPropagation();
-      var p = b.parentElement, open = p.classList.toggle('open');
+      var open = p.classList.toggle('open');
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    p.addEventListener('focusout', function (e) {
+      if (!p.contains(e.relatedTarget)) { p.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
     });
   });
   document.addEventListener('click', function () {
@@ -27,7 +38,11 @@
     });
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.body.click();
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.nav-drop.open');
+    document.body.click();
+    if (open) open.querySelector('button').focus();
+    else closeMenu(true);
   });
 
   // Wideo ładowane dopiero po kliknięciu
@@ -38,7 +53,7 @@
         var v = document.createElement('video');
         v.src = mp4; v.controls = true; v.autoplay = true; v.playsInline = true;
         var w = document.createElement('div'); w.className = 'video'; w.appendChild(v);
-        b.replaceWith(w); v.play && v.play();
+        b.replaceWith(w); v.play && v.play(); v.focus();
         dl.push({ event: 'video_play', video: mp4 });
         return;
       }
@@ -46,7 +61,8 @@
       var f = document.createElement('iframe');
       f.src = src; f.title = b.getAttribute('aria-label') || 'Film';
       f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
-      b.replaceWith(f.parentNode ? f : (function () { var d = document.createElement('div'); d.className = 'video'; d.appendChild(f); return d; })());
+      var box = document.createElement('div'); box.className = 'video'; box.appendChild(f);
+      b.replaceWith(box); f.focus();
       dl.push({ event: 'video_play', video: yt || vm });
     });
   });
@@ -96,7 +112,8 @@
   // Zgoda na pliki cookies (Google Consent Mode v2) – można ją zmienić w stopce
   var bar = document.getElementById('consent');
   if (bar) {
-    if (!store('consent')) bar.hidden = false;
+    var root = document.documentElement;
+    if (!store('consent')) { bar.hidden = false; root.classList.add('consent-open'); }
     bar.addEventListener('click', function (e) {
       var choice = e.target.getAttribute('data-consent');
       if (!choice) return;
@@ -105,9 +122,10 @@
       gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
       dl.push({ event: 'consent_update', consent: v });
       bar.hidden = true;
+      root.classList.remove('consent-open');
     });
     document.querySelectorAll('[data-consent-open]').forEach(function (b) {
-      b.addEventListener('click', function () { bar.hidden = false; var f = bar.querySelector('button'); if (f) f.focus(); });
+      b.addEventListener('click', function () { bar.hidden = false; root.classList.add('consent-open'); var f = bar.querySelector('button'); if (f) f.focus(); });
     });
   }
 
@@ -119,6 +137,7 @@
       f.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + b.getAttribute('data-album') + '/size=large/bgcol=ffffff/linkcol=b02a13/artwork=none/tracklist=true/transparent=true/';
       f.setAttribute('seamless', '');
       (b.closest('.audio-wrap') || b).replaceWith(f);
+      f.focus();
       dl.push({ event: 'sample_play', sample_name: b.getAttribute('data-title') || '' });
     });
   });

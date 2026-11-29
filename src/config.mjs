@@ -16,7 +16,9 @@ export const site = {
   formEndpoint: '',
   // Zdjęcie lektora (docelowo podmień na plik w /assets/img/).
   portrait: 'https://images.squarespace-cdn.com/content/v1/69e10c74a4d441558c04f8c0/1776356479400-YXTP4X9VNYF33QDG724D/M%C4%99ski+g%C5%82os.jpg',
-  sameAs: [],
+  sameAs: ['https://www.youtube.com/@blparda'],
+  // Data ostatniej istotnej zmiany treści stron (sitemap lastmod) – aktualizuj przy zmianach tekstów
+  updated: '2026-11-29',
   albums: {
     portfolio: '3401355883',
     infolinia: '2519580823',

@@ -2,9 +2,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/config.mjs';
-import { services, clients, homeFaq, works, versus, videos, serviceVideos, videoCats, homeVideos, homeBackstage, pickVideos, finishedFirst } from './src/content.mjs';
+import { serviceExtra, services as servicesBase, clients, homeFaq, works, versus, videos, serviceVideos, videoCats, homeVideos, homeBackstage, pickVideos, finishedFirst } from './src/content.mjs';
 import { page, esc, abs, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid, nb, useSelfHostedFonts } from './src/layout.mjs';
 
+// Usługi wzbogacone o unikalne sekcje (content.mjs → serviceExtra)
+const services = servicesBase.map((s) => {
+  const x = serviceExtra[s.key] || {};
+  const faq = [...s.faq, ...(x.faqMore || [])].map((f) => (x.faqPriceLink && /cen/i.test(f.q) ? { ...f, a: f.a + ' Więcej: <a href="/cennik/">od czego zależy cena nagrania</a>.' } : f));
+  return { ...s, ...x, faq };
+});
 const OUT = 'public';
 
 // Czcionka Bricolage Grotesque na własnym serwerze (szybciej i bez przekazywania IP do Google przed zgodą).
@@ -73,6 +79,10 @@ const steps = `<ol class="steps">
   <li><h3>Odbierasz gotowe pliki</h3><p>Zwykle tego samego lub następnego dnia, w formacie, którego potrzebujesz.</p></li>
 </ol>`;
 
+const versusRows = (rows) => `<table class="versus">
+  <thead><tr><th scope="col">Co się liczy</th><th scope="col">Lektor AI</th><th scope="col">Nagranie u mnie</th></tr></thead>
+  <tbody>${rows.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td data-label="Lektor AI">${b}</td><td data-label="Nagranie u mnie">${c}</td></tr>`).join('')}</tbody>
+</table>`;
 const versusTable = `<table class="versus">
   <thead><tr><th scope="col">Co się liczy</th><th scope="col">Lektor AI</th><th scope="col">Nagranie u mnie</th></tr></thead>
   <tbody>${versus.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td data-label="Lektor AI">${b}</td><td data-label="Nagranie u mnie">${c}</td></tr>`).join('')}</tbody>
@@ -204,15 +214,17 @@ ${(() => {
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
+${s.more ? `<section class="alt"><div class="wrap split">${s.more}</div></section>` : ''}
+
+<section${s.more ? '' : ' class="alt"'}><div class="wrap">
   <h2>Jak wygląda współpraca</h2>
   ${steps}
 </div></section>
 
-<section><div class="wrap">
-  <h2>Lektor AI czy człowiek?</h2>
+<section${s.more ? ' class="alt"' : ''}><div class="wrap">
+  <h2>${esc(s.versusTitle || 'Lektor AI czy człowiek?')}</h2>
   <p class="lead">Syntezator przeczyta tekst. Ja go zinterpretuję – tak, żeby słuchacz uwierzył marce.</p>
-  ${s.key === 'infolinia' ? versusTable.replace('</tbody>', '<tr><th scope="row">Pierwszy kontakt z firmą</th><td data-label="Lektor AI">Darmowy generator powitań brzmi jak automat, a klient często dzwoni z problemem.</td><td data-label="Nagranie u mnie">Spokojny, ciepły głos, który obniża napięcie i prowadzi przez menu.</td></tr></tbody>') : versusTable}
+  ${versusRows([...(s.versus || []), versus[0], versus[1], versus[4]])}
   <p style="margin-top:1.5rem"><a href="/blog/lektor-ai-czy-prawdziwy-lektor/">Kiedy AI wystarczy, a kiedy warto postawić na człowieka</a></p>
 </div></section>
 
@@ -230,7 +242,7 @@ ${relatedList(s.related)}
 
 ${quoteSection(s.formType)}
 `;
-  const serviceSchema = { '@type': 'Service', name: s.h1, serviceType: s.nav, description: s.description, provider: { '@id': abs('/#studio') }, areaServed: { '@type': 'Country', name: 'Polska' }, url: abs(p) };
+  const serviceSchema = { '@type': 'Service', name: s.h1, serviceType: s.nav, description: s.description, provider: { '@id': abs('/#studio') }, areaServed: [{ '@type': 'Country', name: 'Polska' }, 'Worldwide'], url: abs(p) };
   emit(p, page({ path: p, title: s.title, description: s.description, body, schema: [c.schema, serviceSchema, faqSchema(s.faq)] }), { priority: 0.9 });
 }
 
@@ -256,9 +268,9 @@ ${videoCats
 <section id="audio" class="alt"><div class="wrap">
   <h2>Próbki audio</h2>
   <div class="audio-grid">
-    ${player(site.albums.portfolio, 'Reklamy i zwiastuny', 'demo')}
-    ${player(site.albums.narracja, 'Narracja PL i EN', 'film, e-learning')}
-    ${player(site.albums.infolinia, 'Infolinie PL i EN', 'IVR')}
+    ${player(site.albums.portfolio, 'Reklamy i zwiastuny', 'demo', '', 'pl', 'h3')}
+    ${player(site.albums.narracja, 'Narracja PL i EN', 'film, e-learning', '', 'pl', 'h3')}
+    ${player(site.albums.infolinia, 'Infolinie PL i EN', 'IVR', '', 'pl', 'h3')}
   </div>
 </div></section>
 ${quoteSection()}
@@ -354,7 +366,7 @@ ${quoteSection()}
     <p>Nagrywam zdalnie dla klientów, agencji i studiów z całego świata. Podłączasz się do sesji przez Source-Connect, Cleanfeed albo SessionLinkPRO i słyszysz nagranie na żywo.</p>
   </div>
   <div>
-    <img class="portrait" src="${site.portrait}?format=750w" width="750" height="938" alt="Błażej Łukasz Parda w studiu nagraniowym" loading="lazy">
+    <img class="portrait" src="${site.portrait}?format=750w" width="750" height="938" alt="Błażej Łukasz Parda w studiu nagraniowym" fetchpriority="high">
     <div style="margin-top:2rem">${player(site.albums.portfolio, 'Posłuchaj mnie', 'demo')}</div>
   </div>
 </div></section>
@@ -400,12 +412,13 @@ ${quoteSection('', 'Formularz wyceny')}
 </div></section>
 ${quoteSection()}
 `;
-  emit(p, page({ path: p, title: 'Poradnik lektorski – teksty, ceny, infolinie | B. Ł. Parda', description: 'Poradniki o nagraniach lektorskich: ile kosztuje lektor, jak napisać spot radiowy, wzory zapowiedzi na infolinię, formaty plików i lektor AI czy człowiek.', body, schema: [c.schema, { '@type': 'Blog', name: 'Poradnik lektorski', url: abs(p), blogPost: posts.map((x) => ({ '@type': 'BlogPosting', headline: x.title, url: abs(`/blog/${x.slug}/`) })) }] }), { priority: 0.6 });
+  emit(p, page({ path: p, title: 'Poradnik lektorski – teksty, ceny, infolinie | B. Ł. Parda', description: 'Poradniki o nagraniach lektorskich: ile kosztuje lektor, jak napisać spot radiowy, wzory zapowiedzi na infolinię, formaty plików i lektor AI czy człowiek.', body, schema: [c.schema, { '@type': 'ItemList', name: 'Poradnik lektorski', itemListElement: posts.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/blog/${x.slug}/`), name: x.title })) }] }), { priority: 0.6 });
 
   for (const x of posts) {
     const pp = `/blog/${x.slug}/`;
     const cc = crumbs([{ name: 'Strona główna', path: '/' }, { name: 'Poradnik', path: '/blog/' }, { name: x.title, path: pp }]);
-    const others = posts.filter((o) => o.slug !== x.slug).slice(0, 3);
+    const i0 = posts.indexOf(x);
+    const others = [1, 2, 3].map((k) => posts[(i0 + k) % posts.length]);
     const date = new Date(x.date).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
     const body = `
 <section class="page-hero"><div class="wrap narrow">
@@ -571,9 +584,8 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((x) => `  <url><loc>${abs(x.path)}</loc><lastmod>${x.lastmod || today}</lastmod><priority>${x.priority.toFixed(1)}</priority></url>`)
+    .map((x) => `  <url><loc>${abs(x.path)}</loc><lastmod>${x.lastmod || site.updated || today}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`
 );
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
-fs.writeFileSync(path.join(OUT, 'CNAME'), new URL(site.url).host + '\n');
 console.log(`Zbudowano ${pages.length} stron w sitemap + 404 + polityka (${posts.length} artykułów).`);
