@@ -30,6 +30,19 @@
     if (e.key === 'Escape') document.body.click();
   });
 
+  // Wideo ładowane dopiero po kliknięciu
+  document.querySelectorAll('button.video').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var yt = b.getAttribute('data-yt'), vm = b.getAttribute('data-vimeo');
+      var src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0' : 'https://player.vimeo.com/video/' + vm + '?autoplay=1&dnt=1';
+      var f = document.createElement('iframe');
+      f.src = src; f.title = b.getAttribute('aria-label') || 'Film';
+      f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+      b.replaceWith(f.parentNode ? f : (function () { var d = document.createElement('div'); d.className = 'video'; d.appendChild(f); return d; })());
+      dl.push({ event: 'video_play', video: yt || vm });
+    });
+  });
+
   // Zdarzenia konwersji dla GTM / Google Ads
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');

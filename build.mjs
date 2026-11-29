@@ -2,8 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/config.mjs';
-import { services, clients, homeFaq, works, versus } from './src/content.mjs';
-import { page, esc, abs, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip } from './src/layout.mjs';
+import { services, clients, homeFaq, works, versus, videos, serviceVideos } from './src/content.mjs';
+import { page, esc, abs, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid } from './src/layout.mjs';
 
 const OUT = 'public';
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -72,7 +72,7 @@ const studioBlock = `<ul class="ticks">
     </div>
     ${player(site.albums.portfolio, 'Posłuchaj demo', 'reklamy, narracje, zwiastuny')}
   </div>
-  <div class="wrap">${wave()}</div>
+  <div class="wrap wave-wrap">${wave()}</div>
 </section>
 
 <div class="clients"><div class="wrap">
@@ -80,7 +80,14 @@ const studioBlock = `<ul class="ticks">
   <ul>${clients.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
 </div></div>
 
-<section id="uslugi"><div class="wrap">
+<section id="reklamy-wideo"><div class="wrap">
+  <h2>Posłuchaj mnie w prawdziwych reklamach</h2>
+  <p class="lead">Kilka spotów i filmów z moim głosem. Film ładuje się dopiero po kliknięciu.</p>
+  ${videoGrid(videos.slice(0, 6))}
+  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio wideo</a></p>
+</div></section>
+
+<section id="uslugi" class="alt"><div class="wrap">
   <h2>Co nagrywam</h2>
   <p class="lead">Wybierz rodzaj nagrania, żeby posłuchać próbek i zobaczyć, jak pracuję.</p>
   <ul class="services">${services
@@ -139,6 +146,15 @@ for (const s of services) {
   ${player(site.albums[s.album], 'Posłuchaj próbek', s.key === 'infolinia' ? 'centrala PL i EN' : s.album === 'narracja' ? 'narracja PL i EN' : 'reklamy, zwiastuny, dubbing')}
 </div></section>
 
+${(() => {
+  const vids = (serviceVideos[s.key] || []).map((id) => videos.find((v) => v.yt === id || v.vimeo === id)).filter(Boolean);
+  return vids.length ? `<section class="alt"><div class="wrap">
+  <h2>Zobacz i posłuchaj: realizacje z moim głosem</h2>
+  ${videoGrid(vids)}
+  <p style="margin-top:1.5rem"><a href="/portfolio/">Całe portfolio wideo</a></p>
+</div></section>` : '';
+})()}
+
 <section><div class="wrap split">
   <div class="prose">
     ${s.intro}
@@ -180,6 +196,34 @@ ${quoteSection(s.formType)}
 `;
   const serviceSchema = { '@type': 'Service', name: s.h1, serviceType: s.nav, description: s.description, provider: { '@id': abs('/#studio') }, areaServed: { '@type': 'Country', name: 'Polska' }, url: abs(p) };
   emit(p, page({ path: p, title: s.title, description: s.description, body, schema: [c.schema, serviceSchema, faqSchema(s.faq)] }), { priority: 0.9 });
+}
+
+// ---------- Portfolio ----------
+{
+  const p = '/portfolio/';
+  const c = crumbs([{ name: 'Strona główna', path: '/' }, { name: 'Portfolio', path: p }]);
+  const body = `
+<section class="page-hero"><div class="wrap">
+  ${c.html}
+  <h1>Portfolio lektora: reklamy, filmy i zwiastuny</h1>
+  <p class="lead">Reklamy telewizyjne i internetowe, filmy wizerunkowe i produktowe z moim głosem. Poniżej także próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
+  <div class="actions"><a class="btn btn-primary" href="#wycena">Zapytaj o wycenę</a>${telLink('portfolio_hero')}</div>
+</div></section>
+<section><div class="wrap">
+  <h2>Reklamy i filmy</h2>
+  ${videoGrid()}
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>Próbki audio</h2>
+  <div class="audio-grid">
+    ${player(site.albums.portfolio, 'Reklamy i zwiastuny', 'demo')}
+    ${player(site.albums.narracja, 'Narracja PL i EN', 'film, e-learning')}
+    ${player(site.albums.infolinia, 'Infolinie PL i EN', 'IVR')}
+  </div>
+</div></section>
+${quoteSection()}
+`;
+  emit(p, page({ path: p, title: 'Portfolio lektora – reklamy i filmy | Błażej Parda', description: 'Posłuchaj i zobacz reklamy z głosem Błażeja Pardy: Wise, BNP Paribas, LEGO DREAMZzz, Kingston, Josera. Do tego próbki narracji i zapowiedzi IVR.', body, schema: [c.schema] }), { priority: 0.8 });
 }
 
 // ---------- Cennik ----------
@@ -367,7 +411,7 @@ ${quoteSection()}
     </div>
     ${player(site.albums.portfolio, 'Listen to my demo', 'commercials, narration, trailers')}
   </div>
-  <div class="wrap">${wave()}</div>
+  <div class="wrap wave-wrap">${wave()}</div>
 </section>
 <section><div class="wrap split">
   <div>
@@ -423,7 +467,7 @@ ${quoteSection()}
   <p>Jeśli wysyłasz formularz, e-mail lub dzwonisz, przetwarzam podane przez Ciebie dane (imię, e-mail, telefon, treść wiadomości) wyłącznie po to, aby odpowiedzieć na zapytanie, przygotować wycenę i zrealizować zlecenie (art. 6 ust. 1 lit. b i f RODO). Dane przechowuję przez czas potrzebny do obsługi zapytania i realizacji umowy, a dane rozliczeniowe — przez okres wymagany przepisami podatkowymi.</p>
   <h2>Pliki cookies i narzędzia analityczne</h2>
   <p>Strona korzysta z Google Tag Manager, a za Twoją zgodą także z narzędzi Google (Google Analytics, Google Ads) do mierzenia ruchu i skuteczności reklam. Domyślnie te narzędzia działają w trybie ograniczonym (Google Consent Mode) i nie zapisują plików cookies reklamowych ani analitycznych, dopóki nie wyrazisz zgody. Swój wybór możesz zmienić, czyszcząc dane strony w przeglądarce — przy następnej wizycie zobaczysz ponownie pytanie o zgodę.</p>
-  <p>Próbki nagrań odtwarzane są w odtwarzaczu serwisu Bandcamp, a czcionki ładowane są z Google Fonts; usługi te mogą przetwarzać Twój adres IP zgodnie z własnymi politykami prywatności.</p>
+  <p>Próbki nagrań odtwarzane są w odtwarzaczu serwisu Bandcamp, a filmy (po kliknięciu) w odtwarzaczach YouTube i Vimeo, a czcionki ładowane są z Google Fonts; usługi te mogą przetwarzać Twój adres IP zgodnie z własnymi politykami prywatności.</p>
   <h2>Twoje prawa</h2>
   <p>Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia sprzeciwu. Przysługuje Ci też skarga do Prezesa Urzędu Ochrony Danych Osobowych. W sprawach danych osobowych napisz na <a href="mailto:${site.email}">${site.email}</a>.</p>
 </div></div></section>`;
@@ -436,6 +480,7 @@ emit('/404.html', page({ path: '/404.html', title: 'Nie znaleziono strony | Bła
 // ---------- Zasoby, sitemap, robots ----------
 fs.cpSync('src/assets', path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync('src/_headers', path.join(OUT, '_headers'));
+fs.copyFileSync('src/_redirects', path.join(OUT, '_redirects'));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),

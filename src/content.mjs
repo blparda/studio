@@ -148,3 +148,26 @@ export const versus = [
   ['Prawa do głosu', 'Zależą od regulaminu narzędzia i mogą się zmienić.', 'Jasna licencja na konkretne pola eksploatacji i okres.'],
   ['Gotowy plik', 'Zwykle sam głos.', 'Głos z muzyką, efektami i masteringiem, w formacie pod radio, TV lub centralę.'],
 ];
+
+// Portfolio wideo (z dotychczasowej strony blparda.com). yt = YouTube ID, vimeo = Vimeo ID.
+export const videos = [
+  { yt: 'mxCtQiqP2wo', brand: 'Wise', title: 'Nagranie reklamy Wise — zza kulis studia' },
+  { yt: 'cRsVrhx_XRo', brand: 'BNP Paribas', title: 'Bankowość Premium w Banku BNP Paribas' },
+  { yt: 'AB5g9hcgaOI', brand: 'Cartoon Network', title: 'LEGO DREAMZzz – nowy serial' },
+  { vimeo: '1051992283', brand: 'Kingston Technology', title: 'Kingston – film wizerunkowy (PL)' },
+  { yt: '9GuMhSLXCWE', brand: 'Josera', title: 'Josera – karmy dla najbardziej wymagających psów' },
+  { yt: 'R7EqAzZ-qLU', brand: 'Jemy Eko', title: 'Przestaw się na eko!' },
+  { yt: 'FENP2LTVyL8', brand: 'Fiprex', title: 'Fiprex – w trosce o tych, których kochasz' },
+  { yt: 'zGVngq-y2EY', brand: 'Fiprex Duo', title: 'Fiprex Duo – reklama produktu' },
+  { yt: 'Yo5PTo7zQOo', brand: 'Teng Tools', title: 'Narzędzia Teng Tools – poczuj różnicę' },
+  { yt: 'eORWohrjisY', brand: 'Poradnik kulinarny', title: 'Owocowy koktajl z mango – film z poradami' },
+];
+
+// Które filmy pokazać na której podstronie usługi (ID z listy videos)
+export const serviceVideos = {
+  reklamy: ['mxCtQiqP2wo', 'cRsVrhx_XRo', '9GuMhSLXCWE', 'R7EqAzZ-qLU', 'FENP2LTVyL8', 'Yo5PTo7zQOo'],
+  elearning: ['eORWohrjisY', '1051992283', 'cRsVrhx_XRo'],
+  narracja: ['1051992283', 'eORWohrjisY', 'cRsVrhx_XRo', 'R7EqAzZ-qLU'],
+  dubbing: ['AB5g9hcgaOI', 'zGVngq-y2EY', 'FENP2LTVyL8', 'mxCtQiqP2wo'],
+  infolinia: [],
+};

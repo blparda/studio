@@ -1,5 +1,5 @@
 import { site } from './config.mjs';
-import { services } from './content.mjs';
+import { services, videos } from './content.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const abs = (p) => site.url + p;
@@ -32,6 +32,16 @@ export function wave(n = 96) {
     out += `<i style="height:${h}%;animation-delay:${(i * 9) % 700}ms"></i>`;
   }
   return `<div class="wave" aria-hidden="true">${out}</div>`;
+}
+
+export function videoGrid(list = videos) {
+  return `<ul class="videos">${list
+    .map((v) => {
+      const thumb = v.yt ? `<img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">` : '';
+      const data = v.yt ? `data-yt="${v.yt}"` : `data-vimeo="${v.vimeo}"`;
+      return `<li><button class="video" type="button" ${data} aria-label="Odtwórz: ${esc(v.title)}">${thumb}<span class="play" aria-hidden="true"></span></button><p><strong>${esc(v.brand)}</strong> ${esc(v.title)}</p></li>`;
+    })
+    .join('')}</ul>`;
 }
 
 export function faqHtml(items) {
@@ -98,6 +108,7 @@ function header(path) {
     <div class="nav-drop"><button type="button" aria-expanded="false">Usługi</button><ul>${services
       .map((s) => `<li><a href="/${s.slug}/"${cur('/' + s.slug + '/')}>${esc(s.nav)}</a></li>`)
       .join('')}</ul></div>
+    <a href="/portfolio/"${cur('/portfolio/')}>Portfolio</a>
     <a href="/cennik/"${cur('/cennik/')}>Cennik</a>
     <a href="/o-mnie/"${cur('/o-mnie/')}>O mnie</a>
     <a href="/blog/"${path.startsWith('/blog/') ? ' aria-current="page"' : ''}>Poradnik</a>
@@ -116,7 +127,7 @@ function footer(lang) {
       <ul><li><a href="tel:${site.phoneHref}" data-loc="footer">${site.phone}</a></li><li><a href="mailto:${site.email}" data-loc="footer">${site.email}</a></li></ul>
     </div>
     <div><h2>Usługi</h2><ul>${services.map((s) => `<li><a href="/${s.slug}/">${esc(s.nav)}</a></li>`).join('')}</ul></div>
-    <div><h2>Strona</h2><ul><li><a href="/cennik/">Cennik i wycena</a></li><li><a href="/o-mnie/">O mnie i studio</a></li><li><a href="/blog/">Poradnik</a></li><li><a href="/en/" hreflang="en">Polish voice over (EN)</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>
+    <div><h2>Strona</h2><ul><li><a href="/portfolio/">Portfolio wideo</a></li><li><a href="/cennik/">Cennik i wycena</a></li><li><a href="/o-mnie/">O mnie i studio</a></li><li><a href="/blog/">Poradnik</a></li><li><a href="/en/" hreflang="en">Polish voice over (EN)</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>
   </div>
   <div class="legal"><span>© ${new Date().getFullYear()} Błażej Łukasz Parda</span><a href="/polityka-prywatnosci/">Polityka prywatności i cookies</a></div>
 </div></footer>
