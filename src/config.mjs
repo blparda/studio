@@ -11,6 +11,15 @@ export const site = {
   email: 'studio@blparda.com',
   // Google Tag Manager (obecnie używany na blparda.com). Pusty = brak GTM.
   gtm: 'GTM-KVX23RWC',
+  // Google Ads – konto 515-727-7619 (studio@blparda.com), tag AW-16459011173.
+  // Konwersje wysyłane bezpośrednio ze strony (gtag.js), niezależnie od GTM.
+  // lead = wysłany formularz (działanie główne), phone/email = kliknięcia (działania dodatkowe).
+  ads: {
+    id: 'AW-16459011173',
+    lead: 'AW-16459011173/gCulCLeYhMIdEOWooqg9',
+    phone: 'AW-16459011173/3jftCLqYhMIdEOWooqg9',
+    email: 'AW-16459011173/C2TLCL2YhMIdEOWooqg9',
+  },
   // Adres odbioru formularza (np. Formspree: https://formspree.io/f/xxxx).
   // Pusty = formularz otwiera program pocztowy z gotową wiadomością.
   formEndpoint: 'https://api.web3forms.com/submit',

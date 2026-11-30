@@ -213,6 +213,7 @@ export const personSchema = () => ({
 export function page({ path, title, description, body, schema = [], lang = 'pl', ogType = 'website', alt = null, noindex = false }) {
   const graph = { '@context': 'https://schema.org', '@graph': [orgSchema(), personSchema(), ...schema] };
   const gtm = site.gtm;
+  const ads = site.ads;
   const hreflang = alt ? `<link rel="alternate" hreflang="pl" href="${abs(alt.pl)}"><link rel="alternate" hreflang="en" href="${abs(alt.en)}"><link rel="alternate" hreflang="x-default" href="${abs(alt.en)}">` : '';
   const fix = (h) => (body.includes('id="wycena"') || body.includes('id="quote"') ? h : h.replaceAll('href="#wycena"', 'href="/kontakt/#wycena"').replaceAll('href="#quote"', 'href="/en/#quote"'));
   return fix(`<!DOCTYPE html>
@@ -244,6 +245,8 @@ ${alt ? `<meta property="og:locale:alternate" content="${lang === 'en' ? 'pl_PL'
 ${lang === 'en' ? '' : '<link rel="preload" href="/assets/fonts/bricolage-1.woff2" as="font" type="font/woff2" crossorigin>\n'}<link rel="stylesheet" href="/assets/fonts/fonts.css?v=${V.fonts}">
 <link rel="stylesheet" href="/assets/style.css?v=${V.css}">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var c=null;try{c=localStorage.getItem('consent')}catch(e){}gtag('consent','default',{ad_storage:c||'denied',ad_user_data:c||'denied',ad_personalization:c||'denied',analytics_storage:c||'denied',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
+${ads ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${ads.id}"></script>
+<script>gtag('js',new Date());gtag('config','${ads.id}');window.adsConv=${JSON.stringify({ lead: ads.lead, phone: ads.phone, email: ads.email })};</script>` : ''}
 ${gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');</script>` : ''}
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 </head>
