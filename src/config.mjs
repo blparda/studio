@@ -32,7 +32,7 @@ export const site = {
   ogImage: '/assets/img/og-blazej-parda.jpg',
   sameAs: ['https://www.youtube.com/@blparda'],
   // Data ostatniej istotnej zmiany treści stron (sitemap lastmod) – aktualizuj przy zmianach tekstów
-  updated: '2026-11-29',
+  updated: '2026-11-30',
   albums: {
     portfolio: '3401355883',
     infolinia: '2519580823',

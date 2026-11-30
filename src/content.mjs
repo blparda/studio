@@ -46,7 +46,7 @@ export const services = [
     faq: [
       { q: 'W jakim formacie dostanę nagrania na centralę?', a: 'W takim, jakiego wymaga Twoja centrala. Najczęściej jest to u-Law WAV, 8 bit, 8 kHz, mono. Jeśli nie wiesz, zapytaj dostawcę centrali albo przeczytaj <a href="/blog/format-plikow-centrala-telefoniczna/">poradnik o formatach plików</a>.' },
       { q: 'Jak szybko nagrasz zapowiedzi?', a: 'Krótkie komunikaty zwykle oddaję tego samego lub następnego dnia roboczego. W pilnej sytuacji – nawet w ok. 4 godziny w dni robocze.' },
-      { q: 'Czy nagrasz też wersję angielską?', a: 'Tak, nagrywam po polsku i angielsku. Przy innych językach współpracuję z lektorami zagranicznymi z banku głosów.' },
+      { q: 'Czy nagrasz też wersję angielską?', a: 'Tak, nagrywam po polsku i angielsku. Przy innych językach współpracuję z lektorami zagranicznymi z <a href="/bank-glosow/">banku głosów</a>.' },
       { q: 'Czy mogę dodać muzykę na czekanie?', a: 'Tak. Dobiorę licencjonowaną muzykę albo zmiksuję głos z Twoim podkładem lub logo dźwiękowym.' },
     ],
     related: ['zapowiedzi-na-infolinie-przyklady', 'format-plikow-centrala-telefoniczna', 'ile-kosztuje-lektor'],
@@ -70,7 +70,7 @@ export const services = [
     faq: [
       { q: 'Jak wyceniasz nagranie e-learningu?', a: 'Głównie według długości tekstu (strona A4 to 1800 znaków ze spacjami) i pola eksploatacji, np. szkolenie wewnętrzne lub kurs sprzedawany publicznie. Ceny podaję netto – doliczam do nich 23% VAT i wystawiam fakturę VAT.' },
       { q: 'Czy podzielisz nagranie na pliki według slajdów?', a: 'Tak. Pliki nazywam zgodnie z Twoim skryptem, więc od razu wgrywasz je do programu, w którym tworzysz kurs.' },
-      { q: 'Czy nagrasz kurs po angielsku?', a: 'Tak, nagrywam także po angielsku. Inne języki zapewniam we współpracy z lektorami zagranicznymi.' },
+      { q: 'Czy nagrasz kurs po angielsku?', a: 'Tak, nagrywam także po angielsku. Inne języki zapewniam we współpracy z lektorami zagranicznymi z <a href="/bank-glosow/">banku głosów</a>.' },
       { q: 'A co, jeśli za pół roku zmienimy treść kursu?', a: 'Nagram poprawione fragmenty w tym samym studiu i na tym samym sprzęcie, więc brzmienie będzie spójne z resztą kursu.' },
     ],
     related: ['jak-przygotowac-tekst-dla-lektora', 'lektor-ai-czy-prawdziwy-lektor', 'ile-kosztuje-lektor'],
@@ -94,7 +94,7 @@ export const services = [
     faq: [
       { q: 'Czy zsynchronizujesz narrację z moim filmem?', a: 'Tak. Wyślij film lub wersję roboczą z kodem czasowym (timecode), a nagram narrację dopasowaną do obrazu.' },
       { q: 'Czy dostanę sam głos, czy gotowy miks?', a: 'Jak wolisz: sam głos do Twojego montażu albo gotową ścieżkę z muzyką i efektami.' },
-      { q: 'Czy nagrywasz audiobooki?', a: 'Tak. Przy dłuższych formach ustalamy harmonogram i sposób dostarczania rozdziałów.' },
+      { q: 'Czy nagrywasz audiobooki?', a: 'Tak. Przy dłuższych formach ustalamy harmonogram i sposób dostarczania rozdziałów. Szczegóły na stronie <a href="/lektor-audiobook/">lektor do audiobooka</a>.' },
     ],
     related: ['jak-przygotowac-tekst-dla-lektora', 'ile-kosztuje-lektor', 'lektor-ai-czy-prawdziwy-lektor'],
   },
@@ -120,6 +120,60 @@ export const services = [
       { q: 'Czy możesz nagrać polską wersję zagranicznej reklamy?', a: 'Tak, dopasowuję polski tekst do oryginalnego timingu i ruchu ust.' },
     ],
     related: ['lektor-ai-czy-prawdziwy-lektor', 'jak-napisac-tekst-spotu-radiowego', 'ile-kosztuje-lektor'],
+  },
+  {
+    key: 'audiobook',
+    slug: 'lektor-audiobook',
+    nav: 'Audiobooki',
+    listText: 'Nagranie audiobooka dla autora lub wydawnictwa: narracja, montaż i mastering. Spokojne tempo, którego słucha się do ostatniego rozdziału.',
+    formType: 'Audiobook',
+    album: 'narracja',
+    title: 'Lektor do audiobooka – nagranie audiobooka | B. Ł. Parda',
+    description: 'Nagranie audiobooka z prawdziwym lektorem: narracja, montaż i mastering. Dla autorów i wydawnictw. Wycena według długości tekstu. Posłuchaj próbek.',
+    h1: 'Lektor do audiobooka – nagranie audiobooka dla autorów i wydawnictw',
+    lead: 'Książka, której chce się słuchać do ostatniego rozdziału. Nagrywam audiobooki po polsku i angielsku – narrację, montaż i mastering – tak, żeby pliki były gotowe do publikacji.',
+    proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Narracje m.in. dla BNP Paribas, DHL Express i L’Oréal. Nagrywam we własnym studiu, zdalnie dla autorów i wydawnictw z całej Polski.',
+    intro: `<p>Audiobook to najdłuższa forma, jaką nagrywa lektor: kilka, czasem kilkanaście godzin jednego głosu. Dlatego liczy się nie tylko barwa, ale też równe tempo, poprawna wymowa i stałe brzmienie od pierwszego do ostatniego rozdziału. Całą książkę nagrywam w tym samym studiu, na tym samym mikrofonie i z tymi samymi ustawieniami.</p>`,
+    bullets: ['powieści i literatura faktu', 'poradniki i książki biznesowe', 'książki wydawane samodzielnie (self-publishing)', 'reportaże i biografie', 'audiobooki po polsku i angielsku', 'montaż i mastering', 'pliki podzielone na rozdziały'],
+    termNote: 'Termin zależy od długości książki – przy dłuższych formach ustalamy harmonogram nagrań i dostarczania rozdziałów.',
+    extraTitle: 'Ile kosztuje nagranie audiobooka?',
+    extra: `<p>Audiobook wyceniam głównie według długości tekstu. Najprościej podać liczbę znaków ze spacjami (strona A4 to ok. 1800 znaków) albo przesłać plik książki. Znaczenie ma też, gdzie i jak audiobook będzie udostępniany. Ceny podaję netto, doliczam 23% VAT i wystawiam fakturę VAT. Więcej na stronie <a href="/cennik/">Cena i wycena</a>.</p>`,
+    faq: [
+      { q: 'Czy muszę wysłać całą książkę, żeby dostać wycenę?', a: 'Nie. Wystarczy liczba znaków lub stron i informacja, gdzie audiobook będzie dostępny. Krótki fragment przyda się, żebyśmy ustalili tempo i styl narracji.' },
+      { q: 'Jak długo trwa nagranie audiobooka?', a: 'To zależy od długości książki. Przy dłuższych formach ustalamy harmonogram i sposób dostarczania rozdziałów – termin podam w wycenie.' },
+      { q: 'W jakim formacie dostanę pliki?', a: 'Najczęściej WAV lub MP3, podzielone na rozdziały i nazwane tak, jak potrzebujesz. Jeśli serwis, w którym publikujesz audiobook, ma swoje wymagania techniczne, przygotuję pliki zgodnie z nimi.' },
+      { q: 'Jak ustalamy wymowę imion i nazw?', a: 'Przed nagraniem przysyłasz listę imion, nazw własnych i trudnych słów, a ja dopytuję o wszystko, co budzi wątpliwości. Wymowa jest potem taka sama w całej książce.' },
+      { q: 'Czy nagrasz audiobook po angielsku?', a: 'Tak, nagrywam po polsku i angielsku. Inne języki zapewniam we współpracy z <a href="/bank-glosow/">bankiem głosów</a>.' },
+    ],
+    related: ['jak-przygotowac-tekst-dla-lektora', 'ile-kosztuje-lektor', 'lektor-ai-czy-prawdziwy-lektor'],
+  },
+  {
+    key: 'bank',
+    slug: 'bank-glosow',
+    nav: 'Bank głosów – inni lektorzy i języki',
+    inHomeList: false,
+    listText: 'Potrzebujesz innego głosu albo innego języka? Dobiorę lektora z banku głosów, z którym współpracuję – polskiego lub zagranicznego.',
+    formType: 'Bank głosów – inny lektor lub język',
+    album: 'portfolio',
+    playerTitle: 'Mój głos – próbki',
+    title: 'Bank głosów – lektorzy polscy i zagraniczni | B. Ł. Parda',
+    description: 'Bank głosów: dobiorę lektora do briefu – polskiego lub zagranicznego, od angielskiego po fiński. Napisz, czego szukasz, a zaproponuję głosy i wycenę.',
+    h1: 'Bank głosów – dobiorę lektora do Twojego projektu',
+    lead: 'Mój niski, ciepły głos nie pasuje do każdego projektu. Gdy potrzebujesz innej barwy albo innego języka, dobiorę głos z banku głosów, z którym współpracuję – lektorów polskich i zagranicznych, od angielskiego po fiński.',
+    proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Głos dobieram do briefu: rodzaju nagrania, odbiorców i języka. Sam nagrywam po polsku i angielsku.',
+    intro: `<p>Agencje i firmy często szukają kilku głosów naraz: innego do reklamy, innego do infolinii, wersji w kilku językach. Współpracuję z bankiem głosów, więc nie musisz sam szukać lektorów i porównywać próbek. Opisz projekt, a ja zaproponuję głosy, które do niego pasują.</p>`,
+    bulletsTitle: 'W czym pomogę',
+    bullets: ['dobór głosu do briefu i odbiorców', 'lektorzy polscy i zagraniczni', 'nagrania w językach od angielskiego po fiński', 'wersje językowe tej samej reklamy, infolinii lub szkolenia', 'mój głos po polsku i angielsku, gdy pasuje do projektu'],
+    termNote: 'Termin i cena zależą od wybranego lektora i języka – podam je w propozycji, zanim cokolwiek zamówisz.',
+    extraTitle: 'Kiedy warto skorzystać z banku głosów',
+    extra: `<ul><li>potrzebujesz nagrania w języku, w którym sam nie nagrywam,</li><li>szukasz innej barwy głosu niż moja,</li><li>w jednym projekcie potrzebujesz kilku różnych głosów,</li><li>wolisz jeden kontakt zamiast szukać każdego lektora osobno.</li></ul>`,
+    faq: [
+      { q: 'W jakich językach mogę zamówić nagranie?', a: 'Sam nagrywam po polsku i angielsku. W innych językach współpracuję z lektorami zagranicznymi z banku głosów – od angielskiego po fiński. Napisz, jakiego języka potrzebujesz, a sprawdzę dostępne głosy.' },
+      { q: 'Ile kosztuje lektor z banku głosów?', a: 'Cena zależy od lektora, języka, długości tekstu i pola eksploatacji. Podaję ją w propozycji, zanim cokolwiek zamówisz. Ogólne zasady wyceny opisuję na stronie <a href="/cennik/">Cena i wycena</a>.' },
+      { q: 'Czy mogę posłuchać próbek przed wyborem?', a: 'Tak. Razem z propozycją głosów przesyłam próbki, żebyś mógł wybrać.' },
+      { q: 'Czy mogę połączyć Twój głos z innymi lektorami?', a: 'Tak. Mój głos po polsku lub angielsku możesz połączyć z innymi lektorami, np. w wersjach językowych tej samej reklamy czy infolinii.' },
+    ],
+    related: ['ile-kosztuje-lektor', 'jak-przygotowac-tekst-dla-lektora', 'lektor-ai-czy-prawdziwy-lektor'],
   },
 ];
 
@@ -298,5 +352,22 @@ export const serviceExtra = {
     faqMore: [
       { q: 'Ile kosztuje nagranie zwiastuna lub dubbingu?', a: `Zależy od pola eksploatacji (kino, telewizja, internet), okresu licencji i liczby postaci. Szczegóły na stronie ${cennik}.` },
     ],
+  },
+  audiobook: {
+    listTitle: 'Lektor do audiobooka',
+    versusTitle: 'Syntezator czy lektor w audiobooku?',
+    versus: [['Wiele godzin słuchania', 'Po kilkunastu minutach monotonia męczy, a zły akcent wybija z historii.', 'Narracja, która prowadzi przez całą książkę: tempo, pauzy i emocje tam, gdzie wymaga ich tekst.']],
+    more: col('Jak powstaje audiobook', `<ol>
+      <li><strong>Tekst i ustalenia.</strong> Dostaję plik książki, listę imion i nazw z wymową oraz Twoje uwagi o stylu narracji.</li>
+      <li><strong>Nagranie.</strong> Nagrywam rozdział po rozdziale w tym samym studiu i na tych samych ustawieniach, żeby brzmienie było spójne od początku do końca.</li>
+      <li><strong>Montaż i mastering.</strong> Usuwam pomyłki i zbędne dźwięki, wyrównuję poziom i przygotowuję nagranie do publikacji.</li>
+      <li><strong>Pliki.</strong> Dzielę nagranie na rozdziały i eksportuję w formacie, którego potrzebujesz.</li>
+    </ol>`) + col('Dla kogo nagrywam audiobooki', ul(['autorów wydających książki samodzielnie', 'wydawnictw', 'firm i organizacji, które chcą udostępnić publikację w wersji audio', 'platform edukacyjnych i kursów']) + '<p>Posłuchaj próbek narracji w odtwarzaczu na górze strony.</p>'),
+  },
+  bank: {
+    listTitle: 'Bank głosów',
+    versusTitle: 'Bank głosów czy generator AI?',
+    versusLead: 'Syntezator przeczyta tekst. Prawdziwy lektor go zinterpretuje – tak, żeby słuchacz uwierzył marce.',
+    versus: [['Wybór głosu', 'Dziesiątki syntetycznych głosów, które brzmią podobnie.', 'Prawdziwi lektorzy dobrani do briefu, z naturalną interpretacją i akcentem w danym języku.']],
   },
 };

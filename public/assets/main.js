@@ -108,13 +108,16 @@
     });
   });
 
+  // Konwersje Google Ads (etykiety z config.mjs → window.adsConv w layout.mjs)
+  function conv(k) { var c = window.adsConv; if (c && c[k]) gtag('event', 'conversion', { send_to: c[k] }); }
+
   // Zdarzenia konwersji dla GTM / Google Ads
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('tel:') === 0) dl.push({ event: 'click_phone', link_location: a.dataset.loc || 'page' });
-    else if (href.indexOf('mailto:') === 0) dl.push({ event: 'click_email', link_location: a.dataset.loc || 'page' });
+    if (href.indexOf('tel:') === 0) { dl.push({ event: 'click_phone', link_location: a.dataset.loc || 'page' }); conv('phone'); }
+    else if (href.indexOf('mailto:') === 0) { dl.push({ event: 'click_email', link_location: a.dataset.loc || 'page' }); conv('email'); }
   });
 
   // Formularz wyceny
@@ -139,6 +142,7 @@
             if (!r.ok) throw new Error();
             // Konwersja liczona dopiero po faktycznym wysłaniu
             dl.push({ event: 'generate_lead', form_type: type, page: location.pathname });
+            conv('lead');
             form.reset();
             status.textContent = T.ok;
             done();

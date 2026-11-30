@@ -14,7 +14,6 @@ const services = servicesBase.map((s) => {
 const OUT = 'public';
 
 // Czcionka Bricolage Grotesque leży w repozytorium (src/assets/fonts/) – bez Google Fonts, bez pobierania przy budowaniu.
-const filmy = (n) => `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'filmy' : 'filmów'}`;
 fs.rmSync(OUT, { recursive: true, force: true });
 const pages = [];
 function emit(p, html, opts = {}) {
@@ -104,6 +103,7 @@ const studioBlock = `<ul class="ticks">
   <h2>Co nagrywam</h2>
   <p class="lead">Wybierz rodzaj nagrania, żeby posłuchać próbek i zobaczyć, jak pracuję.</p>
   <ul class="services">${services
+    .filter((s) => s.inHomeList !== false)
     .map((s) => `<li><h3><a href="/${s.slug}/">${esc(s.listTitle)}</a></h3><p>${esc(s.listText)}</p><a class="more" href="/${s.slug}/" aria-label="${esc(s.listTitle)}: próbki i szczegóły">Próbki i szczegóły</a></li>`)
     .join('')}</ul>
 </div></section>
@@ -154,7 +154,7 @@ ${quoteSection()}
 for (const s of services) {
   const p = `/${s.slug}/`;
   const c = crumbs([{ name: 'Strona główna', path: '/' }, { name: s.nav, path: p }]);
-  const others = services.filter((o) => o.slug !== s.slug);
+  const others = services.filter((o) => o.slug !== s.slug && o.inHomeList !== false);
   const body = `
 <section class="page-hero"><div class="wrap split" style="align-items:center">
   <div>
@@ -164,7 +164,7 @@ for (const s of services) {
     <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${telLink('service_hero')}<a class="btn btn-ghost only-m" href="#probki">Posłuchaj próbek</a></div>
     <p class="hero-proof">${esc(s.proof)}${s.key === 'infolinia' ? ' <a style="color:#ffd39a" href="/blog/zapowiedzi-na-infolinie-przyklady/">Zobacz gotowe wzory zapowiedzi</a>' : ''}</p>
   </div>
-  ${player(site.albums[s.album], 'Posłuchaj próbek', s.key === 'infolinia' ? 'centrala PL i EN' : s.album === 'narracja' ? 'narracja PL i EN' : 'reklamy, narracje, zwiastuny', 'probki')}
+  ${player(site.albums[s.album], s.playerTitle || 'Posłuchaj próbek', s.key === 'infolinia' ? 'centrala PL i EN' : s.album === 'narracja' ? 'narracja PL i EN' : 'reklamy, narracje, zwiastuny', 'probki')}
 </div></section>
 
 ${(() => {
@@ -183,9 +183,9 @@ ${(() => {
     ${s.extra}
   </div>
   <div>
-    <h2>Nagrywam m.in.</h2>
+    <h2>${esc(s.bulletsTitle || 'Nagrywam m.in.')}</h2>
     <ul class="ticks">${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-    <p class="muted">Termin: zwykle tego samego lub następnego dnia, pilne – nawet w ok. 4 godziny w dni robocze.</p>
+    <p class="muted">${esc(s.termNote || 'Termin: zwykle tego samego lub następnego dnia, pilne – nawet w ok. 4 godziny w dni robocze.')}</p>
     <p class="muted">Studio: mikrofon Sennheiser MKH 416, przedwzmacniacz IGS Audio Double Triode Limiter, sesje zdalne na żywo.</p>
   </div>
 </div></section>
@@ -199,7 +199,7 @@ ${s.more ? `<section class="alt"><div class="wrap split">${s.more}</div></sectio
 
 <section${s.more ? ' class="alt"' : ''}><div class="wrap">
   <h2>${esc(s.versusTitle || 'Lektor AI czy człowiek?')}</h2>
-  <p class="lead">Syntezator przeczyta tekst. Ja go zinterpretuję – tak, żeby słuchacz uwierzył marce.</p>
+  <p class="lead">${esc(s.versusLead || 'Syntezator przeczyta tekst. Ja go zinterpretuję – tak, żeby słuchacz uwierzył marce.')}</p>
   ${versusRows([...(s.versus || []), versus[0], versus[1], versus[4]])}
   <p style="margin-top:1.5rem"><a href="/blog/lektor-ai-czy-prawdziwy-lektor/">Kiedy AI wystarczy, a kiedy warto postawić na człowieka</a></p>
 </div></section>
@@ -332,7 +332,7 @@ ${quoteSection()}
 <section><div class="wrap split">
   <div class="prose">
     <p>Mam niski, ciepły głos, który dobrze sprawdza się tam, gdzie liczy się zaufanie: w reklamach banków, fintechów i marek spożywczych, w zwiastunach kinowych, w e-learningu i na infoliniach. Pracowałem dla stacji radiowych i telewizyjnych, m.in. RMF FM, Radia Eska, Polskiego Radia i TV4.</p>
-    <p>Poza samym głosem produkuję też reklamy radiowe – od pomysłu i tekstu, przez muzykę i efekty, po postprodukcję, mastering i kompresję pod emisję. Współpracuję z bankiem głosów, więc jeśli potrzebujesz innego lektora albo innego języka, pomogę go dobrać.</p>
+    <p>Poza samym głosem produkuję też reklamy radiowe – od pomysłu i tekstu, przez muzykę i efekty, po postprodukcję, mastering i kompresję pod emisję. Współpracuję z <a href="/bank-glosow/">bankiem głosów</a>, więc jeśli potrzebujesz innego lektora albo innego języka, pomogę go dobrać.</p>
     <h2>Realizacje, z których jestem dumny</h2>
     <ul>${works.map((w) => `<li><strong>${esc(w.t)}.</strong> ${esc(w.d)}</li>`).join('')}</ul>
     <p>W 2013 roku wygrałem 100 000 zł w konkursie Banku Millennium – tym filmem:</p>
