@@ -27,8 +27,8 @@ export function bandcamp(album, title = 'Próbki nagrań', lang = 'pl') {
   const a = Object.values(albums).find((x) => x.id === album);
   const list = a ? (en && a.tracksEn ? a.tracksEn : a.tracks) : [];
   const shown = list.slice(0, 7);
-  return `<div class="audio-wrap"><button class="audio-facade" type="button" data-album="${album}" data-title="${esc(title)}" aria-label="${en ? 'Play samples' : 'Odtwórz próbki'}: ${esc(title)}${a ? ` (${en ? (a.titleEn || a.title) : a.title})` : ''}"><span class="play" aria-hidden="true"></span><span>${en ? 'Play samples' : 'Odtwórz próbki'}<small>${list.length ? list.length + (en ? ' recordings · ' : ' nagrań · ') : ''}${en ? 'Bandcamp player' : 'odtwarzacz Bandcamp'}</small></span></button>${
-    shown.length ? `<ol class="tracks">${shown.map((t) => `<li>${esc(t)}</li>`).join('')}${list.length > shown.length ? `<li class="more">${en ? 'and ' + (list.length - shown.length) + ' more' : 'i ' + (list.length - shown.length) + ' więcej'}</li>` : ''}</ol>` : ''
+  return `<div class="audio-wrap"><button class="audio-facade" type="button" data-album="${album}" data-title="${esc(title)}" aria-label="${en ? 'Play samples' : 'Odtwórz próbki'}: ${esc(title)}${a ? ` (${en ? (a.titleEn || a.title) : a.title})` : ''}"><span class="play" aria-hidden="true"></span><span>${en ? 'Play samples' : 'Odtwórz próbki'}<small>${en ? 'Bandcamp player' : 'odtwarzacz Bandcamp'}</small></span></button>${
+    shown.length ? `<ol class="tracks">${shown.map((t) => `<li>${esc(t)}</li>`).join('')}${list.length > shown.length ? `<li class="more">${en ? 'and more in the player' : 'i więcej w odtwarzaczu'}</li>` : ''}</ol>` : ''
   }</div>`;
 }
 

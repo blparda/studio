@@ -92,7 +92,7 @@ const studioBlock = `<ul class="ticks">
   <h2>Reklamy z moim głosem</h2>
   <p class="lead">Spoty i filmy emitowane w telewizji i internecie. Kliknij miniaturę, żeby obejrzeć.</p>
   ${videoGrid(pickVideos(homeVideos))}
-  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz całe portfolio: ${filmy(videos.length)}</a></p>
+  <p style="margin-top:1.5rem"><a href="/portfolio/">Zobacz portfolio</a></p>
 </div></section>
 
 <div class="clients"><div class="wrap">
@@ -230,7 +230,7 @@ ${quoteSection(s.formType)}
 <section class="page-hero"><div class="wrap">
   ${c.html}
   <h1>Portfolio lektora: reklamy, filmy i zwiastuny</h1>
-  <p class="lead">${filmy(videos.length)} z moim głosem: reklamy telewizyjne i internetowe, zwiastuny kinowe, dubbing, filmy firmowe i kulisy nagrań w studiu. Do tego próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
+  <p class="lead">Wybrane realizacje z moim głosem – tylko niewielka część wszystkich nagrań: reklamy telewizyjne i internetowe, zwiastuny kinowe, dubbing, filmy firmowe i kulisy nagrań w studiu. Do tego próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
   <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${telLink('portfolio_hero')}</div>
 </div></section>
 <nav class="wrap cat-nav" aria-label="Kategorie portfolio"><ul>${videoCats.map((c) => `<li><a href="#${c.key}">${esc(c.title)}</a></li>`).join('')}<li><a href="#audio">Próbki audio</a></li></ul></nav>
@@ -251,7 +251,7 @@ ${videoCats
 </div></section>
 ${quoteSection()}
 `;
-  emit(p, page({ path: p, title: 'Portfolio lektora – reklamy i filmy | Błażej Łukasz Parda', description: `${filmy(videos.length)} z głosem lektora Błażeja Łukasza Pardy: Klarna, BIC, Spider-Man, DC Liga Super-Pets, Wise, BNP Paribas, Cartoon Network i inne.`, body, schema: [c.schema] }), { priority: 0.8 });
+  emit(p, page({ path: p, title: 'Portfolio lektora – reklamy i filmy | Błażej Łukasz Parda', description: 'Wybrane reklamy i filmy z głosem lektora Błażeja Łukasza Pardy: Klarna, BIC, Spider-Man, DC Liga Super-Pets, Wise, BNP Paribas, Cartoon Network i inne.', body, schema: [c.schema] }), { priority: 0.8 });
 }
 
 // ---------- Cennik ----------
@@ -471,7 +471,7 @@ ${quoteSection()}
   <h2>Commercials featuring my voice</h2>
   <p class="lead">TV and online spots and films I have voiced – all in Polish. Click a thumbnail to play.</p>
   ${videoGrid(enVideos, 'en')}
-  <p style="margin-top:1.5rem"><a href="/portfolio/" hreflang="pl">Full video portfolio – ${videos.length} videos, including film trailers (page in Polish)</a></p>
+  <p style="margin-top:1.5rem"><a href="/portfolio/" hreflang="pl">More of my work, including film trailers (page in Polish)</a></p>
 </div></section>
 <div class="clients"><div class="wrap">
   <p>Brands and broadcasters that have used my voice:</p>
