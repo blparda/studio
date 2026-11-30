@@ -125,6 +125,7 @@ export const services = [
     key: 'audiobook',
     slug: 'lektor-audiobook',
     nav: 'Audiobooki',
+    inHomeList: false,
     listText: 'Nagranie audiobooka dla autora lub wydawnictwa: narracja, montaż i mastering. Spokojne tempo, którego słucha się do ostatniego rozdziału.',
     formType: 'Audiobook',
     album: 'narracja',
@@ -132,9 +133,9 @@ export const services = [
     description: 'Nagranie audiobooka z prawdziwym lektorem: narracja, montaż i mastering. Dla autorów i wydawnictw. Wycena według długości tekstu. Posłuchaj próbek.',
     h1: 'Lektor do audiobooka – nagranie audiobooka dla autorów i wydawnictw',
     lead: 'Książka, której chce się słuchać do ostatniego rozdziału. Nagrywam audiobooki po polsku i angielsku – narrację, montaż i mastering – tak, żeby pliki były gotowe do publikacji.',
-    proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Narracje m.in. dla BNP Paribas, DHL Express i L’Oréal. Nagrywam we własnym studiu, zdalnie dla autorów i wydawnictw z całej Polski.',
+    proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Nagrałem m.in. całą serię audiobooków dla dzieci „Ja i mój pies”. Narracje także dla BNP Paribas, DHL Express i L’Oréal.',
     intro: `<p>Audiobook to najdłuższa forma, jaką nagrywa lektor: kilka, czasem kilkanaście godzin jednego głosu. Dlatego liczy się nie tylko barwa, ale też równe tempo, poprawna wymowa i stałe brzmienie od pierwszego do ostatniego rozdziału. Całą książkę nagrywam w tym samym studiu, na tym samym mikrofonie i z tymi samymi ustawieniami.</p>`,
-    bullets: ['powieści i literatura faktu', 'poradniki i książki biznesowe', 'książki wydawane samodzielnie (self-publishing)', 'reportaże i biografie', 'audiobooki po polsku i angielsku', 'montaż i mastering', 'pliki podzielone na rozdziały'],
+    bullets: ['książki i serie dla dzieci', 'powieści i literatura faktu', 'poradniki i książki biznesowe', 'książki wydawane samodzielnie (self-publishing)', 'reportaże i biografie', 'audiobooki po polsku i angielsku', 'montaż i mastering', 'pliki podzielone na rozdziały'],
     termNote: 'Termin zależy od długości książki – przy dłuższych formach ustalamy harmonogram nagrań i dostarczania rozdziałów.',
     extraTitle: 'Ile kosztuje nagranie audiobooka?',
     extra: `<p>Audiobook wyceniam głównie według długości tekstu. Najprościej podać liczbę znaków ze spacjami (strona A4 to ok. 1800 znaków) albo przesłać plik książki. Znaczenie ma też, gdzie i jak audiobook będzie udostępniany. Ceny podaję netto, doliczam 23% VAT i wystawiam fakturę VAT. Więcej na stronie <a href="/cennik/">Cena i wycena</a>.</p>`,
@@ -362,7 +363,7 @@ export const serviceExtra = {
       <li><strong>Nagranie.</strong> Nagrywam rozdział po rozdziale w tym samym studiu i na tych samych ustawieniach, żeby brzmienie było spójne od początku do końca.</li>
       <li><strong>Montaż i mastering.</strong> Usuwam pomyłki i zbędne dźwięki, wyrównuję poziom i przygotowuję nagranie do publikacji.</li>
       <li><strong>Pliki.</strong> Dzielę nagranie na rozdziały i eksportuję w formacie, którego potrzebujesz.</li>
-    </ol>`) + col('Dla kogo nagrywam audiobooki', ul(['autorów wydających książki samodzielnie', 'wydawnictw', 'firm i organizacji, które chcą udostępnić publikację w wersji audio', 'platform edukacyjnych i kursów']) + '<p>Posłuchaj próbek narracji w odtwarzaczu na górze strony.</p>'),
+    </ol>`) + col('Dla kogo nagrywam audiobooki', '<p>Nagrałem m.in. całą serię audiobooków dla dzieci „Ja i mój pies”.</p>' + ul(['autorów wydających książki samodzielnie', 'wydawnictw', 'firm i organizacji, które chcą udostępnić publikację w wersji audio', 'platform edukacyjnych i kursów']) + '<p>Posłuchaj próbek narracji w odtwarzaczu na górze strony.</p>'),
   },
   bank: {
     listTitle: 'Bank głosów',
