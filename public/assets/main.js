@@ -120,6 +120,17 @@
     else if (href.indexOf('mailto:') === 0) { dl.push({ event: 'click_email', link_location: a.dataset.loc || 'page' }); conv('email'); }
   });
 
+  // Skopiowany adres e-mail lub numer telefonu liczy się jak kliknięcie (raz na stronę)
+  var copied = {};
+  document.addEventListener('copy', function () {
+    var s = String(window.getSelection ? window.getSelection() : '');
+    var k = /@blparda\.com/i.test(s) ? 'email' : s.replace(/\D/g, '').indexOf('788448417') > -1 ? 'phone' : '';
+    if (!k || copied[k]) return;
+    copied[k] = true;
+    dl.push({ event: 'copy_' + k, page: location.pathname });
+    conv(k);
+  });
+
   // Formularz wyceny
   document.querySelectorAll('form.qf').forEach(function (form) {
     var status = form.querySelector('.status');

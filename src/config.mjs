@@ -13,7 +13,7 @@ export const site = {
   gtm: 'GTM-KVX23RWC',
   // Google Ads – konto 515-727-7619 (studio@blparda.com), tag AW-16459011173.
   // Konwersje wysyłane bezpośrednio ze strony (gtag.js), niezależnie od GTM.
-  // lead = wysłany formularz (działanie główne), phone/email = kliknięcia (działania dodatkowe).
+  // lead = wysłany formularz (działanie główne), phone/email = kliknięcie lub skopiowanie numeru/adresu (działania dodatkowe).
   ads: {
     id: 'AW-16459011173',
     lead: 'AW-16459011173/gCulCLeYhMIdEOWooqg9',
