@@ -406,7 +406,7 @@ ${quoteSection()}
   <article class="prose">
     ${x.html}
     ${x.faq && x.faq.length ? `<h2>Najczęstsze pytania</h2>${faqHtml(x.faq)}` : ''}
-    <div class="author"><img src="${site.avatar}" alt="" width="64" height="64" loading="lazy"><p><strong>Błażej Łukasz Parda</strong> – lektor radiowy i telewizyjny od ponad 15 lat. Nagrywa reklamy, zapowiedzi na infolinię, e-learning i zwiastuny. <a href="/o-mnie/">Więcej o Błażeju</a></p></div>
+    <div class="author"><img src="${site.avatar}" alt="Błażej Łukasz Parda, lektor" width="64" height="64" loading="lazy"><p><strong>Błażej Łukasz Parda</strong> – lektor radiowy i telewizyjny od ponad 15 lat. Nagrywa reklamy, zapowiedzi na infolinię, e-learning i zwiastuny. <a href="/o-mnie/">Więcej o Błażeju</a></p></div>
   </article>
 </div></section>
 <section class="alt"><div class="wrap narrow">
