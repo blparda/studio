@@ -12,6 +12,8 @@ const services = servicesBase.map((s) => {
   return { ...s, ...x, faq };
 });
 const OUT = 'public';
+// Google wymaga pełnej daty z godziną i strefą (ISO 8601) w danych strukturalnych
+const isoDate = (d) => (/T/.test(d) ? d : `${d}T08:00:00+01:00`);
 
 // Czcionka Bricolage Grotesque leży w repozytorium (src/assets/fonts/) – bez Google Fonts, bez pobierania przy budowaniu.
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -354,7 +356,7 @@ ${quoteSection()}
 
 ${quoteSection('', 'Porozmawiajmy o Twoim nagraniu')}
 `;
-  emit(p, page({ path: p, title: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny', description: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny z ponad 15-letnim stażem. Studio z mikrofonem Sennheiser MKH 416, nagrania dla marek z całego świata.', body, schema: [c.schema, { '@type': 'ProfilePage', dateModified: site.updated, mainEntity: { '@id': abs('/#person') } }] }), { priority: 0.7 });
+  emit(p, page({ path: p, title: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny', description: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny z ponad 15-letnim stażem. Studio z mikrofonem Sennheiser MKH 416, nagrania dla marek z całego świata.', body, schema: [c.schema, { '@type': 'ProfilePage', dateModified: isoDate(site.updated), mainEntity: { '@id': abs('/#person') } }] }), { priority: 0.7 });
 }
 
 // ---------- Kontakt ----------
@@ -415,7 +417,7 @@ ${quoteSection()}
 </div></section>
 ${quoteSection()}
 `;
-    const article = { '@type': 'BlogPosting', headline: x.title, description: x.description, datePublished: x.date, dateModified: x.updated || x.date, inLanguage: 'pl-PL', author: { '@id': abs('/#person') }, publisher: { '@id': abs('/#studio') }, image: img(site.ogImage), mainEntityOfPage: abs(pp), keywords: x.keyword };
+    const article = { '@type': 'BlogPosting', headline: x.title, description: x.description, datePublished: isoDate(x.date), dateModified: isoDate(x.updated || x.date), inLanguage: 'pl-PL', author: { '@id': abs('/#person') }, publisher: { '@id': abs('/#studio') }, image: img(site.ogImage), mainEntityOfPage: abs(pp), keywords: x.keyword };
     const schema = [cc.schema, article];
     if (x.faq && x.faq.length) schema.push(faqSchema(x.faq));
     emit(pp, page({ path: pp, title: x.seoTitle || x.title, description: x.description, body, schema, ogType: 'article' }), { priority: 0.6, lastmod: x.updated || x.date });
