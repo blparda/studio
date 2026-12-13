@@ -6,19 +6,37 @@ export const services = [
   {
     key: 'reklamy',
     slug: 'lektor-reklamy',
-    nav: 'Reklamy radiowe, TV i online',
+    nav: 'Lektor do reklamy',
     listText: 'Spoty radiowe, reklamy telewizyjne, wideo na YouTubie i w mediach społecznościowych. Mogę też przygotować całą reklamę: tekst, muzykę i miks pod emisję.',
     formType: 'Reklama radiowa / TV / internet',
     album: 'portfolio',
     title: 'Lektor do reklamy radiowej, TV i internetowej – B. Ł. Parda',
-    description: 'Lektor reklam radiowych, TV i internetowych. Nagranie dopasowane do timingu spotu, produkcja z muzyką i masteringiem pod emisję. Posłuchaj próbek.',
+    description: 'Lektor do reklamy radiowej, TV i internetowej: niski, ciepły męski głos, ponad 15 lat w radiu. Spot zwykle tego samego lub następnego dnia. Posłuchaj.',
     h1: 'Lektor do reklamy radiowej, telewizyjnej i internetowej',
     lead: 'Niski, ciepły męski głos, który słuchacz zapamiętuje. Nagrywam spoty po polsku i angielsku dla radia, telewizji, YouTube’a i mediów społecznościowych – od samego głosu po gotową reklamę z muzyką i miksem pod emisję.',
     proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Nagrywałem m.in. dla Klarny, BIC, BNP Paribas, Allegro, RMF FM i Polskiego Radia. Zwykle oddaję nagranie tego samego lub następnego dnia.',
-    intro: `<p>Przez ponad 15 lat przeczytałem tysiące tekstów reklamowych. Nagrywałem dla RMF FM, Radia Eska i Polskiego Radia oraz dla marek takich jak Klarna, BIC, Milka, E. Wedel czy Allegro. Wiem, jak zmieścić komunikat w 30 sekundach i gdzie położyć akcent, żeby nazwa marki i numer telefonu zostały w głowie.</p>`,
+    intro: `<p>Szukasz lektora do reklamy, który brzmi naturalnie, a nie jak odczytany komunikat? Przez ponad 15 lat przeczytałem tysiące tekstów reklamowych. Nagrywałem dla RMF FM, Radia Eska i Polskiego Radia oraz dla marek takich jak Klarna, BIC, Milka, E. Wedel czy Allegro. Wiem, jak zmieścić komunikat w 30 sekundach i gdzie położyć akcent, żeby nazwa marki i numer telefonu zostały w głowie.</p>`,
     bullets: ['spoty radiowe: ogólnopolskie i lokalne', 'reklamy TV i VOD', 'reklamy na YouTubie, Facebooku, Instagramie i TikToku', 'reklamy w sklepach, galeriach i środkach transportu', 'dubbing reklam zagranicznych i synchronizacja z obrazem', 'wersje 15-, 20-, 30- i 60-sekundowe z jednego tekstu', 'nagrania po polsku i angielsku'],
     extraTitle: 'Gotowa reklama, nie tylko głos',
-    extra: `<p>Jeśli nie masz jeszcze tekstu, pomogę go napisać. Dobiorę muzykę i efekty z licencjonowanej biblioteki, zmiksuję i zmasteruję nagranie tak, żeby brzmiało głośno i czysto na antenie. Dostajesz plik gotowy do wysłania do rozgłośni.</p>`,
+    extra: `<p>Jeśli nie masz jeszcze tekstu, pomogę go napisać. Dobiorę muzykę i efekty z licencjonowanej biblioteki, zmiksuję i zmasteruję nagranie tak, żeby brzmiało głośno i czysto na antenie. Dostajesz plik gotowy do wysłania do rozgłośni.</p>
+<h2>Jaki głos do reklamy wybrać?</h2>
+<p>Głos lektora mówi o marce tyle samo co tekst. Zanim wybierzesz lektora do reklamy, zastanów się, co słuchacz ma poczuć:</p>
+<ul>
+<li><strong>zaufanie</strong> – spokojny, ciepły głos sprawdza się w reklamach banków, ubezpieczeń, leków i marek premium,</li>
+<li><strong>pośpiech i okazję</strong> – szybsze tempo i więcej energii pasują do promocji, wyprzedaży i ofert ograniczonych w czasie,</li>
+<li><strong>sympatię</strong> – lekki ton z uśmiechem w głosie pasuje do produktów codziennych, jedzenia i marek dla rodzin,</li>
+<li><strong>siłę</strong> – niski, mocny głos dobrze niesie motoryzację, technologię i zwiastuny.</li>
+</ul>
+<p>Mój głos jest niski i ciepły, ale w jednej sesji nagrywam kilka interpretacji tego samego tekstu. Jeśli reklama potrzebuje innej barwy, na przykład głosu kobiecego albo lektora w innym języku, zaproponuję głos z <a href="/bank-glosow/">banku głosów</a>.</p>
+<h2>Co przesłać do wyceny reklamy</h2>
+<ul>
+<li>gdzie reklama będzie emitowana: radio lokalne lub ogólnopolskie, telewizja, internet, media społecznościowe, sklep,</li>
+<li>jak długo będzie emitowana (okres licencji),</li>
+<li>długość spotu albo tekst – tekst nie jest potrzebny do wyceny,</li>
+<li>czy potrzebujesz samego głosu, czy gotowej reklamy z muzyką i miksem,</li>
+<li>termin.</li>
+</ul>
+<p>Na tej podstawie podam konkretną kwotę netto (doliczam 23% VAT). Więcej o tym, <a href="/cennik/">od czego zależy cena nagrania</a>.</p>`,
     faq: [
       { q: 'Ile kosztuje nagranie spotu radiowego?', a: 'Cena zależy przede wszystkim od pola eksploatacji (radio lokalne, ogólnopolskie, internet, TV), okresu licencji i długości tekstu. Napisz, gdzie i jak długo spot będzie emitowany, a podam konkretną kwotę. Więcej na stronie <a href="/cennik/">Cena i wycena</a>.' },
       { q: 'Ile słów zmieści się w spocie 30-sekundowym?', a: 'Orientacyjnie 55–70 słów w naturalnym tempie. Szczegóły i tabela dla innych długości w artykule <a href="/blog/jak-napisac-tekst-spotu-radiowego/">jak napisać tekst spotu radiowego</a>.' },
@@ -300,6 +318,9 @@ export const serviceExtra = {
     </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'Ochnik – kampania „Życie to podróż”', 'iRobot – Roomba Combo j7+ (dubbing postaci)', 'BNP Paribas – Bankowość Premium', 'Wise – nagranie reklamy (film zza kulis)', 'Josera – karmy dla psów', 'Energa Obrót – kampania „Moc równowagi”', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Refordog, Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
     faqMore: [
       { q: 'Ile trwa nagranie spotu?', a: 'Popularne spoty oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Gotowa reklama z muzyką i miksem wymaga zwykle trochę więcej czasu – termin podam w wycenie.' },
+      { q: 'Jak wybrać lektora do reklamy?', a: 'Posłuchaj próbek w stylu podobnym do Twojej reklamy, nie tylko ogólnego demo. Zapytaj o termin, o to, czy lektor nagra kilka interpretacji, i czy możesz reżyserować nagranie na żywo. Przy wycenie podaj pole eksploatacji i okres emisji – od nich zależy cena.' },
+      { q: 'Czy nagrywasz reklamy po angielsku?', a: 'Tak, nagrywam reklamy po polsku i po angielsku. Inne języki zapewniam we współpracy z lektorami zagranicznymi z <a href="/bank-glosow/">banku głosów</a>.' },
+      { q: 'Czy muszę mieć gotowy tekst, żeby dostać wycenę?', a: 'Nie. Wystarczy, że napiszesz, gdzie i jak długo reklama będzie emitowana oraz jak długi ma być spot. Tekst możemy też przygotować razem.' },
       { q: 'Czy reklama internetowa kosztuje tyle samo co radiowa?', a: `Nie zawsze. Cena zależy od pola eksploatacji, czasu emisji i zasięgu kampanii. Wyjaśniam to dokładnie na stronie ${cennik}.` },
     ],
   },
