@@ -22,6 +22,8 @@ export const site = {
   },
   // Adres odbioru formularza (np. Formspree: https://formspree.io/f/xxxx).
   // Pusty = formularz otwiera program pocztowy z gotową wiadomością.
+  // Cloudflare Web Analytics (konto studio@blparda.com, strona blparda.com) – bez cookies, poza zgodą
+  cfBeacon: 'a9590d56afb64d6a9f7183ac0e539b44',
   formEndpoint: 'https://api.web3forms.com/submit',
   // Web3Forms (konto studio@blparda.com, formularz „blparda.com – wycena nagrania”). Klucz publiczny – może być w kodzie strony.
   formKey: '0a7d0ab2-15c6-4d22-9b28-876d91c5b8b6',

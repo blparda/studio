@@ -260,6 +260,7 @@ ${body}
 </main>
 ${footer(lang)}
 <script src="/assets/main.js?v=${V.js}" defer></script>
+${site.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.cfBeacon}"}'></script>` : ''}
 </body>
 </html>
 `);

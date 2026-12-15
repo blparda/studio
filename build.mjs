@@ -567,6 +567,7 @@ ${quoteSection()}
   <p>Enquiries that did not lead to an order – up to 12 months. Accounting documents – 5 years from the end of the tax year. Google cookie data – according to the tools’ settings (Google Analytics up to 14 months).</p>
   <h2 id="cookies">Cookies and consent</h2>
   <p>This website uses Google Tag Manager and Google Consent Mode. Until you give consent, Google tools do not set analytics or advertising cookies. Your choice is stored in your browser’s local storage (key <code>consent</code>). After you consent, cookies such as <code>_ga</code>, <code>_ga_*</code> (Google Analytics) and <code>_gcl_au</code> (Google Ads) may be set.</p>
+  <p>I also count visits with Cloudflare Web Analytics. It does not set cookies or recognise you between visits – it only collects aggregated data, such as which pages are viewed and where visitors come from.</p>
   <p><strong>You can change or withdraw your consent at any time</strong> by clicking “Cookie settings” in the footer. Withdrawing consent does not affect the lawfulness of processing carried out before the withdrawal.</p>
   <p>Audio samples are played (after you click) in the Bandcamp player, and videos in the YouTube and Vimeo players. Video thumbnails are loaded from YouTube (Google) and Vimeo servers. These services may process your IP address under their own privacy policies.</p>
   <h2>Your rights</h2>
@@ -599,6 +600,7 @@ ${quoteSection()}
   <p>Zapytania, po których nie doszło do zlecenia – do 12 miesięcy. Dokumenty księgowe – 5 lat od końca roku podatkowego. Dane z cookies Google – zgodnie z ustawieniami narzędzi (Google Analytics do 14 miesięcy).</p>
   <h2 id="cookies">Pliki cookies i zgoda</h2>
   <p>Strona korzysta z Google Tag Manager i trybu zgody Google (Consent Mode). Dopóki nie wyrazisz zgody, narzędzia Google nie zapisują plików cookies analitycznych ani reklamowych. Twój wybór zapisuję w pamięci przeglądarki (klucz <code>consent</code>). Po wyrażeniu zgody mogą zostać zapisane m.in. pliki <code>_ga</code>, <code>_ga_*</code> (Google Analytics) oraz <code>_gcl_au</code> (Google Ads).</p>
+  <p>Liczbę odwiedzin mierzę też narzędziem Cloudflare Web Analytics. Nie zapisuje ono plików cookies ani nie rozpoznaje Cię między wizytami – zbiera tylko zbiorcze dane, np. które podstrony są oglądane i skąd przychodzą odwiedzający.</p>
   <p><strong>Zgodę możesz w każdej chwili zmienić lub wycofać</strong>, klikając „Ustawienia cookies” w stopce strony. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania, którego dokonano przed jej wycofaniem.</p>
   <p>Próbki nagrań odtwarzane są (po kliknięciu) w odtwarzaczu serwisu Bandcamp, a filmy – w odtwarzaczach YouTube i Vimeo. Miniatury filmów wyświetlane są z serwerów YouTube (Google) i Vimeo. Te serwisy mogą przetwarzać Twój adres IP zgodnie z własnymi politykami prywatności.</p>
   <p lang="en"><a href="/en/privacy/" hreflang="en">English version</a></p>
