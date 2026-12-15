@@ -48,11 +48,15 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .btn-primary:hover { background: var(--signal-dark); color: #fff; }
 .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
 .btn-ghost:hover { color: var(--glow); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: var(--ink-3); color: #fff; }
 .btn svg { width: 1.1em; height: 1.1em; flex: none; }
 .btn:disabled { opacity: .65; cursor: progress; }
 .only-m { display: none; }
 @media (max-width: 860px) { .only-m { display: inline-flex; } }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* Przycisk e-mail w górnej części stron – na telefonie zastępuje go dolny pasek */
+@media (max-width: 760px) { .hide-bar { display: none; } }
 
 /* Nagłówek */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
@@ -61,9 +65,11 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .brand small { font: 500 .85rem var(--body); color: var(--muted); letter-spacing: 0; }
 .logo { font-family: var(--display); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.055em; line-height: 1; color: var(--text); }
 .logo span { margin-left: .04em; }
-@media (max-width: 520px) { .brand small { display: none; } }
+@media (max-width: 1150px) { .brand small { display: none; } }
 .nav { display: flex; align-items: center; gap: .25rem; }
 .nav a { color: var(--text); text-decoration: none; padding: .5rem .7rem; border-radius: var(--r-s); font-weight: 500; font-size: .98rem; }
+.nav a, .nav-drop > button { white-space: nowrap; }
+.nav-label { display: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--signal-dark); background: var(--mist); }
 .nav .btn { margin-left: .5rem; padding: .6rem 1rem; color: #fff; }
 .nav .btn:hover { background: var(--signal-dark); color: #fff; }
@@ -78,7 +84,8 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 
 @media (max-width: 960px) {
   .menu-toggle { display: inline-block; }
-  .nav { display: none; position: absolute; inset: 100% 0 auto 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: .75rem 1.25rem 1.25rem; gap: 0; }
+  .nav { display: none; position: absolute; inset: 100% 0 auto 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: .75rem 1.25rem 5.5rem; gap: 0; max-height: calc(100vh - 4.25rem); max-height: calc(100dvh - 4.25rem); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-label { display: block; padding: .5rem .7rem 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .nav.open { display: flex; }
   .nav-drop ul { position: static; display: block; box-shadow: none; border: 0; padding: 0 0 0 .75rem; }
   .nav-drop > button { display: none; }
@@ -93,6 +100,9 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .hero .btn-ghost { color: #fff; }
 .hero-proof { margin-top: 1.75rem; font-size: .95rem; color: #9ea8b8; max-width: 36rem; }
 .hero-proof strong { color: #e6eaf1; font-weight: 600; }
+.hero-contact { margin: 1rem 0 0; font-size: .98rem; color: #c3cad6; }
+.hero-contact a { color: #fff; font-weight: 600; }
+.hero-contact + .hero-proof { margin-top: 1rem; }
 .player { background: #fff; color: var(--text); border-radius: var(--r-l); padding: 1rem 1rem .5rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 .player-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0 .25rem .6rem; }
 .player-head h2, .player-head h3 { font-size: 1.15rem; margin: 0; }
@@ -185,6 +195,22 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .contact-lines li { padding: .35rem 0; }
 .contact-lines a { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); }
 .contact-lines a:hover { color: var(--glow); }
+.contact-lines span { font-size: .95rem; color: #9ea8b8; }
+/* Układ: nagłówek + kontakt po lewej, formularz po prawej; na telefonie nagłówek → formularz → kontakt */
+.quote-grid { grid-template-areas: "head form" "contact form"; grid-template-rows: auto 1fr; row-gap: 0; }
+.quote-head { grid-area: head; }
+.quote-contact { grid-area: contact; }
+.quote-grid form.qf { grid-area: form; }
+.quote-contact > .lead:first-child { margin-top: .5rem; }
+.quote-proof { color: #e6eaf1; margin-top: 1.5rem; }
+.quote h3 { color: #fff; margin-top: 1.5rem; }
+.quote .ticks li { border-color: rgba(255,255,255,.15); }
+@media (max-width: 860px) {
+  .quote-grid { grid-template-areas: "head" "form" "contact"; grid-template-rows: auto; row-gap: 1.25rem; }
+  /* po dotknięciu „Wyceń” nagłówek sekcji ląduje tuż pod paskiem strony – pola formularza są wyżej na ekranie */
+  #wycena, #quote { scroll-margin-top: -2.75rem; }
+  .quote-head .lead { margin-bottom: 0; }
+}
 form.qf { background: #fff; color: var(--text); border-radius: var(--r-l); padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .qf .full { grid-column: 1 / -1; }
 .qf label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
@@ -194,6 +220,9 @@ form.qf { background: #fff; color: var(--text); border-radius: var(--r-l); paddi
 .qf textarea { min-height: 8rem; resize: vertical; }
 .qf .consent { font-size: .85rem; color: var(--muted); margin: 0; }
 .qf .consent a { color: var(--signal-dark); }
+.qf .hint, .qf .note { font-size: .88rem; color: var(--muted); margin: .3rem 0 0; }
+.qf label + .hint { margin: 0 0 .4rem; }
+.qf .note a { color: var(--signal-dark); }
 .qf .status { margin: 0; font-weight: 600; padding: .85rem 1rem; border-radius: var(--r-s); border-left: 4px solid; }
 .qf .status:empty { display: none; }
 .qf .status:focus { outline: none; }
@@ -246,17 +275,19 @@ form.qf { background: #fff; color: var(--text); border-radius: var(--r-l); paddi
 /* Pasek mobilny */
 .mobile-bar { display: none; }
 @media (max-width: 760px) {
-  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; inset: auto 0 0 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); padding: .55rem; gap: .55rem; box-shadow: 0 -8px 24px -12px rgba(24,32,46,.3); }
-  .mobile-bar .btn { justify-content: center; padding: .75rem .5rem; }
+  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed; inset: auto 0 0 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); padding: .55rem; gap: .55rem; box-shadow: 0 -8px 24px -12px rgba(24,32,46,.3); }
+  .mobile-bar .btn { justify-content: center; padding: .75rem .35rem; font-size: .95rem; gap: .4rem; white-space: nowrap; }
   .mobile-bar .btn-ghost { color: var(--text); }
+  html.at-quote .mobile-bar { display: none; }
 }
+@media (max-width: 380px) { .mobile-bar .btn svg { display: none; } }
 
 /* Zgoda na cookies */
-.consent-bar { position: fixed; z-index: 80; left: 1rem; right: 1rem; bottom: 1rem; max-width: 34rem; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: var(--r-l); padding: 1.1rem 1.25rem; box-shadow: 0 20px 50px -20px rgba(24,32,46,.45); font-size: .95rem; }
-.consent-bar p { margin: 0 0 .8rem; }
-.consent-bar .actions .btn { padding: .6rem 1rem; font-size: .95rem; }
-.consent-bar .btn-ghost { color: var(--text); }
-@media (max-width: 760px) { .consent-bar { bottom: 5rem; } }
+/* Komputer: wąski pasek przy dolnej krawędzi (nie zasłania przycisków kontaktu). Oba przyciski równorzędne. */
+.consent-bar { position: fixed; z-index: 80; left: 0; right: 0; bottom: 0; background: #fff; color: var(--text); border-top: 1px solid var(--line); padding: .6rem 1.25rem; box-shadow: 0 -8px 24px -12px rgba(24,32,46,.3); font-size: .95rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.25rem; }
+.consent-bar[hidden] { display: none; }
+.consent-bar p { margin: 0; }
+.consent-bar .actions .btn { padding: .6rem 1rem; font-size: .95rem; min-height: 44px; white-space: nowrap; }
 
 /* Portfolio wideo */
 .hero .wave-wrap { display: block; }
@@ -291,18 +322,17 @@ form.qf { background: #fff; color: var(--text); border-radius: var(--r-l); paddi
 .player iframe { height: 420px; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: #d5dbe5; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 .linklike:hover { color: var(--glow); }
+/* Telefon: zwarta ramka NAD dolnym paskiem – pasek z przyciskami kontaktu zostaje widoczny */
 @media (max-width: 760px) {
-  .consent-bar { left: .5rem; right: .5rem; bottom: 4.6rem; padding: .75rem .9rem; font-size: .85rem; }
-  .consent-bar p { margin-bottom: .55rem; }
+  .consent-bar { display: block; left: .5rem; right: .5rem; bottom: 4.6rem; border: 1px solid var(--line); border-radius: var(--r-l); padding: .6rem .75rem; font-size: .85rem; }
+  .consent-bar[hidden] { display: none; }
+  .consent-bar p { margin-bottom: .5rem; }
   .consent-bar .actions { flex-wrap: nowrap; }
   .consent-bar .actions .btn { flex: 1; justify-content: center; padding: .55rem .5rem; font-size: .88rem; }
-}
-
-@media (max-width: 760px) {
   html { scroll-padding-bottom: 6rem; }
-  html.consent-open { scroll-padding-bottom: 11rem; }
-  html.consent-open .mobile-bar { display: none; }
-  html.consent-open .consent-bar { bottom: .5rem; }
+  html.consent-open { scroll-padding-bottom: 14rem; }
+  /* przy formularzu dolny pasek znika – baner zjeżdża na dół, żeby nie zasłaniał pól */
+  html.at-quote.consent-open .consent-bar { bottom: .5rem; }
 }
 
 /* Podpowiedź wersji językowej */

@@ -13,11 +13,11 @@ export const services = [
     title: 'Lektor do reklamy radiowej, TV i internetowej – B. Ł. Parda',
     description: 'Lektor do reklamy radiowej, TV i internetowej: niski, ciepły męski głos, ponad 15 lat w radiu. Spot zwykle tego samego lub następnego dnia. Posłuchaj.',
     h1: 'Lektor do reklamy radiowej, telewizyjnej i internetowej',
-    lead: 'Niski, ciepły męski głos, który słuchacz zapamiętuje. Nagrywam spoty po polsku i angielsku dla radia, telewizji, YouTube’a i mediów społecznościowych – od samego głosu po gotową reklamę z muzyką i miksem pod emisję.',
+    lead: 'Niski, ciepły męski głos, który słuchacz zapamiętuje. Nagrywam spoty po polsku i angielsku dla radia, telewizji, YouTube’a i mediów społecznościowych – sam głos albo cała produkcja spotu radiowego: tekst, muzyka i miks pod emisję.',
     proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Nagrywałem m.in. dla Klarny, BIC, BNP Paribas, Allegro, RMF FM i Polskiego Radia. Zwykle oddaję nagranie tego samego lub następnego dnia.',
     intro: `<p>Szukasz lektora do reklamy, który brzmi naturalnie, a nie jak odczytany komunikat? Przez ponad 15 lat przeczytałem tysiące tekstów reklamowych. Nagrywałem dla RMF FM, Radia Eska i Polskiego Radia oraz dla marek takich jak Klarna, BIC, Milka, E. Wedel czy Allegro. Wiem, jak zmieścić komunikat w 30 sekundach i gdzie położyć akcent, żeby nazwa marki i numer telefonu zostały w głowie.</p>`,
     bullets: ['spoty radiowe: ogólnopolskie i lokalne', 'reklamy TV i VOD', 'reklamy na YouTubie, Facebooku, Instagramie i TikToku', 'reklamy w sklepach, galeriach i środkach transportu', 'dubbing reklam zagranicznych i synchronizacja z obrazem', 'wersje 15-, 20-, 30- i 60-sekundowe z jednego tekstu', 'nagrania po polsku i angielsku'],
-    extraTitle: 'Gotowa reklama, nie tylko głos',
+    extraTitle: 'Produkcja spotu radiowego: od tekstu do pliku pod emisję',
     extra: `<p>Jeśli nie masz jeszcze tekstu, pomogę go napisać. Dobiorę muzykę i efekty z licencjonowanej biblioteki, zmiksuję i zmasteruję nagranie tak, żeby brzmiało głośno i czysto na antenie. Dostajesz plik gotowy do wysłania do rozgłośni.</p>
 <h2>Jaki głos do reklamy wybrać?</h2>
 <p>Głos lektora mówi o marce tyle samo co tekst. Zanim wybierzesz lektora do reklamy, zastanów się, co słuchacz ma poczuć:</p>
@@ -27,7 +27,7 @@ export const services = [
 <li><strong>sympatię</strong> – lekki ton z uśmiechem w głosie pasuje do produktów codziennych, jedzenia i marek dla rodzin,</li>
 <li><strong>siłę</strong> – niski, mocny głos dobrze niesie motoryzację, technologię i zwiastuny.</li>
 </ul>
-<p>Mój głos jest niski i ciepły, ale w jednej sesji nagrywam kilka interpretacji tego samego tekstu. Jeśli reklama potrzebuje innej barwy, na przykład głosu kobiecego albo lektora w innym języku, zaproponuję głos z <a href="/bank-glosow/">banku głosów</a>.</p>
+<p>Mój głos jest niski i ciepły, ale w jednej sesji nagrywam kilka interpretacji tego samego tekstu. Jeśli reklama potrzebuje innej barwy głosu albo lektora w innym języku, zaproponuję głos z <a href="/bank-glosow/">banku głosów</a>.</p>
 <h2>Co przesłać do wyceny reklamy</h2>
 <ul>
 <li>gdzie reklama będzie emitowana: radio lokalne lub ogólnopolskie, telewizja, internet, media społecznościowe, sklep,</li>
@@ -178,7 +178,7 @@ export const services = [
     title: 'Bank głosów – lektorzy polscy i zagraniczni | B. Ł. Parda',
     description: 'Bank głosów: dobiorę lektora do briefu – polskiego lub zagranicznego, od angielskiego po fiński. Napisz, czego szukasz, a zaproponuję głosy i wycenę.',
     h1: 'Bank głosów – dobiorę lektora do Twojego projektu',
-    lead: 'Mój niski, ciepły głos nie pasuje do każdego projektu. Gdy potrzebujesz innej barwy albo innego języka, dobiorę głos z banku głosów, z którym współpracuję – lektorów polskich i zagranicznych, od angielskiego po fiński.',
+    lead: 'Potrzebujesz innego głosu niż mój albo nagrania w innym języku? Opisz projekt, a dobiorę lektora z banku głosów, z którym współpracuję – polskiego lub zagranicznego, od angielskiego po fiński. Jeden kontakt zamiast szukania każdego lektora osobno.',
     proof: 'Lektor radiowy i telewizyjny od ponad 15 lat. Głos dobieram do briefu: rodzaju nagrania, odbiorców i języka. Sam nagrywam po polsku i angielsku.',
     intro: `<p>Agencje i firmy często szukają kilku głosów naraz: innego do reklamy, innego do infolinii, wersji w kilku językach. Współpracuję z bankiem głosów, więc nie musisz sam szukać lektorów i porównywać próbek. Opisz projekt, a ja zaproponuję głosy, które do niego pasują.</p>`,
     bulletsTitle: 'W czym pomogę',
@@ -308,6 +308,7 @@ const cennik = '<a href="/cennik/">od czego zależy cena nagrania</a>';
 export const serviceExtra = {
   reklamy: {
     listTitle: 'Lektor do reklamy',
+    mailTopic: 'reklama',
     versusTitle: 'Lektor AI czy człowiek w reklamie?',
     versus: [['Rozpoznawalność', 'Gładki, ale anonimowy głos, który łatwo przeoczyć.', 'Charakter głosu i akcent, które budują rozpoznawalność marki.']],
     more: col('Jak powstaje spot z moim głosem', `<ol>
@@ -317,6 +318,7 @@ export const serviceExtra = {
       <li><strong>Wersje i formaty.</strong> Z jednego nagrania przygotuję wersje 15-, 20-, 30- i 60-sekundowe oraz pliki dla każdej rozgłośni czy platformy.</li>
     </ol>`) + col('Wybrane realizacje reklamowe', ul(['Klarna – spot telewizyjny', 'BIC – reklama telewizyjna', 'Ochnik – kampania „Życie to podróż”', 'iRobot – Roomba Combo j7+ (dubbing postaci)', 'BNP Paribas – Bankowość Premium', 'Wise – nagranie reklamy (film zza kulis)', 'Josera – karmy dla psów', 'Energa Obrót – kampania „Moc równowagi”', 'Sinupret (Bionorica) – reklama leku', 'Qarson – BMW 1 na abonament', 'Refordog, Teng Tools, Jemy Eko, Fiprex', 'spoty dla RMF FM, Radia Eska i Polskiego Radia']) + '<p><a href="/portfolio/#reklamy">Zobacz reklamy w portfolio</a></p>'),
     faqMore: [
+      { q: 'Czy zrobisz cały spot radiowy, a nie tylko nagranie głosu?', a: 'Tak. Pomogę napisać tekst, dobiorę muzykę i efekty z licencjonowanej biblioteki, zmiksuję i zmasteruję spot. Dostajesz plik gotowy do wysłania do rozgłośni.' },
       { q: 'Ile trwa nagranie spotu?', a: 'Popularne spoty oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Gotowa reklama z muzyką i miksem wymaga zwykle trochę więcej czasu – termin podam w wycenie.' },
       { q: 'Jak wybrać lektora do reklamy?', a: 'Posłuchaj próbek w stylu podobnym do Twojej reklamy, nie tylko ogólnego demo. Zapytaj o termin, o to, czy lektor nagra kilka interpretacji, i czy możesz reżyserować nagranie na żywo. Przy wycenie podaj pole eksploatacji i okres emisji – od nich zależy cena.' },
       { q: 'Czy nagrywasz reklamy po angielsku?', a: 'Tak, nagrywam reklamy po polsku i po angielsku. Inne języki zapewniam we współpracy z lektorami zagranicznymi z <a href="/bank-glosow/">banku głosów</a>.' },
@@ -326,6 +328,7 @@ export const serviceExtra = {
   },
   infolinia: {
     listTitle: 'Nagrania na infolinię',
+    mailTopic: 'infolinia',
     versusTitle: 'Syntezator czy lektor na infolinii?',
     versus: [['Pierwszy kontakt z firmą', 'Darmowy generator powitań brzmi jak automat, a klient często dzwoni z problemem.', 'Spokojny, ciepły głos, który obniża napięcie i prowadzi przez menu.']],
     more: col('Od tekstu do pliku na centralę', `<ol>
@@ -342,6 +345,7 @@ export const serviceExtra = {
   },
   elearning: {
     listTitle: 'Lektor e-learning',
+    mailTopic: 'e-learning',
     versusTitle: 'Syntezator czy lektor w szkoleniu?',
     versus: [['Długie słuchanie', 'Monotonia męczy już po kilku minutach modułu.', 'Naturalne tempo i intonacja, które utrzymują uwagę do końca kursu.']],
     more: col('Jak pracuję z kursem', `<ol>
@@ -357,6 +361,7 @@ export const serviceExtra = {
   },
   narracja: {
     listTitle: 'Lektor do filmu',
+    mailTopic: 'film i narracja',
     versusTitle: 'Syntezator czy lektor w filmie?',
     versus: [['Dopasowanie do obrazu', 'Tempo trzeba dopasowywać ręcznie, często kosztem naturalności.', 'Narracja nagrana pod obraz i kod czasowy, z oddechem tam, gdzie scena go potrzebuje.']],
     more: col('Lokalizacja filmów na polski', `<p>Masz film z angielskim lub niemieckim lektorem i potrzebujesz wersji polskiej? Nagram polską narrację zsynchronizowaną z obrazem albo z oryginalnym lektorem – tak, żeby polskie zdania zaczynały się i kończyły w tych samych miejscach.</p>
@@ -368,6 +373,7 @@ export const serviceExtra = {
   },
   dubbing: {
     listTitle: 'Lektor zwiastunów i dubbing',
+    mailTopic: 'dubbing i zwiastuny',
     versusTitle: 'Syntezator czy lektor w zwiastunie i dubbingu?',
     versus: [['Postać i emocja', 'Trudno o charakter postaci i komediowy timing.', 'Głos z charakterem – od pchły w reklamie po narratora kinowego zwiastuna.']],
     more: col('Zwiastuny kinowe', ul(['„Spider-Man: Bez drogi do domu” – polski zwiastun', '„DC Liga Super-Pets” (Warner Bros.) – zwiastun', '„Black Adam” – zwiastun']) + '<p>W zwiastunie liczy się napięcie i tempo – każde zdanie musi trafić w cięcie montażowe.</p>') + col('Dubbing i animacja', ul(['dubbingowana seria reklam – głosy psa, pchły i kleszcza', 'Fiprex DUO – reklamy z postaciami', 'Cartoon Network – LEGO DREAMZzz, Turniej Bakugan, Tech Deck']) + '<p><a href="/portfolio/#zwiastuny">Zobacz zwiastuny i dubbing w portfolio</a></p>'),
@@ -377,6 +383,7 @@ export const serviceExtra = {
   },
   audiobook: {
     listTitle: 'Lektor do audiobooka',
+    mailTopic: 'audiobook',
     versusTitle: 'Syntezator czy lektor w audiobooku?',
     versus: [['Wiele godzin słuchania', 'Po kilkunastu minutach monotonia męczy, a zły akcent wybija z historii.', 'Narracja, która prowadzi przez całą książkę: tempo, pauzy i emocje tam, gdzie wymaga ich tekst.']],
     more: col('Jak powstaje audiobook', `<ol>
@@ -388,6 +395,10 @@ export const serviceExtra = {
   },
   bank: {
     listTitle: 'Bank głosów',
+    mailTopic: 'bank głosów',
+    cta: 'Opisz, jakiego głosu szukasz',
+    quoteHeading: 'Napisz, jakiego głosu szukasz – dobiorę lektora i odpiszę z wyceną',
+    msgPlaceholder: 'np. lektor po niemiecku do filmu firmowego, ok. 2 minut tekstu',
     versusTitle: 'Bank głosów czy generator AI?',
     versusLead: 'Syntezator przeczyta tekst. Prawdziwy lektor go zinterpretuje – tak, żeby słuchacz uwierzył marce.',
     versus: [['Wybór głosu', 'Dziesiątki syntetycznych głosów, które brzmią podobnie.', 'Prawdziwi lektorzy dobrani do briefu, z naturalną interpretacją i akcentem w danym języku.']],

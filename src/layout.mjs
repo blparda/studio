@@ -22,6 +22,19 @@ export const img = (p) => (p.startsWith('http') ? p : abs(p));
 export const telLink = (loc = 'page', label = `Zadzwoń: ${site.phoneShort}`, cls = 'btn btn-ghost') =>
   `<a class="${cls}" href="tel:${site.phoneHref}" data-loc="${loc}">${icon.phone}${label}</a>`;
 
+// Odnośnik e-mail z tematem zależnym od podstrony i krótkim szablonem pytań (nowe linie jako \r\n – tak wymagają programy pocztowe)
+export const mailHref = (topic = '', lang = 'pl') => {
+  if (lang === 'en') return `mailto:${site.email}?subject=${encodeURIComponent('Polish voice-over quote')}`;
+  const body = 'Dzień dobry,\r\nproszę o wycenę nagrania.\r\n\r\nCo nagrywamy i jak długi jest tekst: \r\nGdzie nagranie będzie emitowane: \r\nJak długo będzie emitowane: \r\nNa kiedy potrzebuję plików: \r\n';
+  return `mailto:${site.email}?subject=${encodeURIComponent('Zapytanie o wycenę' + (topic ? ' – ' + topic : ''))}&body=${encodeURIComponent(body)}`;
+};
+// Przycisk e-mail w górnej części stron (na telefonie zastępuje go dolny pasek – klasa hide-bar)
+export const mailLink = (loc, topic = '', label = `Napisz: ${site.email}`, cls = 'btn btn-ghost hide-bar') =>
+  `<a class="${cls}" href="${esc(mailHref(topic))}" data-loc="${loc}">${icon.mail}${label}</a>`;
+// Linia z telefonem pod przyciskami
+export const heroContact = (loc) =>
+  `<p class="hero-contact">Telefon: <a href="tel:${site.phoneHref}" data-loc="${loc}">${site.phone}</a> – odbieram w dni robocze 10:00–21:00. E-mail możesz wysłać o każdej porze.</p>`;
+
 export function bandcamp(album, title = 'Próbki nagrań', lang = 'pl') {
   const en = lang === 'en';
   const a = Object.values(albums).find((x) => x.id === album);
@@ -93,35 +106,66 @@ export const formHidden = (lang = 'pl') =>
     ? `<input type="hidden" name="access_key" value="${site.formKey}"><input type="hidden" name="subject" value="${lang === 'en' ? 'New enquiry from blparda.com (EN)' : 'Nowe zapytanie ze strony blparda.com'}"><input type="hidden" name="from_name" value="blparda.com"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" aria-hidden="true">`
     : '';
 
-export function quoteForm(defaultType = '') {
-  const opts = ['Reklama radiowa / TV / internet', 'Zapowiedzi na infolinię (IVR)', 'E-learning / szkolenie', 'Film / narracja / prezentacja', 'Dubbing / zwiastun', 'Nagranie po angielsku', 'Inne'];
-  return `<form class="qf" data-endpoint="${esc(site.formEndpoint)}" data-mail="${site.email}" data-tel="${site.phoneHref}" data-tel-label="${site.phone}" ${site.formEndpoint ? `action="${esc(site.formEndpoint)}" method="post"` : ''}>
-  <div><label for="f-name">Imię</label><input id="f-name" name="imie" autocomplete="given-name" required></div>
-  <div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+// Lista „Rodzaj nagrania”: wartość (trafia do e-maila i do pomiaru) → krótki napis na ekranie
+const QUOTE_TYPES = [
+  ['', '— wybierz —'],
+  ['Reklama radiowa / TV / internet', 'Reklama / spot'],
+  ['Zapowiedzi na infolinię (IVR)', 'Infolinia (IVR)'],
+  ['E-learning / szkolenie', 'E-learning, szkolenie'],
+  ['Film / narracja / prezentacja', 'Film / narracja'],
+  ['Dubbing / zwiastun', 'Dubbing / zwiastun'],
+  ['Audiobook', 'Audiobook'],
+  ['Nagranie po angielsku', 'Nagranie po angielsku'],
+  ['Bank głosów – inny lektor lub język', 'Inny lektor lub język'],
+  ['Inne', 'Inne'],
+];
+
+// Formularz wyceny: 2 pola wymagane (opis i e-mail). Nazwy pól są częścią pomiaru i e-maila do właściciela – nie zmieniać.
+// UWAGA: żadnych ukrytych pól tekstowych (pułapek) – autouzupełnianie przeglądarki je wypełnia; ochrona przed spamem to checkbox botcheck.
+export function quoteForm(defaultType = '', o = {}) {
+  if (!QUOTE_TYPES.some(([v]) => v === defaultType)) throw new Error(`quoteForm: rodzaj nagrania „${defaultType}” nie występuje na liście QUOTE_TYPES`);
+  const ph = o.placeholder || 'np. spot radiowy 30 s, radio lokalne, emisja przez miesiąc, potrzebny na piątek';
+  return `<form class="qf" data-type="${esc(defaultType)}" data-endpoint="${esc(site.formEndpoint)}" data-mail="${site.email}" data-tel="${site.phoneHref}" data-tel-label="${site.phone}" ${site.formEndpoint ? `action="${esc(site.formEndpoint)}" method="post"` : ''}>
+  <div class="full"><label for="f-msg">Co nagrywamy?</label><p class="hint" id="f-msg-hint">Napisz, co to za nagranie, gdzie i jak długo będzie emitowane oraz na kiedy go potrzebujesz.</p><textarea id="f-msg" name="wiadomosc" aria-describedby="f-msg-hint" placeholder="${esc(ph)}" required></textarea></div>
+  <div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" aria-describedby="f-mail-hint" required><p class="hint" id="f-mail-hint">Na ten adres odpiszę.</p></div>
+  <div><label for="f-name">Imię <span>(opcjonalnie)</span></label><input id="f-name" name="imie" autocomplete="given-name"></div>
   <div><label for="f-tel">Telefon <span>(opcjonalnie)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
-  <div><label for="f-type">Rodzaj nagrania</label><select id="f-type" name="rodzaj">${opts.map((o) => `<option${o === defaultType ? ' selected' : ''}>${o}</option>`).join('')}</select></div>
-  <div><label for="f-use">Gdzie nagranie będzie emitowane? <span>(opcjonalnie)</span></label><input id="f-use" name="pole_eksploatacji" placeholder="np. radio lokalne, YouTube, centrala"></div>
-  <div><label for="f-when">Na kiedy potrzebujesz nagrania? <span>(opcjonalnie)</span></label><input id="f-when" name="termin" placeholder="np. jutro do 12:00"></div>
-  <div class="full"><label for="f-msg">Opis projektu <span>(wystarczy kilka zdań – tekst możesz wkleić, ale nie musisz)</span></label><textarea id="f-msg" name="wiadomosc" required></textarea></div>
+  <div><label for="f-type">Rodzaj nagrania <span>(opcjonalnie)</span></label><select id="f-type" name="rodzaj">${QUOTE_TYPES.map(([v, t]) => `<option value="${esc(v)}"${v === defaultType ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
   ${formHidden('pl')}
-  <p class="consent full">Administratorem danych jest Błażej Łukasz Parda (${site.email}). Dane z formularza przetwarzam, aby odpowiedzieć na zapytanie i przygotować wycenę (art. 6 ust. 1 lit. b RODO). Więcej w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
   <p class="status full" role="status" aria-live="polite" tabindex="-1"></p>
-  <div class="full"><button class="btn btn-primary" type="submit">Wyceń nagranie</button></div>
+  <div class="full"><button class="btn btn-primary" type="submit">Wyślij zapytanie</button></div>
+  <p class="note full">Masz tekst, film albo brief w pliku? Wyślij go e-mailem na <a href="${esc(mailHref(o.topic))}" data-loc="form_note">${site.email}</a> – w formularzu nie da się dodać załącznika.</p>
+  <p class="consent full">Administratorem danych jest Błażej Łukasz Parda (${site.email}). Dane z formularza przetwarzam, aby odpowiedzieć na zapytanie i przygotować wycenę (art. 6 ust. 1 lit. b RODO). Więcej w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
 </form>`;
 }
 
-export function quoteSection(defaultType = '', heading = 'Opisz nagranie, a odpiszę z wyceną i terminem') {
-  return `<section class="quote" id="wycena"><div class="wrap split">
-  <div>
-    <h2>${heading}</h2>
-    <p class="lead">Napisz, co nagrywamy i gdzie nagranie będzie emitowane. Wolisz porozmawiać? Zadzwoń – w dni robocze odbieram w godzinach 10:00–21:00.</p>
-    <ul class="contact-lines">
-      <li>Telefon: <a href="tel:${site.phoneHref}" data-loc="quote">${site.phone}</a></li>
-      <li>E-mail: <a href="mailto:${site.email}?subject=Zapytanie%20o%20nagranie" data-loc="quote">${site.email}</a></li>
-    </ul>
-    <p class="muted" style="color:#9ea8b8">Popularne nagrania oddaję zwykle tego samego lub następnego dnia. Pilne – nawet w ok. 4 godziny w dni robocze. Ceny netto + 23% VAT, wystawiam fakturę VAT.</p>
+// Sekcja wyceny. Kolejność w kodzie: nagłówek → formularz → kontakt i argumenty (na telefonie pola są od razu pod nagłówkiem).
+// o.contact === false – bez powtórzonego telefonu i e-maila (strona /kontakt/); o.term – inny tekst o terminie (bank głosów, audiobooki);
+// o.topic – temat e-maila; o.placeholder – podpowiedź w polu opisu.
+export function quoteSection(defaultType = '', heading = '', o = {}) {
+  const term = o.term
+    ? o.term.charAt(0).toLowerCase() + o.term.slice(1).replace(/\.$/, ',')
+    : 'termin – popularne nagrania oddaję zwykle tego samego lub następnego dnia, pilne nawet w ok. 4 godziny w dni robocze,';
+  return `<section class="quote" id="wycena"><div class="wrap split quote-grid">
+  <div class="quote-head">
+    <h2>${heading || 'Opisz nagranie, a odpiszę z wyceną i terminem'}</h2>
+    <p class="lead">Wystarczy kilka zdań. Tekst możesz wkleić, ale nie musisz.</p>
   </div>
-  ${quoteForm(defaultType)}
+  ${quoteForm(defaultType, o)}
+  <div class="quote-contact">
+    ${o.contact === false ? '' : `<p class="lead">Wolisz inaczej?</p>
+    <ul class="contact-lines">
+      <li>Telefon: <a href="tel:${site.phoneHref}" data-loc="quote">${site.phone}</a> <span>(dni robocze 10:00–21:00)</span></li>
+      <li>E-mail: <a href="${esc(mailHref(o.topic))}" data-loc="quote">${site.email}</a></li>
+    </ul>`}
+    <p class="quote-proof">Mój głos słychać m.in. w zwiastunie „Spider-Man: Bez drogi do domu” oraz w reklamach Klarny, BIC i BNP Paribas.</p>
+    <h3>Co dostaniesz w odpowiedzi</h3>
+    <ul class="ticks">
+      <li>konkretną kwotę netto za Twoje nagranie – dla podanego miejsca i czasu emisji (doliczam 23% VAT, wystawiam fakturę VAT),</li>
+      <li>${term}</li>
+      <li>zasady poprawek – ustalamy je przy wycenie, zanim zaczniemy nagranie.</li>
+    </ul>
+  </div>
 </div></section>`;
 }
 
@@ -145,12 +189,13 @@ function header(path, lang) {
   <a class="brand" href="/" aria-label="blparda – Błażej Łukasz Parda, lektor, strona główna"><span class="logo" aria-hidden="true">blparda<span>_</span></span><small>Błażej Łukasz Parda · lektor</small></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Główna">
-    <div class="nav-drop"><button type="button" aria-expanded="false" aria-controls="nav-uslugi">Usługi</button><ul id="nav-uslugi">${services
+    <div class="nav-drop"><button type="button" aria-expanded="false" aria-controls="nav-uslugi">Usługi</button><span class="nav-label" aria-hidden="true">Usługi</span><ul id="nav-uslugi">${services
       .map((s) => `<li><a href="/${s.slug}/"${cur('/' + s.slug + '/')}>${esc(s.nav)}</a></li>`)
       .join('')}</ul></div>
     <a href="/portfolio/"${cur('/portfolio/')}>Portfolio</a>
     <a href="/cennik/"${cur('/cennik/')}>Cena i wycena</a>
     <a href="/o-mnie/"${cur('/o-mnie/')}>O mnie</a>
+    <a href="/kontakt/"${cur('/kontakt/')}>Kontakt</a>
     <a href="/blog/"${path.startsWith('/blog/') ? ' aria-current="page"' : ''}>Poradnik</a>
     <a href="/en/" hreflang="en" lang="en">EN</a>
     <a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>
@@ -158,7 +203,7 @@ function header(path, lang) {
 </div></header>`;
 }
 
-function footer(lang) {
+function footer(lang, mailTopic = '') {
   const en = lang === 'en';
   const cols = en
     ? `<div><h2>Services</h2><ul><li><a href="/en/#services">Commercials and trailers</a></li><li><a href="/en/#services">E-learning and corporate films</a></li><li><a href="/en/#services">IVR and on-hold messages</a></li><li><a href="/en/#services">Dubbing and localisation</a></li></ul></div>
@@ -170,16 +215,16 @@ function footer(lang) {
     <div>
       <h2>Błażej Łukasz Parda – ${en ? 'Polish voice-over' : 'lektor'}</h2>
       <p>${en ? 'Voice-over for commercials, trailers, e-learning, IVR and corporate films. Remote sessions for clients in Poland and worldwide.' : 'Nagrania lektorskie dla reklam, infolinii, e-learningu, filmów i zwiastunów. Nagrywam zdalnie – dla klientów z całej Polski i z zagranicy.'}</p>
-      <ul><li><a href="tel:${site.phoneHref}" data-loc="footer">${site.phone}</a></li><li><a href="mailto:${site.email}" data-loc="footer">${site.email}</a></li></ul>
+      <ul><li><a href="tel:${site.phoneHref}" data-loc="footer">${site.phone}</a></li><li><a href="mailto:${site.email}?subject=${encodeURIComponent(en ? 'Enquiry from blparda.com' : 'Zapytanie ze strony blparda.com')}" data-loc="footer">${site.email}</a></li></ul>
     </div>
     ${cols}
   </div>
   <div class="legal"><span>© ${new Date().getFullYear()} Błażej Łukasz Parda</span><span><a href="${en ? '/en/privacy/' : '/polityka-prywatnosci/'}">${en ? 'Privacy and cookies' : 'Polityka prywatności i cookies'}</a> · <button type="button" class="linklike" data-consent-open>${en ? 'Cookie settings' : 'Ustawienia cookies'}</button></span></div>
 </div></footer>
-<div class="mobile-bar">${telLink('mobile_bar', en ? 'Call' : 'Zadzwoń')}<a class="btn btn-primary" href="${en ? '#quote' : '#wycena'}">${en ? 'Get a quote' : 'Wyceń'}</a></div>
+<div class="mobile-bar">${telLink('mobile_bar', en ? 'Call' : 'Zadzwoń')}<a class="btn btn-ghost" href="${esc(mailHref(mailTopic, lang))}" data-loc="mobile_bar">${icon.mail}${en ? 'Email' : 'E-mail'}</a><a class="btn btn-primary" href="${en ? '#quote' : '#wycena'}">${en ? 'Get a quote' : 'Wyceń'}</a></div>
 <div class="consent-bar" id="consent" hidden role="dialog" aria-label="${en ? 'Cookies' : 'Pliki cookies'}">
-  <p>${en ? 'With your consent I use Google cookies (Analytics, Ads) for statistics and ad personalisation (remarketing). You can change your choice at any time via “Cookie settings” in the footer.' : 'Za Twoją zgodą używam cookies Google (Analytics, Ads) do statystyk i personalizacji reklam (remarketing). Zgodę zmienisz w każdej chwili w stopce.'} <a href="${en ? '/en/privacy/#cookies' : '/polityka-prywatnosci/#cookies'}">${en ? 'Details' : 'Szczegóły'}</a></p>
-  <div class="actions"><button class="btn btn-primary" data-consent="all">${en ? 'Accept all' : 'Akceptuję wszystkie'}</button><button class="btn btn-primary" data-consent="necessary">${en ? 'Necessary only' : 'Tylko niezbędne'}</button></div>
+  <p>${en ? 'With your consent I use Google cookies for statistics and ad personalisation. You can change your choice in the footer.' : 'Za Twoją zgodą używam cookies Google do statystyk i personalizacji reklam. Zgodę zmienisz w stopce.'} <a href="${en ? '/en/privacy/#cookies' : '/polityka-prywatnosci/#cookies'}">${en ? 'Details' : 'Szczegóły'}</a></p>
+  <div class="actions"><button class="btn btn-dark" type="button" data-consent="all">${en ? 'Accept' : 'Akceptuję'}</button><button class="btn btn-dark" type="button" data-consent="necessary">${en ? 'Necessary only' : 'Tylko niezbędne'}</button></div>
 </div>`;
 }
 
@@ -209,7 +254,7 @@ export const personSchema = () => ({
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
 });
 
-export function page({ path, title, description, body, schema = [], lang = 'pl', ogType = 'website', alt = null, noindex = false }) {
+export function page({ path, title, description, body, schema = [], lang = 'pl', ogType = 'website', alt = null, noindex = false, mailTopic = '' }) {
   const graph = { '@context': 'https://schema.org', '@graph': [orgSchema(), personSchema(), ...schema] };
   const gtm = site.gtm;
   const ads = site.ads;
@@ -257,7 +302,7 @@ ${header(path, lang)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${footer(lang)}
+${footer(lang, mailTopic)}
 <script src="/assets/main.js?v=${V.js}" defer></script>
 ${site.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${site.cfBeacon}"}'></script>` : ''}
 </body>

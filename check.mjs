@@ -67,6 +67,35 @@ for (const f of files) {
   }
 }
 
+// Pliki lokalne, kotwice między stronami, przekierowania, mapa strony, budżet wagi (progi wagi tylko ostrzegają)
+{
+  const html = Object.fromEntries(files.map((f) => ['/' + path.relative(OUT, f).replace(/index\.html$/, ''), fs.readFileSync(f, 'utf8')]));
+  const idsOf = (h) => [...h.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  for (const [rel, h] of Object.entries(html)) {
+    const refs = [...h.matchAll(/(?:src|data-mp4|poster)="(\/[^"]+)"/g)].map((m) => m[1]);
+    for (const m of h.matchAll(/srcset="([^"]+)"/g)) refs.push(...m[1].split(',').map((x) => x.trim().split(' ')[0]).filter((u) => u.startsWith('/')));
+    for (const m of h.matchAll(/<link rel="(?:preload|stylesheet|icon)" href="(\/[^"]+)"/g)) refs.push(m[1]);
+    for (const r of new Set(refs)) if (!exists(r)) errors.push(`${rel}: brak pliku ${r}`);
+    for (const m of h.matchAll(/<button class="video"[^>]*>/g)) if (!/data-(yt|vimeo|mp4)="(?!undefined)[^"]+"/.test(m[0])) errors.push(`${rel}: film bez identyfikatora`);
+    if (/<img (?![^>]*width=)[^>]*>/.test(h)) errors.push(`${rel}: obraz bez width/height (skok układu)`);
+    if (/>undefined<|="undefined"|\[object Object\]/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) errors.push(`${rel}: w HTML jest „undefined” albo [object Object]`);
+    for (const m of h.matchAll(/href="(\/[^"#]*)#([^"]+)"/g)) { const t = html[m[1]]; if (t && !idsOf(t).includes(m[2])) errors.push(`${rel}: kotwica ${m[1]}#${m[2]} nie istnieje`); }
+    const kb = Buffer.byteLength(h) / 1024;
+    if (kb > 70) warns.push(`${rel}: HTML ${kb.toFixed(0)} KB (budżet 70 KB)`);
+  }
+  for (const line of fs.readFileSync(path.join(OUT, '_redirects'), 'utf8').split('\n')) {
+    const r = line.trim().split(/\s+/);
+    if (!r[0] || r[0].startsWith('#') || !r[1] || !r[1].startsWith('/')) continue;
+    const [to, hash] = r[1].split('#');
+    if (!html[to]) errors.push(`_redirects: cel ${r[1]} nie istnieje`);
+    else if (hash && !idsOf(html[to]).includes(hash)) errors.push(`_redirects: kotwica ${r[1]} nie istnieje`);
+  }
+  for (const m of fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/www\.blparda\.com([^<]+)<\/loc>/g)) if (!html[m[1]]) errors.push(`sitemap: ${m[1]} nie istnieje`);
+  const sz = (f) => fs.statSync(path.join(OUT, f)).size / 1024;
+  const crit = sz('assets/style.css') + sz('assets/main.js');
+  if (crit > 50) warns.push(`style.css + main.js = ${crit.toFixed(0)} KB (budżet 50 KB)`);
+}
+
 // Skrypt strony nie może zależeć od elementów, których nie ma w HTML (tak formularz przestałby działać całkowicie)
 {
   const js = fs.readFileSync(path.join(OUT, 'assets/main.js'), 'utf8');

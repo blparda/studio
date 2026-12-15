@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { site } from './src/config.mjs';
 import { serviceExtra, services as servicesBase, clients, homeFaq, works, versus, videos, serviceVideos, videoCats, homeVideos, homeBackstage, pickVideos, finishedFirst } from './src/content.mjs';
-import { formHidden, page, esc, abs, img, telLink, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid, nb } from './src/layout.mjs';
+import { formHidden, page, esc, abs, img, telLink, mailHref, mailLink, heroContact, player, wave, faqHtml, faqSchema, crumbs, quoteSection, strip, videoGrid, nb } from './src/layout.mjs';
 
 // Usługi wzbogacone o unikalne sekcje (content.mjs → serviceExtra)
 const services = servicesBase.map((s) => {
@@ -80,8 +80,9 @@ const studioBlock = `<ul class="ticks">
   <div class="wrap">
     <div>
       <h1>${nb('Nagrania lektorskie z prawdziwym, niskim głosem')}</h1>
-      <p class="lead">${nb('Jestem Błażej Łukasz Parda, lektor radiowy i telewizyjny od ponad 15 lat. Nagrywam reklamy, zapowiedzi na infolinię, e-learning, narracje i zwiastuny – po polsku i angielsku. Zwykle oddaję nagranie tego samego lub następnego dnia, pilne – nawet w ok. 4 godziny w dni robocze.')}</p>
-      <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${telLink('hero')}</div>
+      <p class="lead">${nb('Jestem Błażej Łukasz Parda, lektor radiowy i telewizyjny od ponad 15 lat. Nagrywam dla firm i agencji: reklamy, zapowiedzi na infolinię, e-learning, narracje i zwiastuny – po polsku i angielsku. Zwykle oddaję nagranie tego samego lub następnego dnia, pilne – nawet w ok. 4 godziny w dni robocze.')}</p>
+      <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${mailLink('hero', 'strona główna')}<a class="btn btn-ghost only-m" href="#probki">Posłuchaj dema</a></div>
+      ${heroContact('hero')}
       <p class="hero-proof">Mój głos słychać m.in. w <strong>zwiastunie „Spider-Man: Bez drogi do domu”</strong>, reklamach <strong>Klarny, BIC i BNP Paribas</strong> oraz na antenie <strong>RMF FM i Polskiego Radia</strong>.</p>
     </div>
     ${player(site.albums.portfolio, 'Posłuchaj dema', 'reklamy, narracje, zwiastuny', 'probki')}
@@ -147,9 +148,9 @@ const studioBlock = `<ul class="ticks">
   ${faqHtml(homeFaq)}
 </div></section>
 
-${quoteSection()}
+${quoteSection('', '', { topic: 'strona główna' })}
 `;
-  emit('/', page({ path: '/', title: 'Nagrania lektorskie – Błażej Łukasz Parda, niski męski głos', description: 'Lektor radiowy i TV z niskim, ciepłym męskim głosem. Ponad 15 lat doświadczenia: reklamy, infolinie, e-learning, filmy. Pilne nawet w ok. 4 h (dni robocze).', body, alt: { pl: '/', en: '/en/' }, schema: [faqSchema(homeFaq), { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, alternateName: ['blparda', 'Błażej Parda lektor'], inLanguage: ['pl-PL', 'en'] }] }), { priority: 1.0 });
+  emit('/', page({ path: '/', mailTopic: 'strona główna', title: 'Nagrania lektorskie – Błażej Łukasz Parda, niski męski głos', description: 'Lektor radiowy i TV z niskim, ciepłym męskim głosem. Ponad 15 lat doświadczenia: reklamy, infolinie, e-learning, filmy. Pilne nawet w ok. 4 h (dni robocze).', body, alt: { pl: '/', en: '/en/' }, schema: [faqSchema(homeFaq), { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, alternateName: ['blparda', 'Błażej Parda lektor'], inLanguage: ['pl-PL', 'en'] }] }), { priority: 1.0 });
 }
 
 // ---------- Podstrony usług ----------
@@ -163,7 +164,8 @@ for (const s of services) {
     ${c.html}
     <h1>${nb(esc(s.h1))}</h1>
     <p class="lead">${nb(esc(s.lead))}</p>
-    <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${telLink('service_hero')}<a class="btn btn-ghost only-m" href="#probki">Posłuchaj próbek</a></div>
+    <div class="actions"><a class="btn btn-primary" href="#wycena">${esc(s.cta || 'Wyceń nagranie')}</a><a class="btn btn-ghost only-m" href="#probki">Posłuchaj próbek</a>${mailLink('service_hero', s.mailTopic)}</div>
+    ${heroContact('service_hero')}
     <p class="hero-proof">${esc(s.proof)}${s.key === 'infolinia' ? ' <a style="color:#ffd39a" href="/blog/zapowiedzi-na-infolinie-przyklady/">Zobacz gotowe wzory zapowiedzi</a>' : ''}</p>
   </div>
   ${player(site.albums[s.album], s.playerTitle || 'Posłuchaj próbek', s.key === 'infolinia' ? 'centrala PL i EN' : s.album === 'narracja' ? 'narracja PL i EN' : 'reklamy, narracje, zwiastuny', 'probki')}
@@ -218,10 +220,10 @@ ${relatedList(s.related)}
   <ul class="services">${others.map((o) => `<li><h3><a href="/${o.slug}/">${esc(o.listTitle)}</a></h3><p>${esc(o.listText)}</p><a class="more" href="/${o.slug}/" aria-label="${esc(o.listTitle)}: szczegóły">Szczegóły</a></li>`).join('')}</ul>
 </div></section>
 
-${quoteSection(s.formType)}
+${quoteSection(s.formType, s.quoteHeading, { placeholder: s.msgPlaceholder, topic: s.mailTopic, term: s.termNote })}
 `;
   const serviceSchema = { '@type': 'Service', name: s.h1, serviceType: s.nav, description: s.description, provider: { '@id': abs('/#studio') }, areaServed: [{ '@type': 'Country', name: 'Polska' }, 'Worldwide'], url: abs(p) };
-  emit(p, page({ path: p, title: s.title, description: s.description, body, schema: [c.schema, serviceSchema, faqSchema(s.faq)] }), { priority: 0.9 });
+  emit(p, page({ path: p, title: s.title, description: s.description, mailTopic: s.mailTopic, body, schema: [c.schema, serviceSchema, faqSchema(s.faq)] }), { priority: 0.9 });
 }
 
 // ---------- Portfolio ----------
@@ -233,7 +235,8 @@ ${quoteSection(s.formType)}
   ${c.html}
   <h1>Portfolio lektora: reklamy, filmy i zwiastuny</h1>
   <p class="lead">Wybrane realizacje z moim głosem – tylko niewielka część wszystkich nagrań: reklamy telewizyjne i internetowe, zwiastuny kinowe, dubbing, filmy firmowe i kulisy nagrań w studiu. Do tego próbki audio: spoty, narracje i zapowiedzi na infolinię.</p>
-  <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${telLink('portfolio_hero')}</div>
+  <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${mailLink('portfolio_hero', 'portfolio')}</div>
+  ${heroContact('portfolio_hero')}
 </div></section>
 <nav class="wrap cat-nav" aria-label="Kategorie portfolio"><ul>${videoCats.map((c) => `<li><a href="#${c.key}">${esc(c.title)}</a></li>`).join('')}<li><a href="#audio">Próbki audio</a></li></ul></nav>
 ${videoCats
@@ -251,9 +254,9 @@ ${videoCats
     ${player(site.albums.infolinia, 'Infolinie PL i EN', 'IVR', '', 'pl', 'h3')}
   </div>
 </div></section>
-${quoteSection()}
+${quoteSection('', '', { topic: 'portfolio' })}
 `;
-  emit(p, page({ path: p, title: 'Portfolio lektora – reklamy i filmy | Błażej Łukasz Parda', description: 'Wybrane reklamy i filmy z głosem lektora Błażeja Łukasza Pardy: Klarna, BIC, Spider-Man, DC Liga Super-Pets, Wise, BNP Paribas, Cartoon Network i inne.', body, schema: [c.schema] }), { priority: 0.8 });
+  emit(p, page({ path: p, mailTopic: 'portfolio', title: 'Portfolio lektora – reklamy i filmy | Błażej Łukasz Parda', description: 'Wybrane reklamy i filmy z głosem lektora Błażeja Łukasza Pardy: Klarna, BIC, Spider-Man, DC Liga Super-Pets, Wise, BNP Paribas, Cartoon Network i inne.', body, schema: [c.schema] }), { priority: 0.8 });
 }
 
 // ---------- Cennik ----------
@@ -263,16 +266,21 @@ ${quoteSection()}
   const faq = [
     { q: 'Dlaczego nie ma stałego cennika?', a: 'Ten sam 30-sekundowy tekst może być reklamą w lokalnym radiu przez miesiąc albo spotem w ogólnopolskiej telewizji przez rok. Cena licencji w obu przypadkach jest inna, dlatego wyceniam każde zlecenie indywidualnie.' },
     { q: 'Czy ceny są netto?', a: 'Tak. Do podanych kwot doliczam 23% VAT i wystawiam fakturę VAT. Jeśli zamawiasz jako osoba prywatna, w wycenie podam od razu kwotę brutto.' },
-    { q: 'Ile czeka się na wycenę?', a: 'Wycenę przygotowuję po otrzymaniu informacji o rodzaju nagrania, długości tekstu i polu eksploatacji. Im więcej szczegółów podasz od razu, tym szybciej ją dostaniesz.' },
+    { q: 'Ile czeka się na wycenę?', a: 'Gdy od razu podasz rodzaj nagrania, długość tekstu oraz miejsce i czas emisji, mogę podać kwotę bez dopytywania. W dni robocze pracuję w godzinach 10:00–21:00. Pilna sprawa? Zadzwoń: <a href="tel:' + site.phoneHref + '" data-loc="pricing_faq">' + site.phoneShort + '</a>.' },
     { q: 'Czy płacę za poprawki?', a: 'Zasady poprawek ustalamy przy wycenie, zanim zaczniemy nagranie – wiesz z góry, za co płacisz.' },
+    { q: 'Czy masz stawkę za minutę albo za stronę?', a: 'Przy dłuższych tekstach – szkoleniach, filmach, audiobookach – liczę według stron (strona A4 to 1800 znaków ze spacjami). Przy reklamach liczy się długość spotu w sekundach, a najbardziej to, gdzie i jak długo będzie emitowany. Dlatego nie podaję jednej stawki za minutę – podaję kwotę za konkretne nagranie. Zobacz też: <a href="/lektor-audiobook/">lektor do audiobooka</a>.' },
   ];
   const body = `
-<section class="page-hero"><div class="wrap">
-  ${c.html}
-  <h1>${nb('Ile kosztuje lektor? Jak wyceniam nagrania lektorskie')}</h1>
-  <p class="lead">${nb('Każde nagranie wyceniam indywidualnie – tak, by nie trzeba było przepłacać za licencję, której nie potrzebujesz. Oto, co wpływa na cenę i jak szybko dostać konkretną kwotę.')}</p>
-  <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a>${telLink('pricing_hero')}</div>
-  <p class="hero-proof">Lektor radiowy i telewizyjny od ponad 15 lat · ceny netto + 23% VAT, faktura VAT · zwykle nagranie tego samego lub następnego dnia</p>
+<section class="page-hero"><div class="wrap split" style="align-items:center">
+  <div>
+    ${c.html}
+    <h1>${nb('Ile kosztuje lektor? Jak wyceniam nagrania lektorskie')}</h1>
+    <p class="lead">${nb('Nie mam cennika w tabelce: ten sam 30-sekundowy tekst może być reklamą w lokalnym radiu przez miesiąc albo spotem w ogólnopolskiej telewizji przez rok. Dlatego każde nagranie wyceniam indywidualnie i podaję konkretną kwotę netto. Wystarczą trzy informacje: co nagrywamy i jak długi jest tekst, gdzie nagranie będzie emitowane i jak długo. Tekstu nie musisz wysyłać.')}</p>
+    <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a><a class="btn btn-ghost only-m" href="#probki">Posłuchaj próbek</a>${mailLink('pricing_hero', 'cennik')}</div>
+    ${heroContact('pricing_hero')}
+    <p class="hero-proof">Lektor radiowy i telewizyjny od ponad 15 lat. Mój głos słychać m.in. w zwiastunie „Spider-Man: Bez drogi do domu” oraz w reklamach Klarny, BIC i BNP Paribas. Ceny netto + 23% VAT, faktura VAT.</p>
+  </div>
+  ${player(site.albums.portfolio, 'Posłuchaj dema', 'reklamy, narracje, zwiastuny', 'probki')}
 </div></section>
 
 <section><div class="wrap split">
@@ -291,7 +299,7 @@ ${quoteSection()}
   <div>
     <h2>Co napisać, żeby dostać wycenę od razu</h2>
     <ul class="ticks">
-      <li>Rodzaj nagrania: reklama, infolinia, e-learning, film, zwiastun</li>
+      <li>Rodzaj nagrania: reklama, infolinia, e-learning, film, zwiastun, audiobook</li>
       <li>Gdzie będzie emitowane i jak długo</li>
       <li>Długość: liczba sekund albo przybliżona liczba znaków lub stron</li>
       <li>Język i ewentualnie drugi lektor</li>
@@ -315,9 +323,9 @@ ${quoteSection()}
   <p style="margin-top:1.5rem">Więcej o polach eksploatacji i licencji przeczytasz w poradniku <a href="/blog/ile-kosztuje-lektor/">co składa się na cenę nagrania</a>.</p>
 </div></section>
 
-${quoteSection()}
+${quoteSection('', '', { topic: 'cennik' })}
 `;
-  emit(p, page({ path: p, title: 'Lektor – cena. Ile kosztuje nagranie lektorskie?', description: 'Ile kosztuje lektor? Sprawdź, od czego zależy cena nagrania lektorskiego: pole eksploatacji, długość tekstu i okres licencji. Wycena indywidualna.', body, schema: [c.schema, faqSchema(faq)] }), { priority: 0.8 });
+  emit(p, page({ path: p, mailTopic: 'cennik', title: 'Lektor – cena. Ile kosztuje nagranie lektorskie?', description: 'Ile kosztuje lektor? Sprawdź, od czego zależy cena nagrania lektorskiego: pole eksploatacji, długość tekstu i okres licencji. Wycena indywidualna.', body, schema: [c.schema, faqSchema(faq)] }), { priority: 0.8 });
 }
 
 // ---------- O mnie ----------
@@ -354,9 +362,9 @@ ${quoteSection()}
   <ul>${clients.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 </div></div>
 
-${quoteSection('', 'Porozmawiajmy o Twoim nagraniu')}
+${quoteSection('', 'Porozmawiajmy o Twoim nagraniu', { topic: 'o mnie' })}
 `;
-  emit(p, page({ path: p, title: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny', description: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny z ponad 15-letnim stażem. Studio z mikrofonem Sennheiser MKH 416, nagrania dla marek z całego świata.', body, schema: [c.schema, { '@type': 'ProfilePage', dateModified: isoDate(site.updated), mainEntity: { '@id': abs('/#person') } }] }), { priority: 0.7 });
+  emit(p, page({ path: p, mailTopic: 'o mnie', title: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny', description: 'Błażej Łukasz Parda – lektor radiowy i telewizyjny z ponad 15-letnim stażem. Studio z mikrofonem Sennheiser MKH 416, nagrania dla marek z całego świata.', body, schema: [c.schema, { '@type': 'ProfilePage', dateModified: isoDate(site.updated), mainEntity: { '@id': abs('/#person') } }] }), { priority: 0.7 });
 }
 
 // ---------- Kontakt ----------
@@ -368,11 +376,11 @@ ${quoteSection('', 'Porozmawiajmy o Twoim nagraniu')}
   ${c.html}
   <h1>Zamów nagranie lektorskie – kontakt i wycena</h1>
   <p class="lead">Zadzwoń, napisz albo wypełnij formularz. W dni robocze pracuję w godzinach 10:00–21:00.</p>
-  <div class="actions"><a class="btn btn-primary" href="mailto:${site.email}?subject=Zapytanie%20o%20nagranie" data-loc="contact_hero">Napisz: ${site.email}</a>${telLink('contact_hero', `Zadzwoń: ${site.phone}`)}</div>
+  <div class="actions"><a class="btn btn-primary" href="${esc(mailHref('kontakt'))}" data-loc="contact_hero">Napisz: ${site.email}</a>${telLink('contact_hero', `Zadzwoń: ${site.phone}`)}</div>
 </div></section>
-${quoteSection('', 'Formularz wyceny')}
+${quoteSection('', 'Formularz wyceny', { contact: false, topic: 'kontakt' })}
 `;
-  emit(p, page({ path: p, title: 'Kontakt i wycena nagrania lektorskiego – Błażej Łukasz Parda', description: `Zamów nagranie lektorskie lub zapytaj o wycenę: ${site.email}, tel. ${site.phone}. Pracuję w dni robocze 10–21. Pilne nawet w ok. 4 h.`, body, schema: [c.schema, { '@type': 'ContactPage', url: abs(p) }] }), { priority: 0.7 });
+  emit(p, page({ path: p, mailTopic: 'kontakt', title: 'Kontakt i wycena nagrania lektorskiego – Błażej Łukasz Parda', description: `Zamów nagranie lektorskie lub zapytaj o wycenę: ${site.email}, tel. ${site.phone}. Pracuję w dni robocze 10–21. Pilne nawet w ok. 4 h.`, body, schema: [c.schema, { '@type': 'ContactPage', url: abs(p) }] }), { priority: 0.7 });
 }
 
 // ---------- Blog ----------
@@ -388,9 +396,9 @@ ${quoteSection('', 'Formularz wyceny')}
 <section><div class="wrap narrow">
   <ul class="post-list">${posts.map((x) => `<li><h2><a href="/blog/${x.slug}/">${esc(x.title)}</a></h2><p>${esc(x.excerpt)}</p></li>`).join('')}</ul>
 </div></section>
-${quoteSection()}
+${quoteSection('', '', { topic: 'poradnik' })}
 `;
-  emit(p, page({ path: p, title: 'Poradnik lektorski – teksty, ceny, infolinie – B. Ł. Parda', description: 'Poradniki o nagraniach lektorskich: ile kosztuje lektor, jak napisać spot radiowy, wzory zapowiedzi na infolinię, formaty plików i lektor AI czy człowiek.', body, schema: [c.schema, { '@type': 'ItemList', name: 'Poradnik lektorski', itemListElement: posts.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/blog/${x.slug}/`), name: x.title })) }] }), { priority: 0.6 });
+  emit(p, page({ path: p, mailTopic: 'poradnik', title: 'Poradnik lektorski – teksty, ceny, infolinie – B. Ł. Parda', description: 'Poradniki o nagraniach lektorskich: ile kosztuje lektor, jak napisać spot radiowy, wzory zapowiedzi na infolinię, formaty plików i lektor AI czy człowiek.', body, schema: [c.schema, { '@type': 'ItemList', name: 'Poradnik lektorski', itemListElement: posts.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/blog/${x.slug}/`), name: x.title })) }] }), { priority: 0.6 });
 
   for (const x of posts) {
     const pp = `/blog/${x.slug}/`;
@@ -415,12 +423,12 @@ ${quoteSection()}
   <h2>Czytaj dalej</h2>
   <ul class="post-list">${others.map((o) => `<li><h3><a href="/blog/${o.slug}/">${esc(o.title)}</a></h3><p>${esc(o.excerpt)}</p></li>`).join('')}</ul>
 </div></section>
-${quoteSection()}
+${quoteSection('', '', { topic: 'poradnik' })}
 `;
     const article = { '@type': 'BlogPosting', headline: x.title, description: x.description, datePublished: isoDate(x.date), dateModified: isoDate(x.updated || x.date), inLanguage: 'pl-PL', author: { '@id': abs('/#person') }, publisher: { '@id': abs('/#studio') }, image: img(site.ogImage), mainEntityOfPage: abs(pp), keywords: x.keyword };
     const schema = [cc.schema, article];
     if (x.faq && x.faq.length) schema.push(faqSchema(x.faq));
-    emit(pp, page({ path: pp, title: x.seoTitle || x.title, description: x.description, body, schema, ogType: 'article' }), { priority: 0.6, lastmod: x.updated || x.date });
+    emit(pp, page({ path: pp, mailTopic: 'poradnik', title: x.seoTitle || x.title, description: x.description, body, schema, ogType: 'article' }), { priority: 0.6, lastmod: x.updated || x.date });
   }
 }
 
@@ -461,7 +469,7 @@ ${quoteSection()}
     <div>
       <h1>Polish voice over: a deep, warm, native male voice</h1>
       <p class="lead">I’m Błażej Łukasz Parda, a Polish radio and TV voice actor with over 15 years of experience. Commercials, trailers, e-learning, IVR and narration in Polish (and English) – recorded in my own studio, with live remote direction for agencies and studios worldwide, and usually delivered the same or the next day.</p>
-      <div class="actions"><a class="btn btn-primary" href="#quote">Get a quote</a>${telLink('hero_en', `Call ${site.phone}`)}</div>
+      <div class="actions"><a class="btn btn-primary" href="#quote">Get a quote</a><a class="btn btn-ghost hide-bar" href="${esc(mailHref('', 'en'))}" data-loc="hero_en">Email: ${site.email}</a></div>
       <p class="hero-proof">Polish trailer voice for <strong>“Spider-Man: No Way Home”</strong> and <strong>“DC League of Super&#8209;Pets”</strong> (Warner Bros.). Brands that have used my voice include <strong>Klarna, BIC, BNP Paribas, DHL Express, L’Oréal, Renault Group and Cartoon Network</strong>.</p>
     </div>
     ${player(site.albums.portfolio, 'Polish demo reel', 'commercials, narration, trailers', 'demos', 'en')}
@@ -526,17 +534,19 @@ ${quoteSection()}
   <h2>FAQ</h2>
   ${faqHtml(faq)}
 </div></section>
-<section class="quote" id="quote"><div class="wrap split">
-  <div>
+<section class="quote" id="quote"><div class="wrap split quote-grid">
+  <div class="quote-head">
     <h2>Send me your script – or just a brief</h2>
     <p class="lead">Tell me what we’re recording, where it will be used and when you need it. No final script yet? A short description is enough. I’ll reply with a quote and a delivery time.</p>
+  </div>
+  ${form}
+  <div class="quote-contact">
     <ul class="contact-lines">
       <li>Email: <a href="mailto:${site.email}?subject=Polish%20voice-over%20quote" data-loc="quote_en">${site.email}</a></li>
       <li>Phone: <a href="tel:${site.phoneHref}" data-loc="quote_en">${site.phone}</a></li>
     </ul>
     <p class="muted" style="color:#9ea8b8">Working days 10:00–21:00 Polish time (CET/CEST).</p>
   </div>
-  ${form}
 </div></section>
 `;
   const webPage = { '@type': 'WebPage', '@id': abs('/en/#webpage'), url: abs('/en/'), name: 'Polish Voice Over & Polish Voice Actor', inLanguage: 'en', about: { '@id': abs('/#person') }, isPartOf: { '@id': abs('/#website') } };
