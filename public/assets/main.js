@@ -13,7 +13,7 @@
     err: 'Sorry, the form could not be sent.',
     mailInstead: 'Send this message by email',
     orCall: 'or call',
-    formSubject: 'Enquiry: ',
+    formSubject: 'Enquiry: ', plainSubject: 'Voice-over enquiry',
     noPlayer: 'Player not loading?', seeVideos: 'Watch the videos', videosHref: '/en/#videos',
     mailOpen: 'Opening your email app with a ready-made message. If nothing opens, please email ',
     subject: 'Polish voice-over enquiry: ',
@@ -28,7 +28,7 @@
     err: 'Nie udało się wysłać formularza.',
     mailInstead: 'Wyślij tę wiadomość e-mailem',
     orCall: 'albo zadzwoń:',
-    formSubject: 'Zapytanie: ',
+    formSubject: 'Zapytanie: ', plainSubject: 'Zapytanie o nagranie',
     noPlayer: 'Odtwarzacz się nie wczytał?', seeVideos: 'Zobacz reklamy wideo z moim głosem', videosHref: '/portfolio/#reklamy',
     mailOpen: 'Otwieram program pocztowy z gotową wiadomością. Jeśli się nie otworzył, napisz na ',
     subject: 'Zapytanie o nagranie: ',
@@ -41,9 +41,17 @@
   // Menu mobilne
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
+  // Wysokość menu liczona od jego faktycznej górnej krawędzi – nad nagłówkiem bywa pasek z podpowiedzią języka,
+  // a ostatnia pozycja („Wyceń nagranie”) musi dać się przewinąć nad dolny pasek i baner cookies.
+  function fitMenu() {
+    if (!nav) return;
+    if (!nav.classList.contains('open') || toggle.offsetParent === null) { nav.style.maxHeight = ''; return; }
+    nav.style.maxHeight = Math.max(160, window.innerHeight - nav.getBoundingClientRect().top) + 'px';
+  }
   function closeMenu(focusBack) {
     if (!nav || !nav.classList.contains('open')) return;
     nav.classList.remove('open');
+    fitMenu();
     toggle.setAttribute('aria-expanded', 'false');
     if (focusBack) toggle.focus();
   }
@@ -51,7 +59,9 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fitMenu();
     });
+    window.addEventListener('resize', fitMenu);
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
     // Zamknij menu, gdy fokus (Tab) lub dotknięcie wyjdzie poza nagłówek
     nav.addEventListener('focusout', function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== toggle) closeMenu(false); });
@@ -164,11 +174,12 @@
       e.preventDefault();
       var data = new FormData(form);
       var endpoint = form.getAttribute('data-endpoint');
-      var type = data.get('rodzaj') || T.fallbackType;
+      var kind = data.get('rodzaj');
+      var type = kind || T.fallbackType;
       // Treść awaryjnego e-maila: tylko pola wypełnione przez człowieka (bez klucza i pól technicznych)
       var lines = [];
       data.forEach(function (v, k) { if (T.labels[k] && v) lines.push(T.labels[k] + ': ' + v); });
-      var mailto = 'mailto:' + mail + '?subject=' + encodeURIComponent(T.subject + type) + '&body=' + encodeURIComponent(lines.join('\n').slice(0, 1800));
+      var mailto = 'mailto:' + mail + '?subject=' + encodeURIComponent(kind ? T.subject + kind : T.plainSubject) + '&body=' + encodeURIComponent(lines.join('\r\n').slice(0, 1800));
       if (!endpoint) {
         dl.push({ event: 'form_mailto_open', form_type: type, page: location.pathname });
         window.location.href = mailto;
@@ -182,7 +193,7 @@
       var done = function () { form.removeAttribute('data-busy'); if (btn) { btn.disabled = false; btn.removeAttribute('aria-disabled'); btn.textContent = btnText; } };
       // Temat z rodzajem nagrania i nadawcą oraz strona, z której wysłano zapytanie
       var who = data.get('imie') || data.get('email') || '';
-      data.set('subject', T.formSubject + type + (who ? ' – ' + who : ''));
+      data.set('subject', (kind ? T.formSubject + kind : T.plainSubject) + (who ? ' – ' + who : ''));
       data.append('strona', location.pathname);
       // Sam znacznik wejścia z reklamy – bez identyfikatora kliknięcia
       if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) data.append('z_reklamy', 'tak');

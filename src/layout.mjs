@@ -148,7 +148,7 @@ export function quoteSection(defaultType = '', heading = '', o = {}) {
     : 'termin – popularne nagrania oddaję zwykle tego samego lub następnego dnia, pilne nawet w ok. 4 godziny w dni robocze,';
   return `<section class="quote" id="wycena"><div class="wrap split quote-grid">
   <div class="quote-head">
-    <h2>${heading || 'Opisz nagranie, a odpiszę z wyceną i terminem'}</h2>
+    <h2>${nb(heading || 'Opisz nagranie, a odpiszę z wyceną i terminem')}</h2>
     <p class="lead">Wystarczy kilka zdań. Tekst możesz wkleić, ale nie musisz.</p>
   </div>
   ${quoteForm(defaultType, o)}

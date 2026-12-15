@@ -398,7 +398,7 @@ export const serviceExtra = {
     mailTopic: 'bank głosów',
     cta: 'Opisz, jakiego głosu szukasz',
     quoteHeading: 'Napisz, jakiego głosu szukasz – dobiorę lektora i odpiszę z wyceną',
-    msgPlaceholder: 'np. lektor po niemiecku do filmu firmowego, ok. 2 minut tekstu',
+    msgPlaceholder: 'np. inny głos do spotu 30 s albo film firmowy w innym języku, ok. 2 minut tekstu',
     versusTitle: 'Bank głosów czy generator AI?',
     versusLead: 'Syntezator przeczyta tekst. Prawdziwy lektor go zinterpretuje – tak, żeby słuchacz uwierzył marce.',
     versus: [['Wybór głosu', 'Dziesiątki syntetycznych głosów, które brzmią podobnie.', 'Prawdziwi lektorzy dobrani do briefu, z naturalną interpretacją i akcentem w danym języku.']],

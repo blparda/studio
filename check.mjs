@@ -60,6 +60,8 @@ for (const f of files) {
     if (!/data-tel="\+?\d+"/.test(f) || !/data-mail="[^"]+@[^"]+"/.test(f)) errors.push(`${rel}: formularz bez data-tel/data-mail (komunikaty awaryjne)`);
     // każde ukryte pole inne niż checkbox „botcheck” i pola type=hidden to ryzyko autouzupełniania
     for (const m of f.matchAll(/<(?:div|p|span)[^>]*class="[^"]*\bhp\b[^"]*"[\s\S]*?<\/(?:div|p|span)>/g)) if (/<(?:input(?![^>]*type="checkbox")|textarea|select)/.test(m[0])) errors.push(`${rel}: ukryte pole tekstowe w formularzu (pułapka) – autouzupełnianie może je wypełnić`);
+    for (const m of f.matchAll(/<(?:input|textarea|select)\b[^>]*>/g)) if (!/type="(?:hidden|checkbox)"/.test(m[0]) && (/\shidden(?=[\s>=])/.test(m[0]) || /style="[^"]*(?:display:\s*none|visibility:\s*hidden|left:\s*-\d{3,})/.test(m[0]))) errors.push(`${rel}: pole formularza ukryte atrybutem lub stylem – autouzupełnianie może je wypełnić`);
+    for (const m of f.matchAll(/<(?:div|p|span|label)\b[^>]*(?:\shidden(?=[\s>=])|style="[^"]*(?:display:\s*none|visibility:\s*hidden|left:\s*-\d{3,}))[^>]*>[\s\S]*?<\/(?:div|p|span|label)>/g)) if (/<(?:input(?![^>]*type="(?:checkbox|hidden)")|textarea|select)/.test(m[0])) errors.push(`${rel}: pole formularza w ukrytym elemencie – autouzupełnianie może je wypełnić`);
     for (const m of f.matchAll(/<input[^>]*class="[^"]*\bhp\b[^"]*"[^>]*>/g)) if (!/type="checkbox"/.test(m[0])) errors.push(`${rel}: ukryte pole tekstowe w formularzu (pułapka)`);
     // strona usługi przekazuje rodzaj nagrania – lista musi go zawierać i mieć go wybranego
     const dt = (f.match(/^<form[^>]*data-type="([^"]*)"/) || [])[1];

@@ -560,7 +560,7 @@ ${quoteSection('', '', { topic: 'poradnik' })}
 <section class="page-hero"><div class="wrap narrow"><h1>Privacy and cookie policy</h1></div></section>
 <section><div class="wrap narrow"><div class="prose">
   <h2>Data controller</h2>
-  <p>The controller of your personal data is Błażej Łukasz Parda, a sole trader providing voice-over recordings. Contact: <a href="mailto:${site.email}">${site.email}</a>, phone ${site.phone}.</p>
+  <p>The controller of your personal data is Błażej Łukasz Parda, a sole trader providing voice-over recordings. Contact: <a href="mailto:${site.email}" data-loc="privacy">${site.email}</a>, phone ${site.phone}.</p>
   <h2>What data, why and on what legal basis</h2>
   <ul>
     <li><strong>Enquiries and quotes</strong> (form, email, phone): name, email, phone number and the content of your message – to reply and prepare a quote (Art. 6(1)(b) GDPR).</li>
@@ -580,7 +580,7 @@ ${quoteSection('', '', { topic: 'poradnik' })}
   <p><strong>You can change or withdraw your consent at any time</strong> by clicking “Cookie settings” in the footer. Withdrawing consent does not affect the lawfulness of processing carried out before the withdrawal.</p>
   <p>Audio samples are played (after you click) in the Bandcamp player, and videos in the YouTube and Vimeo players. Video thumbnails are loaded from YouTube (Google) and Vimeo servers. These services may process your IP address under their own privacy policies.</p>
   <h2>Your rights</h2>
-  <p>You have the right to access, rectify and erase your data, to restrict processing, to data portability, to object and to withdraw consent. You may also lodge a complaint with the President of the Personal Data Protection Office (UODO, Poland) or the data protection authority in your country. For any data protection matters, email <a href="mailto:${site.email}">${site.email}</a>.</p>
+  <p>You have the right to access, rectify and erase your data, to restrict processing, to data portability, to object and to withdraw consent. You may also lodge a complaint with the President of the Personal Data Protection Office (UODO, Poland) or the data protection authority in your country. For any data protection matters, email <a href="mailto:${site.email}" data-loc="privacy">${site.email}</a>.</p>
   <p lang="pl"><a href="/polityka-prywatnosci/" hreflang="pl">Wersja polska</a></p>
 </div></div></section>`;
   emit(p, page({ path: p, lang: 'en', title: 'Privacy and cookie policy | Błażej Łukasz Parda', description: 'How personal data and cookies are processed on the website of Polish voice actor Błażej Łukasz Parda.', body, noindex: true }), { skipSitemap: true });
@@ -593,7 +593,7 @@ ${quoteSection('', '', { topic: 'poradnik' })}
 <section class="page-hero"><div class="wrap narrow"><h1>Polityka prywatności i plików cookies</h1></div></section>
 <section><div class="wrap narrow"><div class="prose">
   <h2>Administrator danych</h2>
-  <p>Administratorem danych osobowych jest Błażej Łukasz Parda, prowadzący działalność gospodarczą w zakresie nagrań lektorskich. Kontakt: <a href="mailto:${site.email}">${site.email}</a>, tel. ${site.phone}.</p>
+  <p>Administratorem danych osobowych jest Błażej Łukasz Parda, prowadzący działalność gospodarczą w zakresie nagrań lektorskich. Kontakt: <a href="mailto:${site.email}" data-loc="privacy">${site.email}</a>, tel. ${site.phone}.</p>
   <h2>Jakie dane, w jakim celu i na jakiej podstawie</h2>
   <ul>
     <li><strong>Zapytania i wyceny</strong> (formularz, e-mail, telefon): imię, e-mail, telefon i treść wiadomości – aby odpowiedzieć i przygotować wycenę (art. 6 ust. 1 lit. b RODO).</li>
@@ -614,7 +614,7 @@ ${quoteSection('', '', { topic: 'poradnik' })}
   <p>Próbki nagrań odtwarzane są (po kliknięciu) w odtwarzaczu serwisu Bandcamp, a filmy – w odtwarzaczach YouTube i Vimeo. Miniatury filmów wyświetlane są z serwerów YouTube (Google) i Vimeo. Te serwisy mogą przetwarzać Twój adres IP zgodnie z własnymi politykami prywatności.</p>
   <p lang="en"><a href="/en/privacy/" hreflang="en">English version</a></p>
   <h2>Twoje prawa</h2>
-  <p>Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, wniesienia sprzeciwu oraz cofnięcia zgody. Przysługuje Ci też skarga do Prezesa Urzędu Ochrony Danych Osobowych. W sprawach danych osobowych napisz na <a href="mailto:${site.email}">${site.email}</a>.</p>
+  <p>Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, wniesienia sprzeciwu oraz cofnięcia zgody. Przysługuje Ci też skarga do Prezesa Urzędu Ochrony Danych Osobowych. W sprawach danych osobowych napisz na <a href="mailto:${site.email}" data-loc="privacy">${site.email}</a>.</p>
 </div></div></section>`;
   emit(p, page({ path: p, title: 'Polityka prywatności i cookies | Błażej Łukasz Parda – lektor', description: 'Zasady przetwarzania danych osobowych i plików cookies na stronie lektora Błażeja Łukasza Pardy.', body, noindex: true }), { skipSitemap: true });
 }
