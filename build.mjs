@@ -442,7 +442,7 @@ ${quoteSection()}
   const noEn = enVideos.filter((v) => !v.titleEn).map((v) => v.yt || v.vimeo || v.id);
   if (noEn.length) console.warn('EN: brak titleEn dla filmów: ' + noEn.join(', '));
   const opts = ['Commercial (radio / TV / online)', 'Complete radio ad (script, music, mix)', 'Trailer / promo', 'E-learning / corporate film', 'IVR / on-hold messages', 'Dubbing / localisation', 'English voice-over', 'Other'];
-  const form = `<form class="qf" data-endpoint="${esc(site.formEndpoint)}" data-mail="${site.email}" ${site.formEndpoint ? `action="${esc(site.formEndpoint)}" method="post"` : ''}>
+  const form = `<form class="qf" data-endpoint="${esc(site.formEndpoint)}" data-mail="${site.email}" data-tel="${site.phoneHref}" data-tel-label="${site.phone}" ${site.formEndpoint ? `action="${esc(site.formEndpoint)}" method="post"` : ''}>
   <div><label for="e-name">Name</label><input id="e-name" name="imie" autocomplete="name" required></div>
   <div><label for="e-mail">Email</label><input id="e-mail" name="email" type="email" autocomplete="email" required></div>
   <div><label for="e-tel">Phone <span>(optional)</span></label><input id="e-tel" name="telefon" type="tel" autocomplete="tel"></div>
@@ -451,10 +451,9 @@ ${quoteSection()}
   <div class="full"><label for="e-use">Usage <span>(e.g. online ads in Poland, 12 months)</span></label><input id="e-use" name="pole_eksploatacji"></div>
   <div class="full"><label for="e-msg">Script or project description <span>(a short brief is enough)</span></label><textarea id="e-msg" name="wiadomosc" required></textarea></div>
   ${formHidden('en')}
-  <div class="hp" aria-hidden="true"><label for="e-www">Website</label><input id="e-www" name="firma_www" tabindex="-1" autocomplete="off"></div>
   <p class="consent full">Błażej Łukasz Parda (${site.email}) is the data controller. I use the details you enter only to reply to your enquiry and prepare a quote (Art. 6(1)(b) GDPR). See the <a href="/en/privacy/">privacy policy</a>.</p>
+  <p class="status full" role="status" aria-live="polite" tabindex="-1"></p>
   <div class="full"><button class="btn btn-primary" type="submit">Request a quote</button></div>
-  <p class="status full" role="status" aria-live="polite"></p>
 </form>`;
   const body = `
 <section class="hero">

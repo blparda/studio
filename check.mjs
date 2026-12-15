@@ -46,6 +46,34 @@ for (const f of files) {
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (dup.length) errors.push(`${rel}: zduplikowane id ${[...new Set(dup)].join(', ')}`);
   for (const m of h.matchAll(/href="#([^"]+)"/g)) if (!ids.includes(m[1])) errors.push(`${rel}: kotwica #${m[1]} nie istnieje`);
+
+  // Formularz wyceny – jedyna konwersja główna. 15.12.2026: ukryte pole tekstowe (pułapka na spam) było wypełniane
+  // przez autouzupełnianie Chrome i zapytania przepadały bez komunikatu. Te testy mają złapać taki błąd przed publikacją.
+  const forms = [...h.matchAll(/<form class="qf"[\s\S]*?<\/form>/g)].map((m) => m[0]);
+  if (!forms.length && !/href="\/(kontakt\/#wycena|en\/#quote)"/.test(h)) errors.push(`${rel}: brak formularza i brak przycisku do formularza`);
+  if (/firma_www/.test(h)) errors.push(`${rel}: wróciło pole-pułapka firma_www`);
+  for (const f of forms) {
+    if (!/action="https:\/\/api\.web3forms\.com\/submit" method="post"/.test(f)) errors.push(`${rel}: formularz bez action/method (nie zadziała bez JS)`);
+    if (!/name="access_key" value="[0-9a-f-]{36}"/.test(f)) errors.push(`${rel}: formularz bez klucza Web3Forms`);
+    if (!/name="email" type="email"[^>]*required/.test(f)) errors.push(`${rel}: pole e-mail bez type=email/required`);
+    if (!/type="submit"/.test(f) || !/class="status/.test(f)) errors.push(`${rel}: formularz bez przycisku lub miejsca na komunikat`);
+    if (!/data-tel="\+?\d+"/.test(f) || !/data-mail="[^"]+@[^"]+"/.test(f)) errors.push(`${rel}: formularz bez data-tel/data-mail (komunikaty awaryjne)`);
+    // każde ukryte pole inne niż checkbox „botcheck” i pola type=hidden to ryzyko autouzupełniania
+    for (const m of f.matchAll(/<(?:div|p|span)[^>]*class="[^"]*\bhp\b[^"]*"[\s\S]*?<\/(?:div|p|span)>/g)) if (/<(?:input(?![^>]*type="checkbox")|textarea|select)/.test(m[0])) errors.push(`${rel}: ukryte pole tekstowe w formularzu (pułapka) – autouzupełnianie może je wypełnić`);
+    for (const m of f.matchAll(/<input[^>]*class="[^"]*\bhp\b[^"]*"[^>]*>/g)) if (!/type="checkbox"/.test(m[0])) errors.push(`${rel}: ukryte pole tekstowe w formularzu (pułapka)`);
+    // strona usługi przekazuje rodzaj nagrania – lista musi go zawierać i mieć go wybranego
+    const dt = (f.match(/^<form[^>]*data-type="([^"]*)"/) || [])[1];
+    if (dt && !f.includes(`<option value="${dt}" selected>`)) errors.push(`${rel}: „Rodzaj nagrania” nie ma wybranej opcji „${dt}”`);
+  }
+}
+
+// Skrypt strony nie może zależeć od elementów, których nie ma w HTML (tak formularz przestałby działać całkowicie)
+{
+  const js = fs.readFileSync(path.join(OUT, 'assets/main.js'), 'utf8');
+  const home = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
+  if (/firma_www|\.hp input/.test(js)) errors.push('main.js: odwołanie do usuniętego pola-pułapki');
+  for (const [needle, re] of [["'.menu-toggle'", /class="menu-toggle"/], ["getElementById('consent')", / id="consent"/], ["getElementById('nav')", / id="nav"/], ["'.status'", /class="status/], ["'form.qf'", /<form class="qf"/], ["'[type=submit]'", /type="submit"/], ["'data-tel'", / data-tel="/], ["getElementById('wycena')", / id="wycena"/]])
+    if (js.includes(needle) && !re.test(home)) errors.push(`main.js używa ${needle}, a na stronie głównej tego nie ma`);
 }
 
 console.log(`Sprawdzono ${files.length} plików HTML.`);

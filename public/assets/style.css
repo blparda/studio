@@ -194,7 +194,13 @@ form.qf { background: #fff; color: var(--text); border-radius: var(--r-l); paddi
 .qf textarea { min-height: 8rem; resize: vertical; }
 .qf .consent { font-size: .85rem; color: var(--muted); margin: 0; }
 .qf .consent a { color: var(--signal-dark); }
-.qf .status { margin: 0; font-weight: 600; }
+.qf .status { margin: 0; font-weight: 600; padding: .85rem 1rem; border-radius: var(--r-s); border-left: 4px solid; }
+.qf .status:empty { display: none; }
+.qf .status:focus { outline: none; }
+.qf .status.ok { background: #e8f5ec; border-color: #1e7b3c; }
+.qf .status.err { background: #fdecea; border-color: var(--signal-dark); }
+.qf .status a { color: var(--signal-dark); }
+.qf.sent > :not(.status) { display: none; }
 .hp { position: absolute; left: -5000px; }
 @media (max-width: 600px) { form.qf { grid-template-columns: 1fr; } }
 
@@ -280,6 +286,8 @@ form.qf { background: #fff; color: var(--text); border-radius: var(--r-l); paddi
 .tracks { margin: .75rem 0 .25rem; padding: 0 0 0 1.6rem; font-size: .93rem; color: var(--muted); }
 .tracks li { padding: .28rem 0; border-bottom: 1px solid var(--line); }
 .tracks li.more { list-style: none; border: 0; margin-left: -1.6rem; font-style: italic; }
+.audio-help { font-size: .88rem; color: var(--muted); margin: .5rem .25rem; }
+.audio-help a { color: var(--signal-dark); }
 .player iframe { height: 420px; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: #d5dbe5; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 .linklike:hover { color: var(--glow); }
