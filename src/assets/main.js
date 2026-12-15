@@ -8,7 +8,7 @@
   var T = EN ? {
     sending: 'Sending…',
     okTitle: 'Thank you – your enquiry has been sent.',
-    okText: 'I’ll reply with a quote and delivery time. Urgent? Call',
+    okText: 'I’ll reply with a quote and delivery time – on working days often within the hour. Urgent? Call',
     okHours: '(working days 10:00–21:00 Polish time).',
     err: 'Sorry, the form could not be sent.',
     mailInstead: 'Send this message by email',
@@ -23,7 +23,7 @@
   } : {
     sending: 'Wysyłam…',
     okTitle: 'Dziękuję, zapytanie zostało wysłane.',
-    okText: 'Odpiszę z wyceną i terminem. Pilne? Zadzwoń:',
+    okText: 'Odpiszę z wyceną i terminem – w dni robocze często jeszcze w tej samej godzinie. Pilne? Zadzwoń:',
     okHours: '(dni robocze 10:00–21:00).',
     err: 'Nie udało się wysłać formularza.',
     mailInstead: 'Wyślij tę wiadomość e-mailem',

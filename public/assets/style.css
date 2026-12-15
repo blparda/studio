@@ -222,6 +222,8 @@ form.qf { background: #fff; color: var(--text); border-radius: var(--r-l); paddi
 .qf textarea { min-height: 8rem; resize: vertical; }
 .qf .consent { font-size: .85rem; color: var(--muted); margin: 0; }
 .qf .consent a { color: var(--signal-dark); }
+.qf .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.qf .reply-time { margin: 0; font-size: .92rem; color: var(--muted); flex: 1 1 14rem; }
 .qf .hint, .qf .note { font-size: .88rem; color: var(--muted); margin: .3rem 0 0; }
 .qf label + .hint { margin: 0 0 .4rem; }
 .qf .note a { color: var(--signal-dark); }

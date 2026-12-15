@@ -98,6 +98,9 @@ for (const f of files) {
   if (crit > 50) warns.push(`style.css + main.js = ${crit.toFixed(0)} KB (budżet 50 KB)`);
 }
 
+// Decyzja właściciela 15.12.2026: na stronie nie ma wzmianek o VAT ani o cenach netto/brutto – tylko „wystawiam fakturę”
+for (const f of files) { const t = fs.readFileSync(f, 'utf8'); const m = t.match(/\bVAT\b|\bnetto\b|\bbrutto\b|excluding tax|\bnet price/i); if (m) errors.push(`/${path.relative(OUT, f)}: wzmianka „${m[0]}” – o VAT, netto i brutto nie piszemy`); }
+
 // Skrypt strony nie może zależeć od elementów, których nie ma w HTML (tak formularz przestałby działać całkowicie)
 {
   const js = fs.readFileSync(path.join(OUT, 'assets/main.js'), 'utf8');

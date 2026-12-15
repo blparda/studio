@@ -133,7 +133,7 @@ export function quoteForm(defaultType = '', o = {}) {
   <div><label for="f-type">Rodzaj nagrania <span>(opcjonalnie)</span></label><select id="f-type" name="rodzaj">${QUOTE_TYPES.map(([v, t]) => `<option value="${esc(v)}"${v === defaultType ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
   ${formHidden('pl')}
   <p class="status full" role="status" aria-live="polite" tabindex="-1"></p>
-  <div class="full"><button class="btn btn-primary" type="submit">Wyślij zapytanie</button></div>
+  <div class="full submit-row"><button class="btn btn-primary" type="submit">Wyślij zapytanie</button><p class="reply-time">W dni robocze często odpisuję jeszcze w tej samej godzinie.</p></div>
   <p class="note full">Masz tekst, film albo brief w pliku? Wyślij go e-mailem na <a href="${esc(mailHref(o.topic))}" data-loc="form_note">${site.email}</a> – w formularzu nie da się dodać załącznika.</p>
   <p class="consent full">Administratorem danych jest Błażej Łukasz Parda (${site.email}). Dane z formularza przetwarzam, aby odpowiedzieć na zapytanie i przygotować wycenę (art. 6 ust. 1 lit. b RODO). Więcej w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
 </form>`;
@@ -161,7 +161,7 @@ export function quoteSection(defaultType = '', heading = '', o = {}) {
     <p class="quote-proof">Mój głos słychać m.in. w zwiastunie „Spider-Man: Bez drogi do domu” oraz w reklamach Klarny, BIC i BNP Paribas.</p>
     <h3>Co dostaniesz w odpowiedzi</h3>
     <ul class="ticks">
-      <li>konkretną kwotę netto za Twoje nagranie – dla podanego miejsca i czasu emisji (doliczam 23% VAT, wystawiam fakturę VAT),</li>
+      <li>konkretną kwotę za Twoje nagranie – dla podanego miejsca i czasu emisji (wystawiam fakturę),</li>
       <li>${term}</li>
       <li>zasady poprawek – ustalamy je przy wycenie, zanim zaczniemy nagranie.</li>
     </ul>

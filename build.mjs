@@ -51,7 +51,7 @@ const relatedList = (slugs) => {
 
 const steps = `<ol class="steps">
   <li><h3>Wyślij tekst lub opisz projekt</h3><p>Przez formularz, e-mail albo telefon. Do wyceny tekst nie jest obowiązkowy.</p></li>
-  <li><h3>Dostajesz wycenę</h3><p>Cena zależy od pola eksploatacji, długości tekstu i okresu licencji. Ceny netto + 23% VAT, wystawiam fakturę VAT.</p></li>
+  <li><h3>Dostajesz wycenę</h3><p>W dni robocze często odpisuję jeszcze w tej samej godzinie. Cena zależy od pola eksploatacji, długości tekstu i okresu licencji. Wystawiam fakturę.</p></li>
   <li><h3>Nagrywam</h3><p>Samodzielnie albo z Tobą na łączu – przez Source-Connect, Cleanfeed lub SessionLinkPRO.</p></li>
   <li><h3>Odbierasz gotowe pliki</h3><p>Zwykle tego samego lub następnego dnia, w formacie, którego potrzebujesz.</p></li>
 </ol>`;
@@ -265,8 +265,8 @@ ${quoteSection('', '', { topic: 'portfolio' })}
   const c = crumbs([{ name: 'Strona główna', path: '/' }, { name: 'Cena i wycena', path: p }]);
   const faq = [
     { q: 'Dlaczego nie ma stałego cennika?', a: 'Ten sam 30-sekundowy tekst może być reklamą w lokalnym radiu przez miesiąc albo spotem w ogólnopolskiej telewizji przez rok. Cena licencji w obu przypadkach jest inna, dlatego wyceniam każde zlecenie indywidualnie.' },
-    { q: 'Czy ceny są netto?', a: 'Tak. Do podanych kwot doliczam 23% VAT i wystawiam fakturę VAT. Jeśli zamawiasz jako osoba prywatna, w wycenie podam od razu kwotę brutto.' },
-    { q: 'Ile czeka się na wycenę?', a: 'Gdy od razu podasz rodzaj nagrania, długość tekstu oraz miejsce i czas emisji, mogę podać kwotę bez dopytywania. W dni robocze pracuję w godzinach 10:00–21:00. Pilna sprawa? Zadzwoń: <a href="tel:' + site.phoneHref + '" data-loc="pricing_faq">' + site.phoneShort + '</a>.' },
+    { q: 'Czy wystawiasz fakturę?', a: 'Tak, wystawiam fakturę.' },
+    { q: 'Ile czeka się na wycenę?', a: 'W dni robocze (pracuję w godzinach 10:00–21:00) często odpisuję jeszcze w tej samej godzinie. Gdy od razu podasz rodzaj nagrania, długość tekstu oraz miejsce i czas emisji, mogę podać kwotę bez dopytywania. Pilna sprawa? Zadzwoń: <a href="tel:' + site.phoneHref + '" data-loc="pricing_faq">' + site.phoneShort + '</a>.' },
     { q: 'Czy płacę za poprawki?', a: 'Zasady poprawek ustalamy przy wycenie, zanim zaczniemy nagranie – wiesz z góry, za co płacisz.' },
     { q: 'Czy masz stawkę za minutę albo za stronę?', a: 'Przy dłuższych tekstach – szkoleniach, filmach, audiobookach – liczę według stron (strona A4 to 1800 znaków ze spacjami). Przy reklamach liczy się długość spotu w sekundach, a najbardziej to, gdzie i jak długo będzie emitowany. Dlatego nie podaję jednej stawki za minutę – podaję kwotę za konkretne nagranie. Zobacz też: <a href="/lektor-audiobook/">lektor do audiobooka</a>.' },
   ];
@@ -275,10 +275,10 @@ ${quoteSection('', '', { topic: 'portfolio' })}
   <div>
     ${c.html}
     <h1>${nb('Ile kosztuje lektor? Jak wyceniam nagrania lektorskie')}</h1>
-    <p class="lead">${nb('Nie mam cennika w tabelce: ten sam 30-sekundowy tekst może być reklamą w lokalnym radiu przez miesiąc albo spotem w ogólnopolskiej telewizji przez rok. Dlatego każde nagranie wyceniam indywidualnie i podaję konkretną kwotę netto. Wystarczą trzy informacje: co nagrywamy i jak długi jest tekst, gdzie nagranie będzie emitowane i jak długo. Tekstu nie musisz wysyłać.')}</p>
+    <p class="lead">${nb('Nie mam cennika w tabelce: ten sam 30-sekundowy tekst może być reklamą w lokalnym radiu przez miesiąc albo spotem w ogólnopolskiej telewizji przez rok. Dlatego każde nagranie wyceniam indywidualnie i podaję konkretną kwotę. Wystarczą trzy informacje: co nagrywamy i jak długi jest tekst, gdzie nagranie będzie emitowane i jak długo. Tekstu nie musisz wysyłać.')}</p>
     <div class="actions"><a class="btn btn-primary" href="#wycena">Wyceń nagranie</a><a class="btn btn-ghost only-m" href="#probki">Posłuchaj próbek</a>${mailLink('pricing_hero', 'cennik')}</div>
     ${heroContact('pricing_hero')}
-    <p class="hero-proof">Lektor radiowy i telewizyjny od ponad 15 lat. Mój głos słychać m.in. w zwiastunie „Spider-Man: Bez drogi do domu” oraz w reklamach Klarny, BIC i BNP Paribas. Ceny netto + 23% VAT, faktura VAT.</p>
+    <p class="hero-proof">Lektor radiowy i telewizyjny od ponad 15 lat. Mój głos słychać m.in. w zwiastunie „Spider-Man: Bez drogi do domu” oraz w reklamach Klarny, BIC i BNP Paribas. Wystawiam fakturę.</p>
   </div>
   ${player(site.albums.portfolio, 'Posłuchaj dema', 'reklamy, narracje, zwiastuny', 'probki')}
 </div></section>
@@ -294,7 +294,7 @@ ${quoteSection('', '', { topic: 'portfolio' })}
     <p>Jak długo nagranie będzie emitowane: kampania miesięczna, roczna czy dłuższa (np. infolinia lub kurs e-learningowy).</p>
     <h3>4. Język</h3>
     <p>Sam nagrywam po polsku i angielsku. Przy innych językach pracuję z lektorami zagranicznymi i cena zależy od wybranego głosu.</p>
-    <div class="callout"><p><strong>Wszystkie ceny podaję netto</strong> – doliczam 23% VAT i wystawiam fakturę VAT. Jeśli zamawiasz jako osoba prywatna, w wycenie podam od razu kwotę brutto. Wysłanie tekstu do wyceny nie jest obowiązkowe.</p></div>
+    <div class="callout"><p><strong>Wysłanie tekstu do wyceny nie jest obowiązkowe.</strong> Za nagranie wystawiam fakturę.</p></div>
   </div>
   <div>
     <h2>Co napisać, żeby dostać wycenę od razu</h2>
@@ -439,7 +439,7 @@ ${quoteSection('', '', { topic: 'poradnik' })}
     { q: 'How fast can you deliver?', a: 'Most standard jobs are delivered the same day or the next day. Rush jobs can be ready in about 4 hours on working days (10:00–21:00 Polish time, CET/CEST).' },
     { q: 'Do I need a final script to get a quote?', a: 'No. Just tell me what we’re recording, roughly how long the script is and where it will be used.' },
     { q: 'Can I direct the session remotely?', a: 'Yes. I work with Source-Connect, Cleanfeed and SessionLinkPRO, so you hear the session live in studio quality and can give direction in real time.' },
-    { q: 'How do you price a job?', a: 'It depends on usage (online, social media, radio, TV, in-store, IVR, internal training), script length and licence period – and, for other languages, on the voice. Send me the details and I’ll reply with a quote. Prices are quoted net (excluding VAT).' },
+    { q: 'How do you price a job?', a: 'It depends on usage (online, social media, radio, TV, in-store, IVR, internal training), script length and licence period – and, for other languages, on the voice. Send me the details and I’ll reply with a quote. I issue an invoice.' },
     { q: 'Can you sync Polish narration to an existing English or German video?', a: 'Yes. I can localise your video and sync the Polish voice to the picture or to the original voice-over.' },
     { q: 'Can you provide voices in other languages?', a: 'I record in Polish and English myself. For other languages – from German to Finnish – I work with a network of native voice actors and cast the right voice for your brief.' },
     { q: 'Can you produce a complete radio ad?', a: 'Yes. I can help with the script, add music and sound effects from a licensed library, and deliver a mixed and mastered spot ready for broadcast.' },
@@ -461,7 +461,7 @@ ${quoteSection('', '', { topic: 'poradnik' })}
   ${formHidden('en')}
   <p class="consent full">Błażej Łukasz Parda (${site.email}) is the data controller. I use the details you enter only to reply to your enquiry and prepare a quote (Art. 6(1)(b) GDPR). See the <a href="/en/privacy/">privacy policy</a>.</p>
   <p class="status full" role="status" aria-live="polite" tabindex="-1"></p>
-  <div class="full"><button class="btn btn-primary" type="submit">Request a quote</button></div>
+  <div class="full submit-row"><button class="btn btn-primary" type="submit">Request a quote</button><p class="reply-time">On working days I often reply within the hour.</p></div>
 </form>`;
   const body = `
 <section class="hero">
@@ -525,7 +525,7 @@ ${quoteSection('', '', { topic: 'poradnik' })}
   <h2>How it works</h2>
   <ol class="steps">
     <li><h3>Send your script or brief</h3><p>Use the form, email or phone. You don’t need a final script to get a quote.</p></li>
-    <li><h3>Get a quote</h3><p>Based on usage, script length and licence period. Prices are net, excluding VAT.</p></li>
+    <li><h3>Get a quote</h3><p>On working days I often reply within the hour. The price is based on usage, script length and licence period. I issue an invoice.</p></li>
     <li><h3>I record</h3><p>On my own or with you on the line via Source-Connect, Cleanfeed or SessionLinkPRO.</p></li>
     <li><h3>Receive your files</h3><p>Usually the same day or the next day, in the format you need.</p></li>
   </ol>

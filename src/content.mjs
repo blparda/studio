@@ -36,7 +36,7 @@ export const services = [
 <li>czy potrzebujesz samego głosu, czy gotowej reklamy z muzyką i miksem,</li>
 <li>termin.</li>
 </ul>
-<p>Na tej podstawie podam konkretną kwotę netto (doliczam 23% VAT). Więcej o tym, <a href="/cennik/">od czego zależy cena nagrania</a>.</p>`,
+<p>Na tej podstawie podam konkretną kwotę. Więcej o tym, <a href="/cennik/">od czego zależy cena nagrania</a>.</p>`,
     faq: [
       { q: 'Ile kosztuje nagranie spotu radiowego?', a: 'Cena zależy przede wszystkim od pola eksploatacji (radio lokalne, ogólnopolskie, internet, TV), okresu licencji i długości tekstu. Napisz, gdzie i jak długo spot będzie emitowany, a podam konkretną kwotę. Więcej na stronie <a href="/cennik/">Cena i wycena</a>.' },
       { q: 'Ile słów zmieści się w spocie 30-sekundowym?', a: 'Orientacyjnie 55–70 słów w naturalnym tempie. Szczegóły i tabela dla innych długości w artykule <a href="/blog/jak-napisac-tekst-spotu-radiowego/">jak napisać tekst spotu radiowego</a>.' },
@@ -86,7 +86,7 @@ export const services = [
     extraTitle: 'Spójne brzmienie całego kursu',
     extra: `<p>Nagrywam w tym samym studiu, na tym samym mikrofonie i z tymi samymi ustawieniami, więc moduł dograny po kilku miesiącach brzmi jak reszta kursu. Wymowę terminów branżowych i nazw ustalamy na początku – potem brzmi tak samo w każdym module.</p>`,
     faq: [
-      { q: 'Jak wyceniasz nagranie e-learningu?', a: 'Głównie według długości tekstu (strona A4 to 1800 znaków ze spacjami) i pola eksploatacji, np. szkolenie wewnętrzne lub kurs sprzedawany publicznie. Ceny podaję netto – doliczam do nich 23% VAT i wystawiam fakturę VAT.' },
+      { q: 'Jak wyceniasz nagranie e-learningu?', a: 'Głównie według długości tekstu (strona A4 to 1800 znaków ze spacjami) i pola eksploatacji, np. szkolenie wewnętrzne lub kurs sprzedawany publicznie. Wystawiam fakturę.' },
       { q: 'Czy podzielisz nagranie na pliki według slajdów?', a: 'Tak. Pliki nazywam zgodnie z Twoim skryptem, więc od razu wgrywasz je do programu, w którym tworzysz kurs.' },
       { q: 'Czy nagrasz kurs po angielsku?', a: 'Tak, nagrywam także po angielsku. Inne języki zapewniam we współpracy z lektorami zagranicznymi z <a href="/bank-glosow/">banku głosów</a>.' },
       { q: 'A co, jeśli za pół roku zmienimy treść kursu?', a: 'Nagram poprawione fragmenty w tym samym studiu i na tym samym sprzęcie, więc brzmienie będzie spójne z resztą kursu.' },
@@ -156,7 +156,7 @@ export const services = [
     bullets: ['książki i serie dla dzieci', 'powieści i literatura faktu', 'poradniki i książki biznesowe', 'książki wydawane samodzielnie (self-publishing)', 'reportaże i biografie', 'audiobooki po polsku i angielsku', 'montaż i mastering', 'pliki podzielone na rozdziały'],
     termNote: 'Termin zależy od długości książki – przy dłuższych formach ustalamy harmonogram nagrań i dostarczania rozdziałów.',
     extraTitle: 'Ile kosztuje nagranie audiobooka?',
-    extra: `<p>Audiobook wyceniam głównie według długości tekstu. Najprościej podać liczbę znaków ze spacjami (strona A4 to ok. 1800 znaków) albo przesłać plik książki. Znaczenie ma też, gdzie i jak audiobook będzie udostępniany. Ceny podaję netto, doliczam 23% VAT i wystawiam fakturę VAT. Więcej na stronie <a href="/cennik/">Cena i wycena</a>.</p>`,
+    extra: `<p>Audiobook wyceniam głównie według długości tekstu. Najprościej podać liczbę znaków ze spacjami (strona A4 to ok. 1800 znaków) albo przesłać plik książki. Znaczenie ma też, gdzie i jak audiobook będzie udostępniany. Wystawiam fakturę. Więcej na stronie <a href="/cennik/">Cena i wycena</a>.</p>`,
     faq: [
       { q: 'Czy muszę wysłać całą książkę, żeby dostać wycenę?', a: 'Nie. Wystarczy liczba znaków lub stron i informacja, gdzie audiobook będzie dostępny. Krótki fragment przyda się, żebyśmy ustalili tempo i styl narracji.' },
       { q: 'Jak długo trwa nagranie audiobooka?', a: 'To zależy od długości książki. Przy dłuższych formach ustalamy harmonogram i sposób dostarczania rozdziałów – termin podam w wycenie.' },
@@ -197,7 +197,7 @@ export const services = [
 ];
 
 export const homeFaq = [
-  { q: 'Ile kosztuje nagranie lektorskie?', a: 'Cena zależy od pola eksploatacji (internet, social media, radio, TV, sklep, środki transportu), długości tekstu (strona A4 to 1800 znaków ze spacjami), okresu licencji, a przy lektorach zagranicznych – od języka. Ceny podaję netto, doliczam 23% VAT i wystawiam fakturę VAT. Szczegóły na stronie <a href="/cennik/">Cena i wycena</a>.' },
+  { q: 'Ile kosztuje nagranie lektorskie?', a: 'Cena zależy od pola eksploatacji (internet, social media, radio, TV, sklep, środki transportu), długości tekstu (strona A4 to 1800 znaków ze spacjami), okresu licencji, a przy lektorach zagranicznych – od języka. Wystawiam fakturę. Szczegóły na stronie <a href="/cennik/">Cena i wycena</a>.' },
   { q: 'Jak szybko dostanę nagranie?', a: 'Popularne nagrania oddaję zwykle tego samego lub następnego dnia. Pilne zlecenia – nawet w ok. 4 godziny w dni robocze między 10:00 a 21:00.' },
   { q: 'Czy muszę wysłać tekst, żeby dostać wycenę?', a: 'Nie. Wystarczy, że napiszesz, co nagrywamy, mniej więcej jak długi jest tekst i gdzie nagranie będzie emitowane.' },
   { q: 'Czy mogę słuchać i reżyserować nagranie na żywo?', a: 'Tak. Łączymy się przez Source-Connect, Cleanfeed lub SessionLinkPRO – słyszysz nagranie w jakości studyjnej i na bieżąco wprowadzamy zmiany.' },
